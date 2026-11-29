@@ -41,6 +41,8 @@ body {
   font-size: 16px;
   line-height: 1.65;
   letter-spacing: -0.005em;
+  word-break: keep-all;
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -160,14 +162,17 @@ h1 {
   line-height: 1.07;
   letter-spacing: -0.028em;
   margin-bottom: 26px;
-  max-width: 19ch;
+  max-width: 17ch;
 }
 .muted-mark {
+  display: block;
+  margin-top: 16px;
   color: var(--dim);
-  font-size: 0.44em;
-  letter-spacing: 0;
+  font-family: var(--mono);
+  font-size: 11px;
   font-weight: 400;
-  white-space: nowrap;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
 }
 .lead {
   font-size: 16.5px;
@@ -240,6 +245,7 @@ h1 {
 .section-head {
   display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px;
   font-size: 12px;
+  letter-spacing: 0;
   color: var(--dim);
   margin-bottom: 22px;
 }
@@ -452,6 +458,18 @@ input[type="range"]::-moz-range-thumb {
 .speed-btn:hover { color: var(--text); }
 .speed-btn.is-active { color: var(--accent); background: rgba(77,191,166,0.07); }
 
+.csv-btn {
+  border: 1px solid var(--line);
+  background: transparent;
+  padding: 6px 10px;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--dim);
+  white-space: nowrap;
+  transition: color .16s, border-color .16s;
+}
+.csv-btn:hover { color: var(--accent); border-color: var(--accent-dim); }
+
 /* readouts */
 
 .readouts {
@@ -566,6 +584,8 @@ input[type="range"]::-moz-range-thumb {
   border-top: 1px solid var(--line);
 }
 .steps li {
+  display: flex;
+  flex-direction: column;
   padding: 26px 30px 0 0;
   border-right: 1px solid var(--line-soft);
 }
@@ -583,7 +603,8 @@ input[type="range"]::-moz-range-thumb {
 .steps p { font-size: 14px; color: var(--muted); line-height: 1.72; }
 .step-out {
   display: block;
-  margin-top: 20px; padding-top: 12px;
+  margin-top: auto;
+  padding-top: 20px;
   border-top: 1px solid var(--line-soft);
   font-family: var(--mono);
   font-size: 10.5px;

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Medical Physical AI Data Infrastructure — Stealth</title>
 <meta name="description" content="Stealth project. Clinical precision-procedure manipulation data, synchronized and standardized for robot learning (LeRobot / HDF5) and physics simulation (NVIDIA Isaac). B2B data infrastructure — Seoul, KR.">
+<meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="Medical Physical AI Data Infrastructure (Stealth)">
 <meta property="og:description" content="Procedure manipulation data → robot-learning standard formats → simulation replay. Interactive data viewer inside.">
@@ -39,7 +40,7 @@
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="eyebrow">Stealth Project · Seoul, KR · Pre-seed</p>
-        <h1>Medical Physical AI Data Infrastructure <span class="muted-mark">(Stealth)</span></h1>
+        <h1>Medical Physical AI Data Infrastructure<span class="muted-mark">(Stealth)</span></h1>
         <p class="lead">
           정밀 의료 시술의 조작 신호를 <strong>수집·표준화</strong>해, 로봇 학습 포맷(LeRobot&nbsp;/&nbsp;HDF5)과
           물리 시뮬레이션(NVIDIA&nbsp;Isaac)에서 그대로 재현되는 <strong>B2B 데이터 인프라</strong>로 공급합니다.
@@ -141,7 +142,7 @@
           <figure class="plot-fig">
             <figcaption>
               <span class="plot-title">X–Z Trajectory</span>
-              <span class="plot-unit">mm · depth ↓</span>
+              <span class="plot-unit">mm · depth ↓ · target ○</span>
             </figcaption>
             <div class="canvas-box"><canvas id="traj-canvas" aria-label="X–Z 궤적 시각화"></canvas></div>
           </figure>
@@ -172,6 +173,7 @@
             <button class="speed-btn is-active" data-speed="1" aria-pressed="true">1×</button>
             <button class="speed-btn" data-speed="2" aria-pressed="false">2×</button>
           </div>
+          <button class="csv-btn" id="csv-btn" title="현재 시나리오의 합성 에피소드를 CSV로 내려받습니다">CSV ↓</button>
         </div>
 
         <div class="readouts" aria-label="현재 타임스탬프 값">

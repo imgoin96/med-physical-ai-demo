@@ -241,6 +241,7 @@
     stream: document.getElementById('stream-state'),
     trajCanvas: document.getElementById('traj-canvas'),
     sigCanvas: document.getElementById('sig-canvas'),
+    csvBtn: document.getElementById('csv-btn'),
     panel: document.getElementById('viewer-panel')
   };
 
@@ -291,7 +292,8 @@
     var v = views.traj;
     if (!v) return;
     var ctx = v.ctx, w = v.w, h = v.h;
-    var pad = { l: 40, r: 14, t: 12, b: 24 };
+    ctx.clearRect(0, 0, w, h);
+    var pad = { l: 40, r: 14, t: 12, b: 26 };
     var W = w - pad.l - pad.r;
     var H = h - pad.t - pad.b;
     if (W <= 10 || H <= 10) return;
@@ -351,18 +353,6 @@
     ctx.lineWidth = 1;
     ctx.stroke();
 
-    /* target */
-    var tx = mx(sc.target.x), tz = mz(sc.target.z);
-    ctx.strokeStyle = 'rgba(77,191,166,0.45)';
-    ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.arc(tx, tz, 5.5, 0, Math.PI * 2); ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(tx - 9, tz); ctx.lineTo(tx - 6, tz);
-    ctx.moveTo(tx + 6, tz); ctx.lineTo(tx + 9, tz);
-    ctx.moveTo(tx, tz - 9); ctx.lineTo(tx, tz - 6);
-    ctx.moveTo(tx, tz + 6); ctx.lineTo(tx, tz + 9);
-    ctx.stroke();
-
     /* traced path up to now */
     var idx = clamp(Math.round(t / DT), 0, s.length - 1);
     ctx.beginPath();
@@ -370,9 +360,13 @@
       var ax = mx(s[j].x), az = mz(s[j].z);
       if (j === 0) ctx.moveTo(ax, az); else ctx.lineTo(ax, az);
     }
-    ctx.strokeStyle = '#4dbfa6';
-    ctx.lineWidth = 1.6;
     ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = 'rgba(77,191,166,0.16)';
+    ctx.lineWidth = 4;
+    ctx.stroke();
+    ctx.strokeStyle = '#4dbfa6';
+    ctx.lineWidth = 1.25;
     ctx.stroke();
 
     /* current point */
@@ -387,13 +381,26 @@
     ctx.stroke();
     ctx.restore();
 
-    ctx.beginPath(); ctx.arc(cx, cz, 7.5, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(77,191,166,0.16)';
+    ctx.beginPath(); ctx.arc(cx, cz, 6, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(77,191,166,0.14)';
     ctx.fill();
     ctx.beginPath(); ctx.arc(cx, cz, 3, 0, Math.PI * 2);
     ctx.fillStyle = '#4dbfa6';
     ctx.fill();
 
+    /* target, drawn last so it stays legible */
+    var tx = mx(sc.target.x), tz = mz(sc.target.z);
+    ctx.strokeStyle = 'rgba(232,235,238,0.45)';
+    ctx.lineWidth = 1;
+    ctx.setLineDash([2, 3]);
+    ctx.beginPath(); ctx.arc(tx, tz, 6.5, 0, Math.PI * 2); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.beginPath();
+    ctx.moveTo(tx - 10, tz); ctx.lineTo(tx - 7.5, tz);
+    ctx.moveTo(tx + 7.5, tz); ctx.lineTo(tx + 10, tz);
+    ctx.moveTo(tx, tz - 10); ctx.lineTo(tx, tz - 7.5);
+    ctx.moveTo(tx, tz + 7.5); ctx.lineTo(tx, tz + 10);
+    ctx.stroke();
   }
 
   /* ---------------- signal plot ---------------- */
@@ -402,12 +409,13 @@
     var v = views.sig;
     if (!v) return;
     var ctx = v.ctx, w = v.w, h = v.h;
-    var pad = { l: 44, r: 14, t: 18, b: 22 };
+    ctx.clearRect(0, 0, w, h);
+    var pad = { l: 44, r: 14, t: 26, b: 22 };
     var W = w - pad.l - pad.r;
     var H = h - pad.t - pad.b;
     if (W <= 10 || H <= 10) return;
 
-    var gap = 22;
+    var gap = 26;
     var hA = Math.round((H - gap) * 0.58);
     var hB = H - gap - hA;
     var aTop = pad.t, aBot = pad.t + hA;
@@ -454,7 +462,7 @@
       ctx.beginPath(); ctx.moveTo(pad.l, py); ctx.lineTo(pad.l + W, py); ctx.stroke();
       ctx.fillStyle = '#5b646e';
       ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
-      ctx.fillText((val > 0 ? '+' : '') + num(val, 0), pad.l - 7, py);
+      ctx.fillText((val > 0 ? '+' : '') + num(val, Math.abs(val % 1) < 1e-9 ? 0 : 1), pad.l - 7, py);
     });
 
     /* angle zero axis */
@@ -465,7 +473,7 @@
     /* band labels */
     ctx.fillStyle = '#6f7883';
     ctx.textAlign = 'left'; ctx.textBaseline = 'top';
-    ctx.fillText('AXIAL FORCE (N)', pad.l + 2, aTop - 1);
+    ctx.fillText('AXIAL FORCE (N)', pad.l + 2, 10);
     ctx.fillText('PITCH / ROLL (\u00b0)', pad.l + 2, bTop - 13);
 
     /* band divider */
@@ -690,6 +698,33 @@
       });
     });
   });
+
+  /* export the current episode as CSV (synthetic profile) */
+  function exportCsv() {
+    var sc = SCENARIOS[state.id];
+    var rows = ['# representative synthetic profile — not recorded data',
+                't_s,x_mm,z_mm,f_axial_n,pitch_deg,roll_deg,phase'];
+    for (var i = 0; i < sc.samples.length; i++) {
+      var s = sc.samples[i];
+      rows.push([
+        (i * DT).toFixed(2),
+        s.x.toFixed(3), s.z.toFixed(3), s.f.toFixed(3),
+        s.p.toFixed(2), s.r.toFixed(2),
+        phaseAt(sc, i * DT)
+      ].join(','));
+    }
+    var blob = new Blob([rows.join('\n') + '\n'], { type: 'text/csv;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'episode_' + sc.id + '_synthetic.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+  }
+
+  if (el.csvBtn) el.csvBtn.addEventListener('click', exportCsv);
 
   document.addEventListener('keydown', function (e) {
     if (e.key === ' ' && (e.target === document.body || e.target === document.documentElement)) {

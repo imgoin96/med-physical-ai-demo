@@ -11,6 +11,8 @@ lets visitors interrogate a synthetic episode of precision-procedure manipulatio
 
 Live: <https://imgoin96.github.io/med-physical-ai-demo/>
 
+![Interactive procedure data viewer](preview/03-viewer-desktop.png)
+
 ## Structure
 
 ```
