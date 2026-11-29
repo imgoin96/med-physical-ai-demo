@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Medical Physical AI Data Infrastructure — Stealth</title>
+<meta name="description" content="Stealth project. Clinical precision-procedure manipulation data, synchronized and standardized for robot learning (LeRobot / HDF5) and physics simulation (NVIDIA Isaac). B2B data infrastructure — Seoul, KR.">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="Medical Physical AI Data Infrastructure (Stealth)">
+<meta property="og:description" content="Procedure manipulation data → robot-learning standard formats → simulation replay. Interactive data viewer inside.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='0.5' y='0.5' width='15' height='15' fill='%230a0b0d' stroke='%234dbfa6'/%3E%3Crect x='5' y='5' width='6' height='6' fill='%234dbfa6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip" href="#viewer">데모 뷰어로 바로 가기</a>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="#top" aria-label="상단으로">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">Medical Physical AI</span>
+      <span class="chip chip-quiet">Stealth</span>
+    </a>
+    <nav class="site-nav" aria-label="섹션 이동">
+      <a href="#viewer">Data&nbsp;Viewer</a>
+      <a href="#pipeline">Pipeline</a>
+      <a href="#founder">Founder</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Stealth Project · Seoul, KR · Pre-seed</p>
+        <h1>Medical Physical AI Data Infrastructure <span class="muted-mark">(Stealth)</span></h1>
+        <p class="lead">
+          정밀 의료 시술의 조작 신호를 <strong>수집·표준화</strong>해, 로봇 학습 포맷(LeRobot&nbsp;/&nbsp;HDF5)과
+          물리 시뮬레이션(NVIDIA&nbsp;Isaac)에서 그대로 재현되는 <strong>B2B 데이터 인프라</strong>로 공급합니다.
+          모델이 아니라, 세상에 없던 학습 데이터를 만듭니다.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#viewer">데모 데이터 뷰어 열기<span aria-hidden="true"> ↓</span></a>
+          <a class="btn" href="#contact">창업 엔지니어 / CTO 오프닝</a>
+        </div>
+      </div>
+
+      <aside class="spec-card" aria-label="시스템 요약">
+        <div class="spec-head">
+          <span class="spec-title">SYSTEM SUMMARY</span>
+          <span class="dot-live" aria-hidden="true"></span>
+        </div>
+        <dl class="spec-list">
+          <div><dt>Modalities</dt><dd>Force-torque · 6-DoF pose · synced video</dd></div>
+          <div><dt>Stream</dt><dd>100 Hz hardware-synced</dd></div>
+          <div><dt>Export</dt><dd>LeRobot v2 · Parquet · HDF5</dd></div>
+          <div><dt>Simulation</dt><dd>Isaac-compatible episode replay</dd></div>
+          <div><dt>Privacy</dt><dd>Zero-PII · study-scoped pseudonyms</dd></div>
+          <div><dt>Stage</dt><dd>Pre-seed · founding engineer search</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ 01 PROBLEM ============ -->
+  <section class="section section-line" id="problem">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-idx">01 — 문제</span>
+        ／ 로봇은 빠르게 오는데, 학습할 데이터가 없습니다.
+      </div>
+      <h2 class="section-title">모델의 병목은 파라미터가 아니라 <em>현장 데이터</em>입니다.</h2>
+      <div class="cols-3">
+        <article class="mini">
+          <h3>웹에서 긁을 수 없는 신호</h3>
+          <p>시술자의 손놀림·각도·타이밍은 영상에도 텍스트에도 남지 않습니다. 크롤링으로는 만들 수 없고, 현장에서만 기록됩니다.</p>
+        </article>
+        <article class="mini">
+          <h3>표준 없이 사라지는 기록</h3>
+          <p>병원마다 다른 포맷, 결과 라벨 없는 로그. 한 번 지나가면 재사용이 불가능한 형태로 남습니다.</p>
+        </article>
+        <article class="mini">
+          <h3>재현되지 않는 데이터</h3>
+          <p>시뮬레이터에서 다시 돌려볼 수 있어야 로봇 학습에 쓰입니다. 동기화·포맷·라벨이 한 번에 맞아야 합니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 02 VIEWER ============ -->
+  <section class="section section-line" id="viewer">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-idx">02 — Interactive Procedure Data Viewer</span>
+        ／ 수집 파이프라인이 실제로 내보내는 형태
+      </div>
+      <div class="viewer-title-row">
+        <h2 class="section-title">시술 조작 데이터, 같은 시간축에서 확인하기</h2>
+        <span class="chip chip-warn" title="실제 환자 데이터가 아닙니다">Representative Synthetic Profile</span>
+      </div>
+      <p class="section-sub">
+        아래 신호는 수집 파이프라인이 출력하는 스키마 그대로 생성한 <strong>비식별·시뮬레이션 검증용 샘플</strong>입니다.
+        시나리오를 바꾸고 재생하면서 위치·힘·자세가 한 타임라인에서 동기화되는지 확인해 보세요.
+      </p>
+
+      <div class="tabs" role="tablist" aria-label="시술 시나리오">
+        <button class="tab is-active" role="tab" aria-selected="true" data-scenario="needle" id="tab-needle" aria-controls="viewer-panel">
+          <span class="tab-ko">바늘 삽입</span>
+          <span class="tab-en">Precision Needle Insertion</span>
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-scenario="probe" id="tab-probe" aria-controls="viewer-panel">
+          <span class="tab-ko">프로브 유도</span>
+          <span class="tab-en">Ultrasound Probe Guidance</span>
+        </button>
+        <button class="tab" role="tab" aria-selected="false" data-scenario="aspiration" id="tab-aspiration" aria-controls="viewer-panel">
+          <span class="tab-ko">미세 흡인</span>
+          <span class="tab-en">Micro-Aspiration Trajectory</span>
+        </button>
+      </div>
+
+      <div class="viewer" id="viewer-panel" role="tabpanel" aria-labelledby="tab-needle">
+
+        <div class="scenario-bar">
+          <p class="scenario-desc" id="scenario-desc">바늘 삽입 — 접근·진입·목표 유지·회수 4단계에서 축 방향 힘과 자세를 100 Hz로 동기 기록합니다.</p>
+          <p class="scenario-meta">
+            <span id="meta-task">precision needle insertion</span>
+            <span class="sep" aria-hidden="true">/</span>
+            <span><span id="meta-samples">901</span> samples</span>
+            <span class="sep" aria-hidden="true">/</span>
+            <span><span id="meta-duration">9.00</span> s @ 100 Hz</span>
+          </p>
+        </div>
+
+        <div class="plots">
+          <figure class="plot-fig">
+            <figcaption>
+              <span class="plot-title">X–Z Trajectory</span>
+              <span class="plot-unit">mm · depth ↓</span>
+            </figcaption>
+            <div class="canvas-box"><canvas id="traj-canvas" aria-label="X–Z 궤적 시각화"></canvas></div>
+          </figure>
+          <figure class="plot-fig">
+            <figcaption>
+              <span class="plot-title">Synchronized Signals</span>
+              <span class="legend">
+                <span class="lg lg-force">Axial force (N)</span>
+                <span class="lg lg-pitch">Pitch (°)</span>
+                <span class="lg lg-roll">Roll (°)</span>
+              </span>
+            </figcaption>
+            <div class="canvas-box"><canvas id="sig-canvas" aria-label="힘과 각도 동기 파형"></canvas></div>
+          </figure>
+        </div>
+
+        <div class="controls">
+          <button class="btn-play" id="play-btn" aria-label="재생" aria-pressed="false">
+            <span class="play-icon" aria-hidden="true"></span>
+            <span id="play-label">PLAY</span>
+          </button>
+          <div class="scrub">
+            <input type="range" id="scrub" min="0" max="900" step="1" value="0" aria-label="타임라인">
+          </div>
+          <div class="clock" aria-live="off"><span id="clock-now">0.00</span><span class="dim"> / <span id="clock-total">9.00</span> s</span></div>
+          <div class="speed" role="group" aria-label="재생 속도">
+            <button class="speed-btn" data-speed="0.5" aria-pressed="false">0.5×</button>
+            <button class="speed-btn is-active" data-speed="1" aria-pressed="true">1×</button>
+            <button class="speed-btn" data-speed="2" aria-pressed="false">2×</button>
+          </div>
+        </div>
+
+        <div class="readouts" aria-label="현재 타임스탬프 값">
+          <div class="ro ro-stage">
+            <span class="ro-k">Phase</span>
+            <span class="ro-v" id="ro-stage">APPROACH</span>
+            <span class="ro-sub" id="ro-stage-ko">접근</span>
+          </div>
+          <div class="ro"><span class="ro-k">Depth Z</span><span class="ro-v"><span id="ro-z">0.00</span><span class="ro-u">mm</span></span></div>
+          <div class="ro"><span class="ro-k">Lateral X</span><span class="ro-v"><span id="ro-x">−0.45</span><span class="ro-u">mm</span></span></div>
+          <div class="ro"><span class="ro-k">Axial force</span><span class="ro-v"><span id="ro-f">0.10</span><span class="ro-u">N</span></span></div>
+          <div class="ro"><span class="ro-k">Pitch</span><span class="ro-v"><span id="ro-pitch">−3.4</span><span class="ro-u">°</span></span></div>
+          <div class="ro"><span class="ro-k">Roll</span><span class="ro-v"><span id="ro-roll">1.2</span><span class="ro-u">°</span></span></div>
+          <div class="ro"><span class="ro-k">Frame</span><span class="ro-v"><span id="ro-frame">0</span><span class="ro-u">/ <span id="ro-frames">900</span></span></span></div>
+        </div>
+
+        <p class="stream-line" aria-hidden="true"><span class="stream-k">observation.state</span> <span id="stream-state">[ −0.45, 0.00, 0.10, −3.4, 1.2 ]</span></p>
+      </div>
+
+      <div class="schema-grid">
+        <div class="code-panel">
+          <div class="code-head">
+            <span>lerobot-format episode · parquet row</span>
+            <span class="code-dot" aria-hidden="true"></span>
+          </div>
+<pre><code><span class="c-com"># episode_000012.parquet — one row per 100 Hz sample</span>
+{
+  <span class="c-k">"observation.state"</span>:  [x_mm, z_mm, f_axial_n, pitch_deg, roll_deg],
+  <span class="c-k">"observation.images"</span>: {<span class="c-s">"tool"</span>: <span class="c-s">"videos/…/tool.mp4"</span>,
+                          <span class="c-s">"field"</span>: <span class="c-s">"videos/…/field.mp4"</span>},
+  <span class="c-k">"action.eef_delta"</span>:   [dx_mm, dz_mm, dpitch_deg, droll_deg],
+  <span class="c-k">"timestamp_sync_ms"</span>:  <span class="c-n">1734182400123</span>,
+  <span class="c-k">"frame_index"</span>:       <span class="c-n">187</span>,
+  <span class="c-k">"episode_index"</span>:     <span class="c-n">12</span>,
+  <span class="c-k">"task"</span>:              <span class="c-s">"precision needle insertion"</span>,
+  <span class="c-k">"phase_label"</span>:       <span class="c-s">"target_hold"</span>,
+  <span class="c-k">"outcome_label"</span>:     <span class="c-s">"stable_target"</span>,
+  <span class="c-k">"study_meta"</span>:        {<span class="c-s">"site"</span>: <span class="c-s">"S-01"</span>, <span class="c-s">"operator"</span>: <span class="c-s">"OP-03"</span>, <span class="c-s">"trial"</span>: <span class="c-n">4</span>}
+}</code></pre>
+        </div>
+
+        <div class="spec-panel">
+          <h3 class="panel-title">Pipeline spec</h3>
+          <dl class="spec-rows">
+            <div><dt>100 Hz Sync</dt><dd>하드웨어 트리거 기반 단일 시간축. 프레임 드리프트 1샘플 이내.</dd></div>
+            <div><dt>&lt; 2 ms Latency</dt><dd>수집을 멈추지 않는 온디바이스 버퍼링과 즉시 무결성 검사.</dd></div>
+            <div><dt>Zero-PII De-identification</dt><dd>사이트·오퍼레이터는 연구 단위 가명 코드. 영상 식별자는 수집 단계에서 제거.</dd></div>
+            <div><dt>LeRobot / HDF5 Export</dt><dd>에피소드 단위 메타데이터·단계 라벨·결과 라벨을 함께 내보냅니다.</dd></div>
+            <div><dt>Isaac Replay</dt><dd>같은 에피소드를 시뮬레이터에서 재현해 벤치마크로 검증.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 PIPELINE ============ -->
+  <section class="section section-line" id="pipeline">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-idx">03 — Pipeline</span>
+        ／ 현장 신호를 재사용 가능한 자산으로
+      </div>
+      <h2 class="section-title">수집 → 정형화 → 재현·공급</h2>
+      <ol class="steps">
+        <li>
+          <span class="step-no">01</span>
+          <h3>동기화 수집</h3>
+          <p>기구 끝단의 힘·자세와 영상 스트림을 단일 시간축에 맞춰 기록합니다. 현장에서 끊기지 않는 수집이 먼저입니다.</p>
+          <span class="step-out">산출물 · 동기화된 시퀀스</span>
+        </li>
+        <li>
+          <span class="step-no">02</span>
+          <h3>로봇 학습 표준 포맷</h3>
+          <p>LeRobot 등 표준 규격으로 변환하고, 임상 메타데이터와 단계·결과 라벨을 붙입니다.</p>
+          <span class="step-out">산출물 · 표준 데이터셋 + 라벨</span>
+        </li>
+        <li>
+          <span class="step-no">03</span>
+          <h3>시뮬레이션 재현·공급</h3>
+          <p>Isaac 등 시뮬레이터에서 재현·검증한 뒤, 의료기기·로봇 기업에 비독점으로 공급합니다. 1건이 아니라 1→N 구조입니다.</p>
+          <span class="step-out">산출물 · 재현 데모 + 벤치마크</span>
+        </li>
+      </ol>
+      <p class="moat"><span class="moat-k">핵심 해자</span> 임상 라벨링 프로토콜 — 의학적 판단과 현장 접근성이 함께 있어야 만들 수 있는 자산.</p>
+    </div>
+  </section>
+
+  <!-- ============ 04 FOUNDER ============ -->
+  <section class="section section-line" id="founder">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-idx">04 — Founder</span>
+        ／ 실행 기록
+      </div>
+      <div class="founder-grid">
+        <div class="founder-id">
+          <h2 class="section-title">김가연 <span class="en">Gayeon Kim</span></h2>
+          <p class="founder-role">인제대학교 의과대학 본과 4학년 · 2027.01 의사 면허 취득 예정</p>
+          <p class="founder-note">
+            아이템을 직접 설명할 수 있는 사람이, 데이터도 직접 모읍니다.
+            임상 현장 접근과 시스템 개발을 같은 사람이 쥐고 있다는 것이 이 팀의 초기 속도입니다.
+          </p>
+        </div>
+        <div class="track">
+          <div class="track-row">
+            <span class="track-year">2021–2022</span>
+            <div><span class="track-name">차라투 (Zarathu)</span><span class="track-desc">의학통계 분석 플랫폼 개발 — R/Shiny 기반 임상 데이터 파이프라인</span></div>
+          </div>
+          <div class="track-row">
+            <span class="track-year">2022</span>
+            <div><span class="track-name">특허 등록 KR102485460B1</span><span class="track-desc">맞춤형 통계 분석 서비스 시스템 · 공동발명자</span></div>
+          </div>
+          <div class="track-row">
+            <span class="track-year">2024–2025</span>
+            <div><span class="track-name">유니브립</span><span class="track-desc">병원 제휴 플랫폼 총괄 PM · 누적 2,000만 뷰</span></div>
+          </div>
+          <div class="track-row">
+            <span class="track-year">2025–2026</span>
+            <div><span class="track-name">디렉터홀딩스</span><span class="track-desc">네트워크 운영팀장 · AI·업무자동화 리드</span></div>
+          </div>
+          <div class="track-row">
+            <span class="track-year">2025–</span>
+            <div><span class="track-name">교내 실기 연습실 예약 시스템 · 진료역량 뷰어</span><span class="track-desc">직접 구축·배포 후 현재 운영 중</span></div>
+          </div>
+          <div class="track-row">
+            <span class="track-year">2027.01</span>
+            <div><span class="track-name">의사국시 · 면허 취득 예정</span><span class="track-desc">국시 직후 풀타임 창업</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05 CONTACT ============ -->
+  <section class="section section-line" id="contact">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-idx">05 — Looking For</span>
+        ／ Founding Engineer · CTO
+      </div>
+      <h2 class="section-title">지금 필요한 건 아이디어가 아니라, 3~4주를 같이 달릴 엔지니어입니다.</h2>
+      <div class="hiring-grid">
+        <div class="hiring-copy">
+          <p>
+            로보틱스·임베디드·AI 엔지니어링 파트너를 찾습니다. 2027년 1월 국시 직후 풀타임으로 합류해
+            초기 파일럿과 시뮬레이션 데모를 함께 만들 분입니다. 가벼운 사이드 프로젝트가 아니라,
+            의료 현장의 데이터 병목을 기술로 깨는 쪽으로 오래 갈 사람을 찾고 있습니다.
+          </p>
+          <ol class="hiring-list">
+            <li><span>01</span>웨어러블·영상 스트림 동기화 수집 프로토타입</li>
+            <li><span>02</span>LeRobot 표준 포맷 변환 파이프라인</li>
+            <li><span>03</span>Isaac 등 시뮬레이션 재현 데모</li>
+          </ol>
+          <p class="hiring-foot">* 3~4주 파일럿에서 호흡이 맞으면 CTO·공동창업으로 이어서 갑니다.</p>
+        </div>
+        <div class="contact-card">
+          <p class="contact-k">Contact</p>
+          <a class="contact-mail" href="mailto:gayeonkim.md@gmail.com">gayeonkim.md@gmail.com</a>
+          <a class="btn btn-block" href="https://open.kakao.com/o/sskYeyxh" target="_blank" rel="noopener noreferrer">오픈카톡으로 연락하기 <span aria-hidden="true">↗</span></a>
+          <p class="contact-note">링크드인 DM도 괜찮습니다. 자료보다 이 데모와 리포지토리를 먼저 보셔도 됩니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <p>© 2026 Gayeon Kim · Seoul, KR</p>
+    <p class="foot-note">모든 데모 신호는 비식별·시뮬레이션 검증용 대표 프로파일이며 실제 환자 데이터가 아닙니다.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
