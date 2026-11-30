@@ -769,6 +769,7 @@ input[type="range"]::-moz-range-thumb {
   .stream-line { font-size: 9.5px; }
   .track-row { grid-template-columns: 78px minmax(0, 1fr); gap: 12px; }
   .scenario-meta { white-space: normal; }
+  .scenario-meta > span { white-space: nowrap; }
   .code-panel code { font-size: 10.5px; }
   .section-title { margin-bottom: 28px; }
   /* viewer: title, badge and description stack in normal flow (no overlap) */
