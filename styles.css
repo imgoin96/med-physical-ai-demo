@@ -287,10 +287,14 @@ h1 {
 /* ---------------- viewer ---------------- */
 
 .viewer-title-row {
-  display: flex; flex-wrap: wrap; align-items: flex-start;
-  justify-content: space-between; gap: 14px;
+  display: flex; flex-wrap: wrap; align-items: center;
+  justify-content: space-between; gap: 12px 20px;
 }
-.viewer-title-row .section-title { margin-bottom: 20px; }
+.viewer-title-row .section-title { margin-bottom: 0; max-width: none; flex: 1 1 auto; min-width: 0; }
+.viewer-title-row .chip { flex: none; }
+/* the shared .section-sub pulls itself up under a 40px title margin;
+   the viewer title row has no such margin, so keep it in normal flow. */
+.viewer-title-row + .section-sub { margin-top: 18px; }
 
 .tabs {
   display: grid;
@@ -767,4 +771,9 @@ input[type="range"]::-moz-range-thumb {
   .scenario-meta { white-space: normal; }
   .code-panel code { font-size: 10.5px; }
   .section-title { margin-bottom: 28px; }
+  /* viewer: title, badge and description stack in normal flow (no overlap) */
+  .viewer-title-row { display: block; }
+  .viewer-title-row .section-title { margin-bottom: 12px; }
+  .viewer-title-row .chip { display: inline-block; margin: 0 0 2px; white-space: normal; }
+  .viewer-title-row + .section-sub { margin-top: 14px; }
 }
