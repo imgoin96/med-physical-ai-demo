@@ -416,14 +416,6 @@ h2{
 .contact h2{font-size:clamp(1.6rem,3.2vw,2.6rem);max-width:20em}
 .contact p{margin-top:20px;font-size:15.5px;color:var(--text-2);line-height:1.75;max-width:32em}
 .contact-actions{display:flex;flex-direction:column;gap:10px;align-items:stretch}
-.mail-row{display:flex;gap:8px;align-items:stretch}
-.mail-row .btn{flex:1;justify-content:flex-start;font-family:var(--mono);font-size:12.5px;letter-spacing:.01em;font-weight:500}
-.copy-btn{
-  flex:none;min-width:74px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
-  color:var(--text-3);border:1px solid var(--line);border-radius:2px;padding:0 12px;transition:color .18s ease,border-color .18s ease
-}
-.copy-btn:hover{color:var(--text);border-color:#333a41}
-.copy-btn.done{color:var(--accent);border-color:rgba(77,191,166,.45)}
 .contact-note{margin-top:14px;font-size:12.5px;color:var(--text-3);line-height:1.6;letter-spacing:-.005em}
 
 /* ---------- footer ---------- */
@@ -475,10 +467,6 @@ h2{
   .hero-actions .btn{width:100%}
   .stat{padding:18px 0 20px}
   .stat-k{font-size:11.5px}
-}
-@media (max-width:360px){
-  .mail-row .btn{font-size:11px;padding-left:13px;padding-right:13px}
-  .copy-btn{min-width:64px;padding:0 9px}
 }
 </style>
 </head>
@@ -868,9 +856,9 @@ h2{
       </div>
 
       <p class="tracks-foot reveal" style="margin-top:clamp(22px,3vw,30px)">
-        의료 도메인과 현장 접근은 제가 채웁니다. 로보틱스·임베디드·ML 가운데 한 축이 이미 단단한 분과,
-        3~4주 뒤에도 계속 같이 가고 싶습니다. 수도권에서 주 1회는 얼굴을 맞추며 호흡을 맞출 수 있으면 좋겠습니다.
-        스프린트에서 서로 맞는다고 느끼면 그때 <b>CTO·공동창업</b>으로 이어가면 됩니다.
+        의료 도메인과 현장 접근은 제가 채웁니다. <span style="white-space:nowrap">로보틱스·임베디드·ML</span> 가운데 한 축이 이미 단단한 분과
+        3~4주 뒤에도 계속 같이 가고 싶습니다. 스프린트에서 서로 맞는다고 느끼면 그때 <b style="white-space:nowrap">CTO·공동창업</b>으로
+        이어가면 됩니다.
       </p>
     </div>
   </section>
@@ -938,8 +926,7 @@ h2{
       <div class="reveal">
         <h2 id="contact-title">커피 한 잔,<br>30분이면 충분합니다.</h2>
         <p>
-          서류보다 대화가 빠릅니다. 오픈카톡으로 "CTO" 한 줄 남겨주시면 제가 먼저 시간을 잡겠습니다.
-          지금이 바쁘시면 1월에 다시 이야기하는 것도 언제든 환영입니다.
+          편하게 이야기 나눠보고 싶으시면 아래 오픈카톡으로 연락 주세요.
         </p>
       </div>
 
@@ -947,11 +934,6 @@ h2{
         <a class="btn btn-primary" href="https://open.kakao.com/o/sskYeyxh" target="_blank" rel="noopener noreferrer">
           오픈카톡으로 커피챗 신청 <span class="arw" aria-hidden="true">↗</span>
         </a>
-        <div class="mail-row">
-          <a class="btn" href="mailto:gayeonkim.md@gmail.com">gayeonkim.md@gmail.com</a>
-          <button class="copy-btn" id="copy-mail" type="button" aria-label="이메일 주소 복사">Copy</button>
-        </div>
-        <p class="contact-note">메일 제목에 "CTO"만 적어주셔도 됩니다. 링크드인 DM도 괜찮습니다.</p>
       </div>
     </div>
 
@@ -1024,48 +1006,6 @@ h2{
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
     targets.forEach(function (t) { spy.observe(t.el); });
-  }
-
-  /* ---------- copy email ---------- */
-  var copyBtn = document.getElementById("copy-mail");
-  var mail = "gayeonkim.md@gmail.com";
-  var resetTimer = null;
-
-  if (copyBtn) {
-    copyBtn.addEventListener("click", function () {
-      var done = function () {
-        copyBtn.textContent = "Copied";
-        copyBtn.classList.add("done");
-        if (resetTimer) window.clearTimeout(resetTimer);
-        resetTimer = window.setTimeout(function () {
-          copyBtn.textContent = "Copy";
-          copyBtn.classList.remove("done");
-        }, 1800);
-      };
-
-      var fallback = function () {
-        try {
-          var ta = document.createElement("textarea");
-          ta.value = mail;
-          ta.setAttribute("readonly", "");
-          ta.style.position = "fixed";
-          ta.style.opacity = "0";
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand("copy");
-          document.body.removeChild(ta);
-          done();
-        } catch (err) {
-          window.location.href = "mailto:" + mail;
-        }
-      };
-
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(mail).then(done, fallback);
-      } else {
-        fallback();
-      }
-    });
   }
 })();
 </script>
