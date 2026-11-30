@@ -320,6 +320,8 @@ h2{
   color:var(--text-3);font-weight:400;margin-left:10px;vertical-align:2px
 }
 .f-role{margin-top:10px;font-size:14.5px;color:var(--text-2);line-height:1.6}
+.f-role + .f-role{margin-top:2px}
+@media (max-width:760px){.f-role .dot{display:none}.f-role .role-part{display:block}}
 .f-role .dot{color:#2b3137;margin:0 7px}
 .f-note{margin-top:18px;font-size:15px;color:var(--text-2);line-height:1.72;max-width:26em}
 .f-reasons{margin-top:clamp(26px,3vw,34px);border-top:1px solid var(--line)}
@@ -725,7 +727,8 @@ h2{
         </figure>
         <div class="f-card-body">
           <h2 id="founder-title" class="f-name">김가연 <span class="en">Gayeon Kim</span></h2>
-          <p class="f-role">인제대학교 의과대학 본과 4학년 <span class="dot">·</span> 2027년 1월 졸업 예정</p>
+          <p class="f-role"><span class="role-part">인제대학교 의과대학 본과 4학년</span><span class="dot">·</span><span class="role-part">2027년 1월 졸업 예정</span></p>
+          <p class="f-role">2027.02 의사 면허 취득 예정</p>
           <p class="f-note" style="max-width:36em">
             아이템을 직접 설명할 수 있는 사람이, 데이터도 직접 모읍니다.
             임상 현장 접근과 시스템 개발을 같은 사람이 쥐고 있다는 것이 이 팀의 초기 속도입니다.
@@ -764,7 +767,7 @@ h2{
             </div>
           </div>
           <div class="track-line">
-            <span class="y">2025–현재</span>
+            <span class="y">2026–현재</span>
             <div>
               <div class="t">교내 술기 연습실 예약 시스템</div>
               <div class="d">기획·개발·배포 후 현재 운영 중. 쓰는 사람이 있는 시스템을 끝까지 붙잡는 편입니다.</div>
