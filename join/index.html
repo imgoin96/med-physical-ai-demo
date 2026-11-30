@@ -216,6 +216,7 @@ h1 .dim{color:#7d858e}
 .stat-k{
   display:block;margin-top:7px;font-size:12px;color:var(--text-3);letter-spacing:-.005em;line-height:1.45
 }
+.stat-k .nw{white-space:nowrap}
 
 /* ---------- section shell ---------- */
 .section{border-top:1px solid var(--line);padding:clamp(60px,8vw,104px) 0}
@@ -303,7 +304,15 @@ h2{
 }
 .track-line .t{font-size:14.5px;font-weight:600;letter-spacing:-.02em;line-height:1.5;color:var(--text)}
 .track-line .d{margin-top:3px;font-size:13px;line-height:1.56;color:var(--text-2)}
-.track-line .pid{font-family:var(--mono);font-size:11px;color:var(--text-3);letter-spacing:.02em}
+.pat-list{margin-top:10px;padding-left:12px;border-left:1px solid var(--line)}
+.pat-list li{padding:0;margin:0 0 8px;font-size:12.5px;line-height:1.58;color:var(--text);letter-spacing:-.005em}
+.pat-list li:last-child{margin-bottom:0}
+.pat-list .pk{
+  display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;
+  color:var(--accent);border:1px solid rgba(77,191,166,.34);border-radius:2px;
+  padding:1px 5px;margin-right:7px;vertical-align:1.5px;line-height:1.4;white-space:nowrap
+}
+.pat-list .pd{display:block;margin-top:3px;font-family:var(--mono);font-size:10.5px;letter-spacing:.02em;color:var(--text-3)}
 
 /* founder card + photo */
 .f-card{
@@ -473,15 +482,15 @@ h2{
           </p>
 
           <h1 id="hero-title">
-            의료 현장의 물리적 숙련도를,<br>
-            <span class="dim">로봇의 언어로 바꿉니다.</span>
+            병원 전체가 돌아가는<br>
+            <span class="dim">물리적 상호작용을 데이터로.</span>
           </h1>
 
           <p class="lead">
             의료 현장을 아는 창업자가 여는 <strong>의료 피지컬 AI 데이터 B2B 인프라</strong>입니다.
-            소형 웨어러블 센서와 영상 스트림을 단일 시간축에 묶어, 로봇이 실제로 학습할 수 있는
-            표준 데이터로 공급합니다. 로봇은 이미 수술실 문턱까지 왔고, 그 로봇에 먹일 현장 데이터를
-            만드는 팀은 아직 없습니다.
+            수술 보조 로봇 하나가 아니라, 병원 전체가 돌아가는 모든 물리적 상호작용을
+            피지컬 AI의 언어로 바꿉니다. 소형 웨어러블 센서와 영상 스트림을 단일 시간축에 묶어,
+            로봇이 실제로 학습할 수 있는 표준 데이터로 공급합니다.
           </p>
 
           <p class="kicker-line">이 거대한 전환의 초입에서, 0→1을 함께 세우고 시장을 열어갈 기술 코파운더를 찾고 있습니다.</p>
@@ -514,8 +523,8 @@ h2{
 
       <div class="stats reveal" role="list">
         <div class="stat" role="listitem">
-          <span class="stat-v">KR102485460B1</span>
-          <span class="stat-k">등록 특허 · 공동발명자</span>
+          <span class="stat-v">특허 등록 1 · 출원 1</span>
+          <span class="stat-k">맞춤형 통계 분석 시스템 <span class="nw">(2023.01 등록)</span><br>블록체인 기반 데이터 분석 시스템 <span class="nw">(출원)</span></span>
         </div>
         <div class="stat" role="listitem">
           <span class="stat-v">2,000만+</span>
@@ -542,15 +551,16 @@ h2{
       </div>
 
       <div class="why-top reveal">
-        <h2 id="why-title">로봇은 이미 수술실 문턱까지 왔습니다.<br>없는 건 학습 데이터입니다.</h2>
+        <h2 id="why-title">로봇은 병원 문턱까지 왔습니다.<br>없는 건 현장이 돌아가는 물리 데이터입니다.</h2>
       </div>
 
       <div class="why-grid">
         <div class="reveal">
           <p class="sec-sub">
-            수술 보조 로봇이 임상 근처까지 들어왔지만, 그 로봇을 학습시킬 현장 조작 데이터는
-            인터넷에 없습니다. 문서에도 영상에도 남지 않는, 오직 현장에서만 기록되는 신호입니다.
-            문제는 데이터가 없다는 것보다, <b>표준 없이 흩어져 재사용되지 못한다는 것</b>입니다.
+            우리가 만드는 건 특정 수술실 로봇만을 위한 데이터가 아닙니다. 로컬 클리닉의 정밀 시술부터
+            병원의 처치·보조·현장 오퍼레이션까지, 의료 생태계 전체에서 일어나는 사람의 물리적 행위를
+            표준 데이터로 구조화해 의료 피지컬 AI의 기반 인프라를 구축합니다. 문제는 이 신호가
+            문서에도 영상에도 남지 않는다는 것, 그보다 <b>표준 없이 흩어져 재사용되지 못한다는 것</b>입니다.
           </p>
           <p class="pull">병목은 모델이 아니라,<br>세상에 없던 학습 데이터입니다.</p>
           <p class="sec-sub" style="margin-top:18px">
@@ -604,13 +614,13 @@ h2{
 
         <div class="track-col reveal">
           <p class="track-kicker"><b>Track B</b> <span class="sep">/</span> Global scale</p>
-          <h3>병원 술기 데이터로 확장합니다</h3>
+          <h3>병원 생태계 데이터로 확장합니다</h3>
           <p>
-            수술·시술 술기의 조작 데이터를 임상 라벨과 함께 축적해, 의료기기·로봇 기업과
+            처치·보조·시술까지 병원 현장의 조작 데이터를 임상 라벨과 함께 축적해, 의료기기·로봇 기업과
             연구실에 비독점으로 공급합니다. 한 건을 파는 구조가 아니라 1→N으로 재판매되는 구조입니다.
           </p>
           <dl class="track-rows">
-            <div class="track-row"><dt>수집</dt><dd>술기 단계 · 결과 라벨</dd></div>
+            <div class="track-row"><dt>수집</dt><dd>현장 단계 · 결과 라벨</dd></div>
             <div class="track-row"><dt>고객</dt><dd>로봇 · 의료기기 기업, 연구실</dd></div>
             <div class="track-row"><dt>구조</dt><dd>맞춤 납품 → 표준 데이터셋 재판매</dd></div>
           </dl>
@@ -692,8 +702,12 @@ h2{
           <div class="track-line">
             <span class="y">2021–2022</span>
             <div>
-              <div class="t">차라투(Zarathu) · 개발자 <span class="pid">KR102485460B1</span></div>
-              <div class="d">의료 데이터·의학통계 분석 소프트웨어를 실제로 개발·운영했습니다. 이 시절 시스템으로 등록 특허(공동발명자)도 냈습니다.</div>
+              <div class="t">차라투(Zarathu) · 개발자</div>
+              <div class="d">의료 데이터·의학통계 분석 소프트웨어를 실제로 개발·운영했습니다. 그때 만든 시스템으로 특허 2건을 냈습니다.</div>
+              <ul class="pat-list">
+                <li><span class="pk">등록</span>「맞춤형 통계 분석 서비스를 제공하는 시스템 및 시스템의 동작 방법」<span class="pd">2023.01.05 등록 · 공동발명자</span></li>
+                <li><span class="pk">출원</span>「블록체인에 기초하여 데이터의 분석 서비스를 제공하는 시스템 및 시스템의 동작 방법」</li>
+              </ul>
             </div>
           </div>
         </div>
