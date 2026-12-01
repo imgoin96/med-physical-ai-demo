@@ -16,7 +16,7 @@ Live: <https://imgoin96.github.io/med-physical-ai-demo/>
 ## Structure
 
 ```
-index.html      sections: hero · problem · data viewer · pipeline · founder · contact
+index.html      sections: hero · problem · data viewer · pipeline
 styles.css      dark engineering theme, 1px hairlines, tabular numerals, responsive
 app.js          scenario data generation, canvas plots, playback controls
 ```
@@ -81,4 +81,4 @@ Pages then serves `https://imgoin96.github.io/med-physical-ai-demo/` from the re
 
 ## Contact
 
-김가연 (Gayeon Kim) — <gayeonkim.md@gmail.com> · [open.kakao.com/o/sskYeyxh](https://open.kakao.com/o/sskYeyxh)
+김가연 (Gayeon Kim) — [open.kakao.com/o/sskYeyxh](https://open.kakao.com/o/sskYeyxh)
