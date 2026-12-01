@@ -1,0 +1,891 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>전략 플레이북 — 의료 피지컬 AI 데이터 인프라</title>
+<meta name="description" content="내부 전략 문서. 시장 논리, 수익 모델, 권리 구조, 실행 순서, 예상 질문.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0a0b0d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230a0b0d'/%3E%3Crect x='4.5' y='4.5' width='7' height='7' fill='none' stroke='%234dbfa6' stroke-width='1.2'/%3E%3C/svg%3E">
+<style>
+/* ==========================================================================
+   Internal strategy playbook — editorial, hairlines, whitespace.
+   No gradients, no rounded cards, no decorative bars or grids.
+   ========================================================================== */
+
+:root{
+  --bg:#0a0b0d;
+  --bg-raised:#0d0f12;
+  --line:#23272d;
+  --line-soft:#181b20;
+  --line-faint:#131619;
+  --text:#e9ecef;
+  --text-2:#a2abb5;
+  --text-3:#6b747e;
+  --accent:#4dbfa6;
+  --accent-dim:#2f7d6e;
+  --warn:#c9a45f;
+
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+
+  --wrap:1080px;
+  --pad:28px;
+}
+
+*{box-sizing:border-box}
+
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--sans);
+  font-size:16.5px;
+  line-height:1.72;
+  letter-spacing:-.006em;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+::selection{background:rgba(77,191,166,.18)}
+
+h1,h2,h3,h4{margin:0;font-weight:500;letter-spacing:-.02em}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+ol,ul,dl,dd,dt,figure,figcaption{margin:0;padding:0}
+li{list-style:none}
+strong{font-weight:500;color:var(--text)}
+
+:focus-visible{outline:2px solid var(--accent-dim);outline-offset:3px}
+
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+
+.skip{position:absolute;left:-9999px;top:0;background:var(--bg-raised);border:1px solid var(--line);padding:10px 14px;font-size:13px;z-index:60}
+.skip:focus{left:12px;top:12px}
+
+/* ---------- bar ---------- */
+
+.bar{
+  border-bottom:1px solid var(--line-soft);
+  background:rgba(10,11,13,.92);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  position:sticky;top:0;z-index:40;
+}
+.bar-in{
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+  height:56px;
+}
+.bar-id{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--text-3);white-space:nowrap;
+}
+.bar-id b{color:var(--text-2);font-weight:400}
+.bar-nav{display:flex;gap:22px}
+.bar-nav a{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;
+  color:var(--text-3);padding:2px 0;border-bottom:1px solid transparent;
+  transition:color .15s,border-color .15s;
+}
+.bar-nav a:hover{color:var(--text);border-bottom-color:var(--accent-dim)}
+.bar-tag{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--warn);
+  border:1px solid rgba(201,164,95,.32);
+  padding:3px 7px;white-space:nowrap;
+}
+
+/* ---------- hero ---------- */
+
+.hero{padding:84px 0 64px;border-bottom:1px solid var(--line-soft)}
+.kicker{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--text-3);margin-bottom:26px;
+}
+h1{
+  font-size:clamp(2rem,4.4vw,3.15rem);
+  line-height:1.16;letter-spacing:-.03em;
+  margin-bottom:26px;
+}
+h1 .nw{white-space:nowrap}
+h1 .sub{display:block;color:var(--text-2)}
+.lede{font-size:16.5px;line-height:1.8;color:var(--text-2);max-width:64ch}
+.lede strong{color:var(--text)}
+
+.meta{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  margin-top:44px;border-top:1px solid var(--line);
+}
+.meta div{padding:16px 18px 4px 0;border-right:1px solid var(--line-faint);min-width:0}
+.meta div:last-child{border-right:0}
+.meta dt{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--text-3);margin-bottom:6px;
+}
+.meta dd{font-size:12.5px;color:var(--text-2);line-height:1.5}
+
+/* ---------- contents ---------- */
+
+.toc{padding:40px 0 44px;border-bottom:1px solid var(--line-soft)}
+.toc ol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+.toc li{border-right:1px solid var(--line-faint);min-width:0}
+.toc li:last-child{border-right:0}
+.toc a{display:block;padding:0 16px 0 0;transition:color .15s}
+.toc a:hover .toc-t{color:var(--accent)}
+.toc-no{
+  display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;
+  color:var(--accent-dim);margin-bottom:8px;
+}
+.toc-t{display:block;font-size:13.5px;line-height:1.5;color:var(--text-2);transition:color .15s}
+
+/* ---------- sections ---------- */
+
+.sec{padding:76px 0 72px;border-bottom:1px solid var(--line-soft)}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:14px}
+.sec-no{
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;
+  color:var(--accent);min-width:34px;
+}
+.sec-label{
+  font-family:var(--mono);font-size:10px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--text-3);
+}
+h2{
+  font-size:clamp(1.5rem,2.9vw,2.05rem);
+  line-height:1.34;letter-spacing:-.026em;
+  max-width:26ch;margin-bottom:20px;
+}
+.sec-sub{font-size:15.5px;line-height:1.8;color:var(--text-2);max-width:70ch;margin-bottom:44px}
+
+h3{font-size:16.5px;line-height:1.5;letter-spacing:-.012em;margin-bottom:10px}
+h4{
+  font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--text-3);margin:38px 0 12px;
+}
+.body p{font-size:15px;line-height:1.82;color:var(--text-2);max-width:74ch}
+.body p + p{margin-top:14px}
+.body strong{color:var(--text)}
+
+/* note */
+.note{
+  border-left:1px solid var(--accent-dim);
+  padding:2px 0 2px 16px;margin:24px 0 0;max-width:70ch;
+}
+.note span{
+  display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--accent-dim);margin-bottom:6px;
+}
+.note p{font-size:13.5px;line-height:1.72;color:var(--text-3)}
+
+/* ---------- rows (definition tables) ---------- */
+
+.rows{border-top:1px solid var(--line);margin-top:12px}
+.rows > div{
+  display:grid;grid-template-columns:150px minmax(0,1fr);
+  gap:20px;padding:15px 0;border-bottom:1px solid var(--line-faint);
+}
+.rows dt{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;
+  color:var(--text-3);padding-top:4px;line-height:1.5;
+}
+.rows dd{font-size:14.5px;line-height:1.72;color:var(--text-2);min-width:0}
+.rows dd b{color:var(--text);font-weight:500}
+
+/* three-column log */
+.log{border-top:1px solid var(--line);margin-top:12px}
+.log > div{
+  display:grid;grid-template-columns:104px minmax(0,1.05fr) minmax(0,1.5fr);
+  gap:22px;padding:16px 0;border-bottom:1px solid var(--line-faint);
+}
+.log dt{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;
+  color:var(--accent-dim);padding-top:3px;font-variant-numeric:tabular-nums;
+}
+.log .ev{font-size:14.5px;color:var(--text);line-height:1.6}
+.log dd{font-size:13.5px;color:var(--text-2);line-height:1.68;min-width:0}
+.log dd span{
+  display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--text-3);margin-top:5px;
+}
+
+/* comparison table: label | A | B */
+.cmp{width:100%;border-collapse:collapse;margin-top:12px;table-layout:fixed}
+.cmp th,.cmp td{
+  text-align:left;vertical-align:top;
+  padding:13px 16px 14px 0;border-bottom:1px solid var(--line-faint);
+}
+.cmp thead th{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--text-3);border-bottom:1px solid var(--line);padding-top:0;padding-bottom:10px;
+}
+.cmp tbody th{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;
+  color:var(--text-3);font-weight:400;width:92px;
+}
+.cmp td{font-size:13.5px;line-height:1.66;color:var(--text-2)}
+.cmp td b{color:var(--text);font-weight:500}
+.cmp col.c1{width:92px}
+.cmp col.c2{width:auto}
+.cmp col.c3{width:38%}
+
+/* four models */
+.model{padding:34px 0 4px;border-top:1px solid var(--line)}
+.model:first-of-type{border-top:1px solid var(--line)}
+.model-head{display:flex;align-items:baseline;gap:14px;margin-bottom:8px}
+.model-no{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--accent-dim);
+  white-space:nowrap;
+}
+.model h3{margin-bottom:0}
+.model-line{font-size:14.5px;color:var(--text-2);margin:0 0 18px;max-width:66ch}
+.model .rows{margin-top:6px}
+.model .rows > div{grid-template-columns:112px minmax(0,1fr);padding:11px 0}
+
+/* phases */
+.phase{border-top:1px solid var(--line);padding:26px 0 24px}
+.phase-top{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.phase-id{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--accent)}
+.phase-when{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--text-3)}
+.phase-name{font-size:15.5px;color:var(--text)}
+.phase-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.phase-grid div{min-width:0}
+.phase-grid dt{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--text-3);margin-bottom:5px;
+}
+.phase-grid dd{font-size:13.5px;line-height:1.65;color:var(--text-2)}
+
+/* advantage list */
+.adv{border-top:1px solid var(--line);margin-top:12px}
+.adv > div{
+  display:grid;grid-template-columns:40px minmax(0,.9fr) minmax(0,1.7fr);
+  gap:20px;padding:18px 0;border-bottom:1px solid var(--line-faint);
+}
+.adv .n{font-family:var(--mono);font-size:10.5px;color:var(--accent-dim);padding-top:2px}
+.adv .t{font-size:14.5px;color:var(--text);line-height:1.55}
+.adv .d{font-size:13.5px;line-height:1.7;color:var(--text-2)}
+
+.pull{
+  margin:34px 0 0;padding:22px 0 22px 20px;
+  border-left:1px solid var(--accent);
+  font-size:clamp(1.05rem,2vw,1.3rem);line-height:1.6;color:var(--text);
+  max-width:34ch;letter-spacing:-.02em;
+}
+
+/* qa */
+.qa{border-top:1px solid var(--line)}
+.qa-item{padding:26px 0 24px;border-bottom:1px solid var(--line-faint)}
+.qa-q{
+  font-size:16px;line-height:1.6;color:var(--text);
+  margin-bottom:12px;max-width:60ch;
+}
+.qa-q span{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--accent-dim);margin-right:10px}
+.qa-a{font-size:14.5px;line-height:1.85;color:var(--text-2);max-width:72ch}
+.qa-a + .qa-a{margin-top:10px}
+
+/* evidence */
+.ev-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line);margin-top:12px}
+.ev-grid > div{padding:18px 24px 18px 0}
+.ev-grid > div + div{border-left:1px solid var(--line-faint);padding-left:24px}
+.ev-grid h4{margin:0 0 10px}
+.ev-grid li{
+  font-size:13.5px;line-height:1.6;color:var(--text-2);
+  padding:5px 0;border-bottom:1px solid var(--line-faint);display:flex;justify-content:space-between;gap:12px;
+}
+.ev-grid li:last-child{border-bottom:0}
+.ev-grid li em{font-style:normal;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--text-3);white-space:nowrap}
+
+/* footer */
+.foot{padding:34px 0 60px}
+.foot-in{
+  display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;
+  font-size:11.5px;color:var(--text-3);line-height:1.7;
+}
+.foot-in span{max-width:66ch}
+.foot-mono{font-family:var(--mono);letter-spacing:.06em;font-size:10px}
+
+/* ---------- responsive ---------- */
+
+@media (max-width:1000px){
+  .bar-nav{display:none}
+  .toc ol{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}
+  .toc li:nth-child(2n){border-right:0}
+  .toc li:nth-child(2n+1) a{padding-right:16px}
+  .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .meta div{padding:16px 18px 14px 0;border-bottom:1px solid var(--line-faint)}
+  .meta div:nth-child(2n){border-right:0}
+  .phase-grid{grid-template-columns:1fr 1fr}
+}
+
+@media (max-width:720px){
+  :root{--pad:18px}
+  body{font-size:16px;line-height:1.7}
+  .hero{padding:56px 0 48px}
+  h1{font-size:clamp(1.85rem,7.4vw,2.3rem);letter-spacing:-.032em}
+  .lede{font-size:15.5px}
+  .bar-id{font-size:9px;letter-spacing:.1em;white-space:normal}
+  .bar-tag{display:none}
+  .meta{grid-template-columns:1fr;margin-top:32px}
+  .meta div{border-right:0;padding:14px 0}
+  .toc{padding:32px 0 34px}
+  .toc ol{grid-template-columns:1fr;row-gap:0}
+  .toc li{border-right:0;border-bottom:1px solid var(--line-faint)}
+  .toc li:last-child{border-bottom:0}
+  .toc a{padding:12px 0}
+  .toc-no{margin-bottom:4px}
+  .sec{padding:56px 0 52px}
+  .sec-head{gap:12px;flex-wrap:wrap}
+  h2{max-width:none;margin-bottom:18px}
+  .sec-sub{margin-bottom:32px}
+  .rows > div{grid-template-columns:1fr;gap:4px;padding:13px 0}
+  .rows dt{padding-top:0}
+  .log > div{grid-template-columns:84px minmax(0,1fr);gap:12px 14px}
+  .log dd{grid-column:2}
+  .cmp,.cmp tbody,.cmp tr,.cmp th,.cmp td{display:block;width:100%}
+  .cmp colgroup{display:none}
+  .cmp thead{display:none}
+  .cmp tbody tr{padding:14px 0;border-bottom:1px solid var(--line-faint)}
+  .cmp tbody th{border-bottom:0;padding:0 0 8px;width:auto;color:var(--text-2);letter-spacing:.04em}
+  .cmp tbody td{border-bottom:0;padding:2px 0;font-size:13.5px}
+  .cmp tbody td::before{
+    content:attr(data-col);
+    display:block;font-family:var(--mono);font-size:9px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--text-3);margin-top:6px;
+  }
+  .model{padding:28px 0 4px}
+  .model-head{flex-wrap:wrap;gap:6px 12px}
+  .model .rows > div{grid-template-columns:1fr}
+  .phase-grid{grid-template-columns:1fr;gap:14px}
+  .phase-top{gap:8px 12px}
+  .adv > div{grid-template-columns:28px minmax(0,1fr);gap:6px 12px;padding:16px 0}
+  .adv .d{grid-column:2}
+  .ev-grid{grid-template-columns:1fr}
+  .ev-grid > div{padding:18px 0}
+  .ev-grid > div + div{border-left:0;border-top:1px solid var(--line);padding-left:0;padding-top:20px}
+  .pull{padding-left:16px}
+}
+
+/* ---------- print ---------- */
+
+@media print{
+  :root{
+    --bg:#ffffff;
+    --bg-raised:#ffffff;
+    --line:#c8ccd0;
+    --line-soft:#d5d9dd;
+    --line-faint:#e3e6e9;
+    --text:#101214;
+    --text-2:#2c3136;
+    --text-3:#5b636b;
+    --accent:#0f6e5c;
+    --accent-dim:#0f6e5c;
+    --warn:#7a5c14;
+    --wrap:100%;
+    --pad:0;
+  }
+  @page{margin:16mm 15mm}
+  html{scroll-behavior:auto}
+  body{background:#fff;color:#101214;font-size:9.6pt;line-height:1.62}
+  .bar,.toc,.skip{display:none}
+  .hero{padding:0 0 14mm;border-bottom:1px solid #c8ccd0}
+  .kicker{margin-bottom:6mm;color:#5b636b}
+  h1{font-size:24pt;line-height:1.15;margin-bottom:5mm;color:#101214}
+  h1 .sub{color:#2c3136}
+  h1 .nw{color:#101214}
+  .lede{font-size:10.2pt;line-height:1.6;color:#2c3136}
+  .meta{grid-template-columns:repeat(4,1fr);border-top:1px solid #c8ccd0;margin-top:8mm}
+  .meta div{padding:3mm 3mm 3mm 0}
+  .meta dd{font-size:8.4pt}
+  .sec{padding:9mm 0 7mm;break-inside:auto}
+  h2{font-size:15pt;line-height:1.3;max-width:none;break-after:avoid}
+  .sec-sub{font-size:9.4pt;margin-bottom:6mm}
+  h3{font-size:10.6pt;break-after:avoid}
+  h4{break-after:avoid;margin:6mm 0 2mm}
+  .body p,.qa-a{font-size:9.4pt;line-height:1.62}
+  .rows > div,.log > div,.adv > div,.phase,.qa-item,.model{break-inside:avoid}
+  .cmp{break-inside:avoid}
+  .cmp thead{display:table-header-group}
+  .note{break-inside:avoid;border-left-color:#0f6e5c}
+  .note p{font-size:8.6pt;color:#3a4046}
+  .pull{font-size:13pt;border-left-color:#0f6e5c;margin-top:6mm}
+  a{text-decoration:none;color:inherit}
+  .foot{padding:6mm 0 0;border-top:1px solid #c8ccd0}
+  .foot-in{font-size:7.8pt;color:#5b636b}
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<div class="bar">
+  <div class="wrap bar-in">
+    <span class="bar-id"><b>Medical Physical AI</b> / Strategy Playbook</span>
+    <nav class="bar-nav" aria-label="목차">
+      <a href="#why-now">01 Why Now</a>
+      <a href="#models">02 수익 모델</a>
+      <a href="#governance">03 IP·거버넌스</a>
+      <a href="#roadmap">04 실행</a>
+      <a href="#qa">05 Q&amp;A</a>
+    </nav>
+    <span class="bar-tag">Internal · Noindex</span>
+  </div>
+</div>
+
+<main id="main">
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Internal strategy document · v1.0 · 2026-12-02</p>
+    <h1>의료 피지컬 AI <span class="nw">데이터 인프라</span><span class="sub">전략 플레이북</span></h1>
+    <p class="lede">IR·TIPS·피칭 장표를 만들 때 그대로 인용할 수 있게 정리한 내부 문서다. 시장 논리, 수익 모델 네 가지, 권리 구조, 실행 순서, 예상 질문 다섯 개로 구성했다. <strong>각 절은 장표 한 장에 대응한다.</strong></p>
+    <dl class="meta">
+      <div><dt>기준일</dt><dd>2026-12-02</dd></div>
+      <div><dt>범위</dt><dd>의료 술기 촉각·조작 데이터 B2B</dd></div>
+      <div><dt>표기 원칙</dt><dd>확인값과 가정을 구분</dd></div>
+      <div><dt>열람</dt><dd>내부 전용 · 대외 배포 금지</dd></div>
+    </dl>
+  </div>
+</header>
+
+<nav class="toc" aria-label="문서 목차">
+  <div class="wrap">
+    <ol>
+      <li><a href="#why-now"><span class="toc-no">01</span><span class="toc-t">Why Now — 두뇌가 풀릴수록 데이터가 병목이 된다</span></a></li>
+      <li><a href="#models"><span class="toc-no">02</span><span class="toc-t">수익 모델 — 네 갈래와 매출 순서</span></a></li>
+      <li><a href="#governance"><span class="toc-no">03</span><span class="toc-t">IP·거버넌스 — 교수진은 자문, 데이터는 회사</span></a></li>
+      <li><a href="#roadmap"><span class="toc-no">04</span><span class="toc-t">실행 — Phase 0~3과 구조적 우위</span></a></li>
+      <li><a href="#qa"><span class="toc-no">05</span><span class="toc-t">Q&amp;A — 심사역이 물을 네 가지</span></a></li>
+    </ol>
+  </div>
+</nav>
+
+<!-- ============================ 01 ============================ -->
+<section class="sec" id="why-now">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">01</span>
+      <span class="sec-label">Why Now &amp; Market Engine</span>
+    </div>
+    <h2>범용 두뇌가 풀릴수록, 의료 손감각 데이터의 값이 오른다</h2>
+    <p class="sec-sub">Physical Intelligence의 행보는 로봇 두뇌가 상품이 되는 과정을 보여준다. 두뇌가 오픈소스와 API로 풀리면 남는 병목은 학습 데이터다. 그중에서도 일반인이 만들 수 없는 데이터가 남는다.</p>
+
+    <div class="body">
+      <dl class="log">
+        <div>
+          <dt>2024-10</dt>
+          <dd class="ev">π0 공개</dd>
+          <dd>범용 조작 정책(VLA)의 기준점. 카메라 영상과 명령을 받아 로봇 동작을 출력한다.</dd>
+        </div>
+        <div>
+          <dt>2025-02</dt>
+          <dd class="ev">openpi 오픈소스</dd>
+          <dd>π0 가중치와 파인튜닝 코드를 공개했다. 자사 로봇의 소량·중간 규모 데이터로 맞추는 것이 주 용도라고 밝혔다.</dd>
+        </div>
+        <div>
+          <dt>2025-04</dt>
+          <dd class="ev">π0.5 공개</dd>
+          <dd>처음 보는 공간으로의 일반화를 개선한 버전. 두뇌의 범용성이 한 단계 올라갔다.</dd>
+        </div>
+        <div>
+          <dt>2026-10-13</dt>
+          <dd class="ev">Pi API 베타</dd>
+          <dd>데이터를 올리고 파인튜닝한 뒤 호스팅 추론으로 쓰는 구조. 두뇌 자체가 API 상품이 됐다.<span>출처 · pi.website 블로그</span></dd>
+        </div>
+        <div>
+          <dt>2026-10-27</dt>
+          <dd class="ev">약 $20B 밸류에이션 협상 보도</dd>
+          <dd>블룸버그 보도. 조인이 끝난 투자가 아니고, 보도 시점 매출은 없었다. 이전 라운드는 $11.5B로 보도됐다.<span>IR 표기 · “보도된 협상 단계”</span></dd>
+        </div>
+      </dl>
+
+      <div class="note">
+        <span>주의</span>
+        <p>마지막 줄은 확정된 투자 유치가 아니다. 심사 자리에서는 숫자를 앞세우지 않고, 두뇌가 API로 상품화됐다는 구조를 먼저 설명한다. 숫자를 말할 때는 “블룸버그가 보도한 협상 단계”라고 붙인다.</p>
+      </div>
+
+      <h4>왜 데이터가 병목이 되는가</h4>
+      <p>두뇌가 공개되면 로봇을 만드는 문턱은 내려간다. 대신 학습에 넣을 데이터를 각자 구해야 하고, 데이터를 가진 쪽이 가격을 정한다. Physical Intelligence가 모델을 잘 만들수록 그 모델을 의료에 맞추려는 회사가 늘고, 그 회사들이 우리에게 데이터를 요청한다.</p>
+      <p>의료 술기의 힘·각도·조직 반응은 웹에서 긁을 수 없고, 물리 시뮬레이션만으로 대신할 수 없으며, 환자에게서 대량으로 모을 수도 없다. 이 세 조건이 겹치는 데이터는 공급이 구조적으로 부족하다. 로봇 데이터셋 780시간을 모은 대형 프로젝트에서도 실제 조직에 닿는 미세 접촉과 사람 손 시술 데이터는 거의 비어 있었다.</p>
+
+      <h4>LeRobot과 openpi는 역할이 다르다</h4>
+      <table class="cmp">
+        <colgroup><col class="c1"><col class="c2"><col class="c3"></colgroup>
+        <thead>
+          <tr><th scope="col">구분</th><th scope="col">무엇인가</th><th scope="col">우리가 쓰는 방식</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">LeRobot</th>
+            <td>에피소드 단위 데이터 규격과 학습·추론 도구. Hugging Face가 관리한다.</td>
+            <td data-col="우리 사용">수집기 출력 포맷. 고객이 우리 데이터를 별도 변환 없이 학습에 넣게 한다.</td>
+          </tr>
+          <tr>
+            <th scope="row">openpi</th>
+            <td>π0·π0.5 가중치와 파인튜닝 코드. Physical Intelligence가 공개했다.</td>
+            <td data-col="우리 사용">우리 데이터가 실제로 학습되는지 검증하는 도구. 학습 데이터는 LeRobot 형식으로 변환해 넣는다.</td>
+          </tr>
+          <tr>
+            <th scope="row">Isaac Sim</th>
+            <td>NVIDIA 물리 시뮬레이터. 조명·마찰·물성을 바꿔 학습 장면을 다시 만든다.</td>
+            <td data-col="우리 사용">실측 데이터 증폭과 재현 영상. 투자·영입 데모의 배경이 된다.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="margin-top:18px">LeRobot은 그릇이고 openpi는 그 그릇의 데이터를 먹고 학습하는 모델이다. 둘을 구분해야 “우리 데이터가 표준인가”와 “우리 데이터로 학습이 되는가”를 각각 증명할 수 있다.</p>
+
+      <h4>openpi 파인튜닝의 사업적 용도 세 가지</h4>
+      <dl class="rows">
+        <div>
+          <dt>① 품질 보증서</dt>
+          <dd>같은 과제를 20회 수행하는 실험에서 파인튜닝 전 성공률 30%, 후 75% 같은 비교를 만든다(예시 수치). 고객에게 데이터 스펙 문서보다 이 곡선이 먼저 팔린다. “학습 가능한 형태”라는 말을 숫자로 바꾸는 작업이다.</dd>
+        </div>
+        <div>
+          <dt>② 스펙 역설계</dt>
+          <dd>파인튜닝이 안 되는 구간을 보면 어떤 축이 부족한지 드러난다. 힘 해상도, 샘플링 주기, 라벨 단위 중 무엇인지 확인하고 다음 납품 스펙을 정한다. 고객 요구를 받아 적는 대신 학습 결과로 스펙을 제안한다.</dd>
+        </div>
+        <div>
+          <dt>③ 투자·CTO 데모</dt>
+          <dd>30초 재현 영상 한 편이 설명보다 낫다. Isaac에서 같은 동작을 재생하고 openpi가 그 데이터로 만든 정책을 보여주면, 기술팀 없이도 파이프라인이 작동한다는 사실이 전달된다.</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 02 ============================ -->
+<section class="sec" id="models">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">02</span>
+      <span class="sec-label">Business Playbook</span>
+    </div>
+    <h2>수익 모델은 네 갈래, 순서가 있다</h2>
+    <p class="sec-sub">첫 매출은 교육·평가 툴에서 낸다. 계약 매출은 주문형 데이터로 만든다. 마진은 합성 데이터와 인허가용 데이터에서 회수한다. 네 모델은 같은 수집 파이프라인을 공유하므로 하나를 팔 때마다 다음 모델의 원가가 내려간다.</p>
+
+    <div class="model">
+      <div class="model-head">
+        <span class="model-no">Model 1</span>
+        <h3>의사 교육·술기 평가 툴 (SaaS)</h3>
+      </div>
+      <p class="model-line">데이터를 사는 사람에게 팔면서, 그 과정에서 데이터를 돈 받고 모은다.</p>
+      <dl class="rows">
+        <div><dt>고객</dt><dd>의대 술기교육실, 학회 교육 프로그램, 미용기기·제약사 교육, 병원 원내 교육</dd></div>
+        <div><dt>상품</dt><dd>숙련자와 저연차의 손감각·압력 비교 리포트, 팬텀 훈련 코칭, 학회 워크숍 패키지</dd></div>
+        <div><dt>과금</dt><dd>기관 연 구독, 워크숍 건당, 리포트 건당</dd></div>
+        <div><dt>계약 핵심</dt><dd>수집 데이터의 <b>비독점 재판매 조항</b>을 구독 계약에 넣는다. 교육용으로 모은 데이터를 로봇 학습용으로 다시 팔 수 있어야 이 모델이 성립한다.</dd></div>
+        <div><dt>왜 먼저</dt><dd>팬텀 구간은 IRB가 필요 없고, 구매 결정권자가 교육 담당 한 사람이라 도입이 빠르다. 리포트가 눈에 보여서 가격 설명이 쉽다.</dd></div>
+      </dl>
+    </div>
+
+    <div class="model">
+      <div class="model-head">
+        <span class="model-no">Model 2</span>
+        <h3>주문형 데이터 (DaaS)</h3>
+      </div>
+      <p class="model-line">고객이 실패한 지점만 골라 찍어 준다. Scale AI가 라벨링에서 만든 구조를 촉각 데이터에 옮긴다.</p>
+      <dl class="rows">
+        <div><dt>고객</dt><dd>로봇 스타트업, 의료기기 제조사, 대학·연구실</dd></div>
+        <div><dt>상품</dt><dd>“특정 부위·각도·조직 조건 데이터 1,000건” 같은 스펙 주문. 라벨과 메타데이터 포함.</dd></div>
+        <div><dt>과금</dt><dd>건당 견적. 초기 500만~5,000만 원대(가정, 협상 전)</dd></div>
+        <div><dt>왜</dt><dd>재고가 없고 고객이 원하는 엣지케이스만 채운다. 데이터가 없어서 못 만드는 기능을 대신 채워 주는 상품이라 예산이 이미 잡혀 있다.</dd></div>
+        <div><dt>주의</dt><dd>맞춤 납품에는 재판매 제한이 붙고 마진이 낮다. 같은 데이터를 표준셋으로 전환할 수 있는 조항을 남긴다.</dd></div>
+      </dl>
+    </div>
+
+    <div class="model">
+      <div class="model-head">
+        <span class="model-no">Model 3</span>
+        <h3>Sim-to-Real 합성 데이터 증폭</h3>
+      </div>
+      <p class="model-line">실측 100건을 1만 건으로 늘려, 같은 원가로 여러 번 판다.</p>
+      <dl class="rows">
+        <div><dt>고객</dt><dd>시뮬레이션으로 학습하는 로봇 회사, VLA 모델 팀</dd></div>
+        <div><dt>상품</dt><dd>실측 데이터와 Isaac Sim 환경 변형본. 조명, 접근 각도, 조직 물성, 마찰을 바꿔 생성한다.</dd></div>
+        <div><dt>과금</dt><dd>데이터셋 라이선스, 증폭 파이프라인 셋업비</dd></div>
+        <div><dt>왜</dt><dd>물리 엔진 비용은 고정이고 실측은 한 번만 하면 된다. 건수가 늘어도 원가가 거의 늘지 않는 매출이다.</dd></div>
+        <div><dt>조건</dt><dd>실측 홀드아웃으로 sim-real 갭을 검증해 함께 납품한다. 갭 수치가 없으면 합성 데이터는 팔리지 않는다.</dd></div>
+      </dl>
+    </div>
+
+    <div class="model">
+      <div class="model-head">
+        <span class="model-no">Model 4</span>
+        <h3>의료기기·제약 R&amp;D·인허가용 정량 데이터</h3>
+      </div>
+      <p class="model-line">인허가 문서에 들어가는 데이터는 단가가 다르다.</p>
+      <dl class="rows">
+        <div><dt>고객</dt><dd>주사기·필러·카테터·자동주입기 제조사, 임상시험 CRO</dd></div>
+        <div><dt>상품</dt><dd>조직 저항감, 주입 압력, 사용성(Human Factors) 시험 데이터. 기기 세대 변경 전후 비교.</dd></div>
+        <div><dt>과금</dt><dd>프로젝트 단위 2,000만~5,000만 원(가정). 반복 시험은 연간 계약.</dd></div>
+        <div><dt>왜</dt><dd>인허가용 데이터는 한 번 채택되면 제품 세대가 바뀔 때마다 다시 필요하다. 의료기기 회사는 술기자 풀과 측정 장비를 상시로 두기 어렵다.</dd></div>
+        <div><dt>주의</dt><dd>품질 문서(GxP) 요구가 붙는다. 초기에는 규제 제출용이 아닌 R&amp;D 내부 검증 데이터로 시작하고, 요구가 확인되면 문서 체계를 갖춘다.</dd></div>
+      </dl>
+    </div>
+
+    <h4>네 모델 비교</h4>
+    <table class="cmp">
+      <colgroup><col class="c1"><col class="c2"><col class="c3"></colgroup>
+      <thead>
+        <tr><th scope="col">모델</th><th scope="col">첫 매출 · 마진</th><th scope="col">확장 방식 · 리스크</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">1 교육·평가</th><td data-col="첫 매출 · 마진">3~6개월 · 중</td><td data-col="확장 · 리스크">기관 수를 늘린다 · 교육 예산 축소</td></tr>
+        <tr><th scope="row">2 주문형</th><td data-col="첫 매출 · 마진">3~9개월 · 낮음~중</td><td data-col="확장 · 리스크">고객 수를 늘린다 · 재판매 제한</td></tr>
+        <tr><th scope="row">3 합성 증폭</th><td data-col="첫 매출 · 마진">6~12개월 · 높음</td><td data-col="확장 · 리스크">데이터셋 수를 늘린다 · sim-real 갭</td></tr>
+        <tr><th scope="row">4 기기 R&amp;D</th><td data-col="첫 매출 · 마진">6~18개월 · 높음</td><td data-col="확장 · 리스크">제품 세대마다 반복 · 품질 문서 요구</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note">
+      <span>가정</span>
+      <p>시점과 단가는 파일럿 1곳을 기준으로 잡은 내부 가정이다. IR에서는 첫 계약 시점을 약속하지 않고 파이프라인 단계로 말한다. 금액은 견적 전 수치이므로 고객에게 먼저 제시하지 않는다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 03 ============================ -->
+<section class="sec" id="governance">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">03</span>
+      <span class="sec-label">IP &amp; Governance</span>
+    </div>
+    <h2>교수진은 자문으로, 데이터 권리는 회사로</h2>
+    <p class="sec-sub">임상 접근은 교수진에게서 받고, 지분과 데이터 소유는 회사에 남긴다. 이 두 가지를 처음에 분리해 두면 나중에 협상할 것이 줄어든다.</p>
+
+    <div class="body">
+      <h4>공동창업자로 모시지 않는 이유</h4>
+      <table class="cmp">
+        <colgroup><col class="c1"><col class="c2"><col class="c3"></colgroup>
+        <thead>
+          <tr><th scope="col">구분</th><th scope="col">공동창업자</th><th scope="col">임상 자문단 (CAB)</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">지분</th><td data-col="공동창업자">초기 10~30% 희석. 일하지 않는 지분(Dead Equity) 위험</td><td data-col="임상 자문단">0.5~2% 조건부 스톡옵션 또는 자문료. 베스팅 2~3년</td></tr>
+          <tr><th scope="row">의사결정</th><td data-col="공동창업자">이사회·주주 동의가 필요해 속도가 느려진다</td><td data-col="임상 자문단">자문만 한다. 의결권 없음</td></tr>
+          <tr><th scope="row">산학협력단</th><td data-col="공동창업자">연구과제로 묶이면 IP와 데이터 권리가 기관에 걸린다</td><td data-col="임상 자문단">개인 자문 계약으로 분리. 소속기관과는 별도 협의</td></tr>
+          <tr><th scope="row">역할</th><td data-col="공동창업자">경영 참여. 역할이 어긋나면 이탈 비용이 크다</td><td data-col="임상 자문단">논문 공저, 임상 자문, 파일럿 연결</td></tr>
+          <tr><th scope="row">종료</th><td data-col="공동창업자">지분 회수가 어렵다</td><td data-col="임상 자문단">자문 종료 시 미베스팅분 소멸</td></tr>
+        </tbody>
+      </table>
+
+      <p style="margin-top:20px">교수진이 원하는 것은 대개 지분이 아니라 논문과 임상적 의미다. 논문 공저와 자문료로 그 욕구를 채우고, 지분은 기술과 실행을 맡는 사람에게 남긴다. 자문 계약에는 회사가 수집한 데이터의 사용권, 비독점 조건, 자문 내용의 비밀유지를 넣는다. 구두 합의로 시작하지 않는다.</p>
+
+      <h4>데이터 권리 분리</h4>
+      <table class="cmp">
+        <colgroup><col class="c1"><col class="c2"><col class="c3"></colgroup>
+        <thead>
+          <tr><th scope="col">구분</th><th scope="col">학술용</th><th scope="col">상업용</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">제공 범위</th><td data-col="학술용">요약 통계, 비교표, 그래프</td><td data-col="상업용"><b>풀 시계열 원시 데이터셋</b></td></tr>
+          <tr><th scope="row">형식</th><td data-col="학술용">분석 결과물, 재현 스크립트</td><td data-col="상업용">LeRobot·HDF5 에피소드 단위</td></tr>
+          <tr><th scope="row">공개</th><td data-col="학술용">논문 투고 전 회사 검토, 공동저자 표기</td><td data-col="상업용">고객별 라이선스 계약</td></tr>
+          <tr><th scope="row">소유</th><td data-col="학술용">회사. 사용권만 부여</td><td data-col="상업용"><b>회사 100%</b></td></tr>
+          <tr><th scope="row">재판매</th><td data-col="학술용">금지</td><td data-col="상업용">비독점 재판매 허용</td></tr>
+        </tbody>
+      </table>
+
+      <h4>지켜야 할 다섯 가지</h4>
+      <dl class="rows">
+        <div><dt>01 수집 주체</dt><dd>회사 장비로 회사가 수집하고, 병원은 장소와 술기자를 제공한다. 데이터 소유 조항을 계약서에 먼저 넣는다.</dd></div>
+        <div><dt>02 식별정보</dt><dd>환자·술기자 식별정보는 수집 단계에서 제거한다. study ID로 가명 처리하고 원본 매핑은 병원이 보관한다.</dd></div>
+        <div><dt>03 동의 범위</dt><dd>참여 동의에 상업적 활용을 포함한다. 나중에 범위를 넓히려면 재동의가 필요하고, 그 사이 데이터는 쓸 수 없다.</dd></div>
+        <div><dt>04 계약 형태</dt><dd>산학협력단 연구과제로 받지 않는다. 연구과제 IP는 기관에 묶인다. 회사 용역 또는 개인 자문 계약으로 처리한다.</dd></div>
+        <div><dt>05 대외 소개</dt><dd>임상 적용 논의에 한정한다. 수집기 하드웨어 스펙과 라벨 체계는 공개하지 않는다.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 04 ============================ -->
+<section class="sec" id="roadmap">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">04</span>
+      <span class="sec-label">Execution &amp; Positioning</span>
+    </div>
+    <h2>Phase 0에서 시작해 Phase 3에서 표준을 쥔다</h2>
+    <p class="sec-sub">IRB 부담이 낮은 구간부터 데이터를 쌓고, 매출이 나오는 구간에서 규모를 키운다. 각 단계의 결과는 다음 단계 IRB와 계약의 근거가 된다.</p>
+
+    <div class="phase">
+      <div class="phase-top">
+        <span class="phase-id">Phase 0</span>
+        <span class="phase-when">2027-01 ~ 02</span>
+        <span class="phase-name">OSCE 팬텀 모형 파일럿</span>
+      </div>
+      <dl class="phase-grid">
+        <div><dt>대상</dt><dd>OSCE 팬텀 모형. 환자 미접촉</dd></div>
+        <div><dt>규모</dt><dd>30~50건</dd></div>
+        <div><dt>산출물</dt><dd>표준 포맷 확정, openpi Before/After 데모, Isaac 재현 영상</dd></div>
+        <div><dt>IRB</dt><dd>불필요 · 0일(모형)</dd></div>
+        <div><dt>비용</dt><dd>100만 원 이내 실험</dd></div>
+        <div><dt>통과 기준</dt><dd>파인튜닝 전후 성공률 차이가 나오는가</dd></div>
+      </dl>
+    </div>
+
+    <div class="phase">
+      <div class="phase-top">
+        <span class="phase-id">Phase 1</span>
+        <span class="phase-when">2027-03 ~ 06</span>
+        <span class="phase-name">미용의원 대표원장 병목, 학회 교육</span>
+      </div>
+      <dl class="phase-grid">
+        <div><dt>대상</dt><dd>미용의원 1곳(대표원장), 학회 교육 프로그램</dd></div>
+        <div><dt>규모</dt><dd>첫 시술 1종 300~500건</dd></div>
+        <div><dt>산출물</dt><dd>유료 구독 리포트, 학회 워크숍, 첫 매출</dd></div>
+        <div><dt>IRB</dt><dd>로컬 비접촉 관찰·공용 IRB 3~6주</dd></div>
+        <div><dt>계약</dt><dd>데이터 처리 계약, 비독점 재판매 조항</dd></div>
+        <div><dt>통과 기준</dt><dd>원장이 다음 달에도 돈을 내는가</dd></div>
+      </dl>
+    </div>
+
+    <div class="phase">
+      <div class="phase-top">
+        <span class="phase-id">Phase 2</span>
+        <span class="phase-when">2027-07 ~ 2028</span>
+        <span class="phase-name">대학병원 단기관, 일본 치바대 CFME</span>
+      </div>
+      <dl class="phase-grid">
+        <div><dt>대상</dt><dd>대학병원 단기관 3~5곳, 치바대 CFME</dd></div>
+        <div><dt>규모</dt><dd>다기관·다과목</dd></div>
+        <div><dt>산출물</dt><dd>공동 논문, 공학 QA 공동세미나, 표준 스키마 제안</dd></div>
+        <div><dt>IRB</dt><dd>단기관 심의 3~6개월~1년</dd></div>
+        <div><dt>일본</dt><dd>2027-05~06 인제–치바 세미나에 맞춘 사전 티타임</dd></div>
+        <div><dt>주의</dt><dd>데이터 반출은 별도 계약. 세미나 참석과 데이터 제공은 별개다</dd></div>
+      </dl>
+    </div>
+
+    <div class="phase">
+      <div class="phase-top">
+        <span class="phase-id">Phase 3</span>
+        <span class="phase-when">2028 ~</span>
+        <span class="phase-name">글로벌 B2B, 표준 라이선스, 엑싯</span>
+      </div>
+      <dl class="phase-grid">
+        <div><dt>대상</dt><dd>글로벌 VLA·로봇·의료기기 기업</dd></div>
+        <div><dt>상품</dt><dd>표준 데이터셋 카탈로그, API</dd></div>
+        <div><dt>산출물</dt><dd>비독점 라이선스 매출, 표준 채택</dd></div>
+        <div><dt>계약</dt><dd>표준 라이선스, 데이터 사용 범위 조항</dd></div>
+        <div><dt>엑싯</dt><dd>3~5년 차 M&amp;A. IPO를 전제로 하지 않는다</dd></div>
+        <div><dt>전제</dt><dd>Phase 1~2에서 반복 매출과 논문이 먼저</dd></div>
+      </dl>
+    </div>
+
+    <div class="note">
+      <span>순서</span>
+      <p>Phase 0의 30~50건으로 Before/After 곡선이 나오지 않으면 Phase 1 예산을 쓰지 않는다. 실패를 먼저 확인하는 것이 순서다. 수량은 목표치이고 파일럿 결과로 조정한다.</p>
+    </div>
+
+    <h4>구조적 우위</h4>
+    <div class="adv">
+      <div>
+        <span class="n">01</span>
+        <span class="t">인허가 장벽이 없다</span>
+        <span class="d">진단·치료를 권고하는 소프트웨어(SaMD)를 만들지 않는다. 데이터를 납품하므로 식약처 허가와 수가 협상이 필요 없다. 경쟁사가 인허가에 3~5년을 쓰는 동안 계약 매출을 만들 수 있다.</span>
+      </div>
+      <div>
+        <span class="n">02</span>
+        <span class="t">비독점 1→N</span>
+        <span class="d">같은 데이터셋을 여러 고객에 판다. 맞춤 납품은 현금흐름, 표준셋은 마진을 만든다. 고객이 늘어도 수집 원가는 그대로다.</span>
+      </div>
+      <div>
+        <span class="n">03</span>
+        <span class="t">임상 접근권</span>
+        <span class="d">서울에서 팀을 만들고 부울경·전국 대학병원 네트워크를 함께 쓴다. 로봇 회사가 돈으로 살 수 없는 것이 이 접근권이다.</span>
+      </div>
+      <div>
+        <span class="n">04</span>
+        <span class="t">포맷 선점</span>
+        <span class="d">LeRobot·openpi 생태계가 의료 술기 스키마를 아직 정하지 않았다. 우리 수집기가 그 포맷을 먼저 쓰면 고객의 전환 비용이 우리 편에 선다.</span>
+      </div>
+    </div>
+
+    <p class="pull">수술 로봇 회사와 경쟁하지 않는다. 그 회사가 학습에 쓰는 데이터를 공급한다.</p>
+  </div>
+</section>
+
+<!-- ============================ 05 ============================ -->
+<section class="sec" id="qa">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">05</span>
+      <span class="sec-label">Pitching Q&amp;A</span>
+    </div>
+    <h2>심사역이 물을 네 가지</h2>
+    <p class="sec-sub">답은 짧게 시작하고 숫자로 끝낸다. 모르는 것은 모른다고 말한 뒤 다음 단계에서 확인하겠다고 붙인다.</p>
+
+    <div class="qa">
+      <div class="qa-item">
+        <p class="qa-q"><span>Q1</span>왜 직접 로봇이나 진단 AI 모델을 만들지 않고 데이터를 파나요?</p>
+        <p class="qa-a">로봇을 만들면 로봇 회사와 경쟁하고, 진단 모델을 만들면 식약처 허가와 병원 도입, 수가 협상을 통과해야 합니다. 둘 다 자본과 시간이 열 배 듭니다. 데이터는 그 앞단입니다.</p>
+        <p class="qa-a">로봇 회사가 모델을 잘 만들수록 우리 데이터의 단가가 오르고, 우리는 그 회사의 공급자가 됩니다. 같은 데이터를 여러 고객에 비독점으로 팔 수 있어 매출 구조도 1→N입니다.</p>
+      </div>
+
+      <div class="qa-item">
+        <p class="qa-q"><span>Q2</span>대학이나 교수님 데이터면 나중에 저작권, 산학협력단 문제가 생기지 않나요?</p>
+        <p class="qa-a">처음부터 회사가 수집 주체입니다. 회사 장비로 회사가 수집하고, 병원은 장소와 술기자를 제공합니다. 계약서에 데이터 소유와 상업적 활용 범위를 먼저 넣고, 식별정보는 수집 단계에서 제거합니다.</p>
+        <p class="qa-a">교수진에게는 요약 통계와 논문 공저를 드리고, 원시 데이터셋과 상업 공급권은 회사가 갖습니다. 연구과제로 받지 않고 용역·자문 계약으로 처리해 산학협력단 IP 조항에 묶이지 않게 합니다. 남는 위험은 계약서 문구와 동의 범위이므로 첫 파일럿 전에 법률 검토를 한 번 받습니다.</p>
+      </div>
+
+      <div class="qa-item">
+        <p class="qa-q"><span>Q3</span>초기 데이터가 적을 텐데 어떻게 스케일업하나요?</p>
+        <p class="qa-a">한 시술을 깊게 표준화하고 복제합니다. Phase 0에서 30~50건으로 포맷과 라벨을 확정하고, Phase 1에서 한 의원의 같은 시술을 300~500건 쌓습니다. 여기서 나온 기준을 다른 의원, 다른 과, 다른 병원에 그대로 적용합니다.</p>
+        <p class="qa-a">실측 100건은 Isaac Sim 변형으로 1만 건까지 늘리고, 고객이 요청하는 엣지케이스는 주문형으로 채웁니다. 양보다 먼저 잡아야 하는 것은 같은 조건에서 반복 수집되는 파이프라인입니다.</p>
+      </div>
+
+      <div class="qa-item">
+        <p class="qa-q"><span>Q4</span>비개발자 의대생 창업자인데 기술 실행이 가능한가요?</p>
+        <p class="qa-a">혼자 다 한다고 말하지 않습니다. 제 역할은 임상 접근, 술기 정의, 라벨 설계, 고객 계약입니다. 기술은 CTO와 임베디드 엔지니어가 맡습니다.</p>
+        <p class="qa-a">지금까지 v0.1 수집기(ESP32, 압력센서, IMU)를 직접 만들어 문서화했고, 학습은 공개된 openpi와 LeRobot 위에서 돌립니다. 모델을 새로 만드는 팀이 아닙니다. CTO 없이 제품을 내겠다는 계획도 없습니다.</p>
+        <p class="qa-a">심사에서 물어야 할 것은 “혼자 할 수 있나”가 아니라 “CTO를 데려올 근거가 있나”입니다. 그 근거는 팬텀 데이터와 Before/After 데모입니다.</p>
+      </div>
+    </div>
+
+    <h4>현재 증빙 상태</h4>
+    <div class="ev-grid">
+      <div>
+        <h4>있는 것</h4>
+        <ul>
+          <li>특허 등록 1건 · 출원 1건 <em>2023~</em></li>
+          <li>v0.1 수집기 설계·제조 문서 <em>검증 전</em></li>
+          <li>팬텀 파일럿 계획 <em>2027-01</em></li>
+          <li>교수진·의원 접촉 <em>확정 아님</em></li>
+        </ul>
+      </div>
+      <div>
+        <h4>없는 것</h4>
+        <ul>
+          <li>CTO · 임베디드 엔지니어 <em>영입 중</em></li>
+          <li>고객 LOI <em>0건</em></li>
+          <li>IRB 승인 <em>0건</em></li>
+          <li>매출 <em>0원</em></li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin-top:18px;font-size:13.5px;color:var(--text-3);max-width:70ch">IR에서는 있는 것부터 말하고 없는 것을 먼저 밝힌다. 없는 것을 숨기면 Q&amp;A 전체가 무너진다.</p>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>내부 전략 문서. 검색 비노출(robots: noindex, nofollow)로 설정되어 있고 외부 페이지에서 링크하지 않는다. 대외 배포하지 않는다.</span>
+    <span class="foot-mono">2026-12-02 · v1.0 · INTERNAL</span>
+  </div>
+</footer>
+
+</main>
+
+</body>
+</html>
