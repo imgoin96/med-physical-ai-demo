@@ -634,87 +634,6 @@ input[type="range"]::-moz-range-thumb {
   margin-right: 12px;
 }
 
-/* ---------------- founder ---------------- */
-
-.founder-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  gap: 56px;
-  align-items: start;
-}
-.founder-id .section-title { margin-bottom: 10px; max-width: none; }
-.founder-id .en {
-  color: var(--dim); font-size: 0.58em; margin-left: 10px;
-  font-family: var(--mono); letter-spacing: 0.02em;
-}
-.founder-role { font-size: 14px; color: var(--muted); margin-bottom: 22px; }
-.founder-note {
-  font-size: 14.5px; line-height: 1.78; color: var(--muted);
-  border-left: 1px solid var(--accent-dim); padding-left: 16px;
-}
-.track-row {
-  display: grid;
-  grid-template-columns: 96px minmax(0, 1fr);
-  gap: 18px;
-  padding: 15px 0 16px;
-  border-top: 1px solid var(--line-soft);
-}
-.track-row:first-child { border-top: 1px solid var(--line); }
-.track-year {
-  font-family: var(--mono);
-  font-size: 11.5px;
-  color: var(--dim);
-  font-variant-numeric: tabular-nums;
-  padding-top: 2px;
-  white-space: nowrap;
-}
-.track-name { display: block; font-size: 14.5px; color: var(--text); }
-.track-desc { display: block; font-size: 13px; color: var(--muted); line-height: 1.6; margin-top: 2px; }
-
-/* ---------------- hiring ---------------- */
-
-.hiring-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  gap: 56px;
-  align-items: start;
-}
-#contact .section-title { max-width: 34ch; }
-.hiring-copy > p { font-size: 15px; color: var(--muted); line-height: 1.8; }
-.hiring-list { margin-top: 24px; }
-.hiring-list li {
-  display: flex; gap: 16px; align-items: baseline;
-  padding: 13px 0;
-  border-top: 1px solid var(--line-soft);
-  font-size: 14px; color: var(--text);
-}
-.hiring-list li span {
-  font-family: var(--mono); font-size: 10.5px; color: var(--accent-dim);
-}
-.hiring-foot { margin-top: 16px; font-size: 12.5px; color: var(--dim); }
-
-.contact-card {
-  border: 1px solid var(--line);
-  background: var(--panel);
-  padding: 22px 22px 20px;
-}
-.contact-k {
-  font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em;
-  text-transform: uppercase; color: var(--dim); margin-bottom: 10px;
-}
-.contact-mail {
-  display: block;
-  font-size: clamp(15px, 1.7vw, 18px);
-  letter-spacing: -0.01em;
-  color: var(--text);
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 12px;
-  word-break: break-all;
-  transition: color .16s, border-color .16s;
-}
-.contact-mail:hover { color: var(--accent); border-bottom-color: var(--accent-dim); }
-.contact-note { font-size: 12.5px; color: var(--dim); line-height: 1.65; margin-top: 14px; }
-
 /* ---------------- footer ---------------- */
 
 .site-foot {
@@ -735,7 +654,6 @@ input[type="range"]::-moz-range-thumb {
   .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .spec-card { max-width: 560px; }
   .section { padding: 68px 0; }
-  .founder-grid, .hiring-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .schema-grid { grid-template-columns: minmax(0, 1fr); }
   .plots { grid-template-columns: minmax(0, 1fr); }
   .plot-fig + .plot-fig { border-left: 0; border-top: 1px solid var(--line-soft); }
@@ -767,7 +685,6 @@ input[type="range"]::-moz-range-thumb {
   .ro:nth-child(n+3) { border-top: 1px solid var(--line-soft); }
   .ro:nth-child(4) { border-right: 0; }
   .stream-line { font-size: 9.5px; }
-  .track-row { grid-template-columns: 78px minmax(0, 1fr); gap: 12px; }
   .scenario-meta { white-space: normal; }
   .scenario-meta > span { white-space: nowrap; }
   .code-panel code { font-size: 10.5px; }
