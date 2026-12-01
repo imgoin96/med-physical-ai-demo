@@ -120,7 +120,7 @@
     probe: {
       id: 'probe',
       task: 'ultrasound probe guidance',
-      desc: '프로브 유도 \u2014 접촉면을 스캔하는 동안 위치와 접촉 힘, 기울기 보정값을 같은 시간축에 기록합니다.',
+      desc: '프로브 유도 \u2014 접촉면을 스캔하는 동안 위치·접촉 힘·기울기 보정값을 같은 시간축에 기록합니다.',
       duration: 8.0,
       phases: [[0, 2.3, 'approach'], [2.3, 2.9, 'entry'], [2.9, 6.9, 'hold'], [6.9, 8.0, 'retract']],
       view: { xMin: -13.5, xMax: 13.5, zMin: -0.9, zMax: 4.4 },
