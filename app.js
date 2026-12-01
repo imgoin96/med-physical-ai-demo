@@ -80,7 +80,7 @@
     needle: {
       id: 'needle',
       task: 'precision needle insertion',
-      desc: '바늘 삽입 \u2014 접근\u00b7진입\u00b7목표 유지\u00b7회수 4단계에서 축 방향 힘과 자세를 100 Hz로 동기 기록합니다.',
+      desc: '바늘 삽입 \u2014 접근부터 회수까지 네 단계에서 축 방향 힘과 자세를 100 Hz로 함께 기록합니다.',
       duration: 9.0,
       phases: [[0, 2.4, 'approach'], [2.4, 3.35, 'entry'], [3.35, 7.2, 'hold'], [7.2, 9.0, 'retract']],
       view: { xMin: -1.3, xMax: 1.7, zMin: -1.4, zMax: 24.6 },
@@ -120,7 +120,7 @@
     probe: {
       id: 'probe',
       task: 'ultrasound probe guidance',
-      desc: '프로브 유도 \u2014 접촉면을 스캔하는 동안 위치\u00b7접촉 힘\u00b7기울기 보정을 같은 시간축에 기록합니다.',
+      desc: '프로브 유도 \u2014 접촉면을 스캔하는 동안 위치와 접촉 힘, 기울기 보정값을 같은 시간축에 기록합니다.',
       duration: 8.0,
       phases: [[0, 2.3, 'approach'], [2.3, 2.9, 'entry'], [2.9, 6.9, 'hold'], [6.9, 8.0, 'retract']],
       view: { xMin: -13.5, xMax: 13.5, zMin: -0.9, zMax: 4.4 },
@@ -157,7 +157,7 @@
     aspiration: {
       id: 'aspiration',
       task: 'micro-aspiration trajectory',
-      desc: '미세 흡인 \u2014 저진폭 미세 조작에서의 드리프트와 힘 변화를 고해상도로 기록합니다.',
+      desc: '미세 흡인 \u2014 작은 폭의 미세 조작에서 생기는 드리프트와 힘 변화를 높은 해상도로 기록합니다.',
       duration: 7.0,
       phases: [[0, 1.6, 'approach'], [1.6, 3.4, 'entry'], [3.4, 5.2, 'hold'], [5.2, 7.0, 'retract']],
       view: { xMin: -0.62, xMax: 0.95, zMin: -0.9, zMax: 10.4 },

@@ -42,9 +42,9 @@
         <p class="eyebrow">Stealth Project · Seoul, KR · Pre-seed</p>
         <h1>Medical Physical AI Data Infrastructure<span class="muted-mark">(Stealth)</span></h1>
         <p class="lead">
-          정밀 의료 시술의 조작 신호를 <strong>수집·표준화</strong>해, 로봇 학습 포맷(LeRobot&nbsp;/&nbsp;HDF5)과
-          물리 시뮬레이션(NVIDIA&nbsp;Isaac)에서 그대로 재현되는 <strong>B2B 데이터 인프라</strong>를 만듭니다.
-          병목은 모델이 아니라, 세상에 없던 학습 데이터입니다.
+          정밀 의료 시술에서 사람이 손으로 조작하는 신호를 <strong>수집하고 표준화</strong>합니다.
+          그 데이터는 로봇 학습 포맷(LeRobot&nbsp;/&nbsp;HDF5)과 물리 시뮬레이션(NVIDIA&nbsp;Isaac)에서 그대로 재현됩니다.
+          아직 어디에도 없는 학습 데이터를 만들어 공급하는 <strong>B2B 데이터 인프라</strong>입니다.
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#viewer">데모 데이터 뷰어 열기<span aria-hidden="true"> ↓</span></a>
@@ -74,21 +74,21 @@
     <div class="wrap">
       <div class="section-head">
         <span class="section-idx">01 — 문제</span>
-        ／ 로봇은 빠르게 오는데, 학습할 데이터가 없습니다.
+        ／ 로봇은 빠르게 오는데 학습할 데이터가 없습니다.
       </div>
-      <h2 class="section-title">모델의 병목은 파라미터가 아니라 <em>현장 데이터</em>입니다.</h2>
+      <h2 class="section-title">지금 로봇 학습을 막는 것은 <em>현장 데이터</em>입니다.</h2>
       <div class="cols-3">
         <article class="mini">
           <h3>웹에서 긁을 수 없는 신호</h3>
-          <p>시술자의 손놀림·각도·타이밍은 영상에도 텍스트에도 남지 않습니다. 크롤링으로는 만들 수 없고, 현장에서만 기록됩니다.</p>
+          <p>시술자의 손놀림과 각도, 타이밍은 영상에도 텍스트에도 남지 않습니다. 크롤링으로 만들 수 없고, 현장에서 직접 기록해야 합니다.</p>
         </article>
         <article class="mini">
           <h3>표준 없이 사라지는 기록</h3>
-          <p>병원마다 다른 포맷, 결과 라벨 없는 로그. 한 번 지나가면 재사용이 불가능한 형태로 남습니다.</p>
+          <p>병원마다 포맷이 다르고 결과 라벨도 없습니다. 그래서 한 번 지나간 기록은 다시 쓸 수 없는 형태로 남습니다.</p>
         </article>
         <article class="mini">
           <h3>재현되지 않는 데이터</h3>
-          <p>시뮬레이터에서 다시 돌려볼 수 있어야 로봇 학습에 쓰입니다. 동기화·포맷·라벨이 한 번에 맞아야 합니다.</p>
+          <p>시뮬레이터에서 다시 돌려볼 수 있어야 로봇 학습에 쓸 수 있습니다. 동기화와 포맷, 라벨이 함께 맞아야 합니다.</p>
         </article>
       </div>
     </div>
@@ -102,12 +102,12 @@
         ／ 수집 파이프라인이 실제로 내보내는 형태
       </div>
       <div class="viewer-title-row">
-        <h2 class="section-title">시술 조작 데이터, 같은 시간축에서 확인하기</h2>
+        <h2 class="section-title">같은 시간축에 묶인 시술 조작 데이터</h2>
         <span class="chip chip-warn" title="실제 환자 데이터가 아닙니다">Representative Synthetic Profile</span>
       </div>
       <p class="section-sub">
-        아래 신호는 수집 파이프라인이 출력하는 스키마 그대로 생성한 <strong>비식별·시뮬레이션 검증용 샘플</strong>입니다.
-        시나리오를 바꾸고 재생하면서 위치·힘·자세가 한 타임라인에서 동기화되는지 확인해 보세요.
+        아래 신호는 수집 파이프라인이 실제로 출력하는 스키마로 만든 <strong>비식별 합성 샘플</strong>입니다.
+        시나리오를 바꿔 재생해 보면 위치와 힘, 자세가 한 타임라인에서 함께 움직이는 것을 볼 수 있습니다.
       </p>
 
       <div class="tabs" role="tablist" aria-label="시술 시나리오">
@@ -128,7 +128,7 @@
       <div class="viewer" id="viewer-panel" role="tabpanel" aria-labelledby="tab-needle">
 
         <div class="scenario-bar">
-          <p class="scenario-desc" id="scenario-desc">바늘 삽입 — 접근·진입·목표 유지·회수 4단계에서 축 방향 힘과 자세를 100 Hz로 동기 기록합니다.</p>
+          <p class="scenario-desc" id="scenario-desc">바늘 삽입 — 접근부터 회수까지 네 단계에서 축 방향 힘과 자세를 100 Hz로 함께 기록합니다.</p>
           <p class="scenario-meta">
             <span id="meta-task">precision needle insertion</span>
             <span class="sep" aria-hidden="true">/</span>
@@ -248,17 +248,17 @@
         <li>
           <span class="step-no">02</span>
           <h3>로봇 학습 표준 포맷</h3>
-          <p>LeRobot 등 표준 규격으로 변환하고, 임상 메타데이터와 단계·결과 라벨을 붙입니다.</p>
+          <p>LeRobot 같은 표준 규격으로 변환하고 임상 메타데이터와 단계·결과 라벨을 붙입니다.</p>
           <span class="step-out">산출물 · 표준 데이터셋 + 라벨</span>
         </li>
         <li>
           <span class="step-no">03</span>
           <h3>시뮬레이션 재현·공급</h3>
-          <p>Isaac 등 시뮬레이터에서 재현·검증한 뒤, 의료기기·로봇 기업에 비독점으로 공급합니다. 1건이 아니라 1→N 구조입니다.</p>
+          <p>Isaac 같은 시뮬레이터에서 재현하고 검증한 뒤 의료기기·로봇 기업에 비독점으로 공급합니다. 같은 데이터셋으로 여러 건의 매출이 나오는 1→N 구조입니다.</p>
           <span class="step-out">산출물 · 재현 데모 + 벤치마크</span>
         </li>
       </ol>
-      <p class="moat"><span class="moat-k">핵심 해자</span> 임상 라벨링 프로토콜 — 의학적 판단과 현장 접근성이 함께 있어야 만들 수 있는 자산.</p>
+      <p class="moat"><span class="moat-k">핵심 해자</span> 임상 라벨링 프로토콜. 의학적 판단과 현장 접근이 함께 있어야 만들 수 있는 자산입니다.</p>
     </div>
   </section>
 
@@ -274,8 +274,8 @@
           <h2 class="section-title">김가연 <span class="en">Gayeon Kim</span></h2>
           <p class="founder-role">인제대학교 의과대학 본과 4학년 · 2027.02 의사 면허 취득 예정</p>
           <p class="founder-note">
-            아이템을 직접 설명할 수 있는 사람이, 데이터도 직접 모읍니다.
-            임상 현장 접근과 시스템 개발을 같은 사람이 쥐고 있다는 것이 이 팀의 초기 속도입니다.
+            아이템을 직접 설명할 수 있는 사람이 데이터도 직접 모읍니다.
+            임상 현장 접근과 시스템 개발을 한 사람이 쥐고 있는 것이 이 팀의 속도입니다.
           </p>
         </div>
         <div class="track">
@@ -315,13 +315,13 @@
         <span class="section-idx">05 — Looking For</span>
         ／ Founding Engineer · CTO
       </div>
-      <h2 class="section-title">지금 필요한 건 아이디어가 아니라, 3~4주를 같이 달릴 엔지니어입니다.</h2>
+      <h2 class="section-title">지금 필요한 사람은 3~4주를 같이 달릴 엔지니어입니다.</h2>
       <div class="hiring-grid">
         <div class="hiring-copy">
           <p>
             로보틱스·임베디드·AI 엔지니어링 파트너를 찾습니다. 2027년 1월 국시 직후 풀타임으로 합류해
-            초기 파일럿과 시뮬레이션 데모를 함께 만들 분입니다. 가벼운 사이드 프로젝트가 아니라,
-            의료 현장의 데이터 병목을 기술로 깨는 쪽으로 오래 갈 사람을 찾고 있습니다.
+            초기 파일럿과 시뮬레이션 데모를 함께 만들 분입니다. 의료 현장의 데이터 병목을 기술로
+            풀어가며 오래 같이 갈 사람을 찾고 있습니다.
           </p>
           <ol class="hiring-list">
             <li><span>01</span>웨어러블·영상 스트림 동기화 수집 프로토타입</li>
@@ -344,7 +344,7 @@
 <footer class="site-foot">
   <div class="wrap foot-inner">
     <p>© 2026 Gayeon Kim · Seoul, KR</p>
-    <p class="foot-note">모든 데모 신호는 비식별·시뮬레이션 검증용 대표 프로파일이며 실제 환자 데이터가 아닙니다.</p>
+    <p class="foot-note">데모에 나오는 신호는 모두 비식별 합성 프로파일입니다. 실제 환자 데이터가 아닙니다.</p>
   </div>
 </footer>
 
