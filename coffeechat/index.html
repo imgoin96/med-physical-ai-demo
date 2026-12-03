@@ -417,7 +417,9 @@ h4:first-child{margin-top:0}
   .legend{grid-template-columns:1fr}
   .legend > div{padding:11px 0}
   .legend > div:nth-child(2n){padding-left:0;border-left:0}
-  .fig{padding:12px 12px 8px}
+  .fig{padding:12px 12px 8px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .fig svg{min-width:540px}
+  .fig-cap::after{content:" 그림은 좌우로 밀어 볼 수 있다.";color:var(--text-3)}
   .signals{grid-template-columns:1fr}
   .signals > div{border-right:0;border-left:0;border-bottom:1px solid var(--line-faint);padding:14px 0}
   .signals > div:last-child{border-bottom:0}
