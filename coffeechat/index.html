@@ -247,6 +247,7 @@ h4:first-child{margin-top:0}
   content:attr(data-n);font-family:var(--mono);font-size:10px;color:var(--accent-dim);
   line-height:1.9;
 }
+.limits li > *{grid-column:2}
 
 /* questions */
 
@@ -260,6 +261,8 @@ h4:first-child{margin-top:0}
   content:attr(data-n);font-family:var(--mono);font-size:10px;letter-spacing:.08em;
   color:var(--accent);line-height:1.9;
 }
+.qs li > div{min-width:0}
+.qs li > *{grid-column:2}
 .qs li span{color:var(--text-3);font-size:13px;display:block;margin-top:3px;line-height:1.6}
 
 /* ask block */
@@ -391,7 +394,7 @@ h4:first-child{margin-top:0}
   .signals > div:nth-child(-n+2){border-bottom:1px solid var(--line-faint)}
 }
 
-@media (max-width:760px){
+@media (max-width:768px){
   :root{--pad:18px}
   body{font-size:16px;line-height:1.7}
   .hero{padding:52px 0 44px}
@@ -433,6 +436,9 @@ h4:first-child{margin-top:0}
     content:attr(data-col);display:block;font-family:var(--mono);font-size:9px;
     letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);margin-top:6px;
   }
+  .qs li{grid-template-columns:20px minmax(0,1fr);gap:10px;padding:12px 0;font-size:14px}
+  .qs li::before{line-height:1.8}
+  .qs li span{font-size:12.5px;margin-top:4px}
   .inline-list li{grid-template-columns:1fr;gap:2px}
   .inline-list b{padding-top:0}
   .mvp-desc,.mvp-note{margin-left:0;width:100%}
@@ -491,7 +497,7 @@ h4:first-child{margin-top:0}
   <div class="wrap">
     <p class="kicker">Discussion board · 2026-12-04 · 60 min</p>
     <h1>술기 손감각을 <span class="nw">어떻게 계측할 것인가</span><span class="sub">센서 부착 · 동기화 · 첫 스펙 토의</span></h1>
-    <p class="lede">실제 시술 영상 네 편을 같이 보면서 <strong>어디에 무엇을 붙이고 무엇을 재야 하는지</strong> 정하는 자리다. 술기마다 탭을 열어 측정할 물리량, 부착 후보 A~D, 임상 제약, 물어볼 질문을 순서대로 본다. 뒤에는 공학 용어 번역과 오늘 정할 다섯 가지가 있다.</p>
+    <p class="lede">실제 시술 영상 네 편을 같이 보면서 <strong>어디에 무엇을 붙이고 무엇을 재야 하는지</strong> 정하는 자리다. 술기마다 탭을 열어 측정할 물리량, 부착 후보 A~D, 임상 제약, 맞춰 볼 기준을 같은 순서로 짚는다. 뒤에는 용어 정리와 오늘 정할 다섯 가지가 이어진다.</p>
     <dl class="meta">
       <div><dt>다루는 술기</dt><dd>미용 주사 · 핸드피스 · 초음파 천자 · 정맥천자</dd></div>
       <div><dt>목표</dt><dd>첫 파일럿 센서 구성과 동기화 조건 합의</dd></div>
@@ -506,7 +512,7 @@ h4:first-child{margin-top:0}
     <ol>
       <li><a href="#proc"><span class="toc-no">01</span><span class="toc-t">영상으로 보는 네 술기와 센서 위치</span></a></li>
       <li><a href="#signals"><span class="toc-no">02</span><span class="toc-t">힘-시간 파형이 술기마다 다른 이유</span></a></li>
-      <li><a href="#cheat"><span class="toc-no">03</span><span class="toc-t">공학 용어 번역표</span></a></li>
+      <li><a href="#cheat"><span class="toc-no">03</span><span class="toc-t">센서·데이터 용어 정리</span></a></li>
       <li><a href="#mvp"><span class="toc-no">04</span><span class="toc-t">오늘 정할 다섯 가지</span></a></li>
     </ol>
   </div>
@@ -651,12 +657,12 @@ h4:first-child{margin-top:0}
         <li data-n="04">얼굴은 시야가 곧 작업 공간이다. 손과 주사기 사이에 들어오는 부품은 시술을 가린다.</li>
       </ul>
 
-      <h4>물어볼 것</h4>
+      <h4>맞춰 볼 기준</h4>
       <ul class="qs">
-        <li data-n="Q1">1 mL 주사기에 붙는 어댑터를 10 g 이하로 만들 수 있나요? 그 무게에서 6축이 되나요, 1축으로 줄여야 하나요?
-          <span>무게가 먼저다. 무게를 넘기면 시술자가 가장 먼저 거부한다.</span></li>
-        <li data-n="Q2">µL 단위 부피를 플런저 변위로 역산할 때 오차는 얼마나 되나요? 주사기 마찰과 손가락 압축을 어떻게 분리하나요?</li>
-        <li data-n="Q3">촉지하는 반대손의 힘도 데이터로 남길 가치가 있을까요? 남긴다면 장갑을 건드리지 않는 방법이 있나요?</li>
+        <li data-n="Q1"><div>1 mL 주사기에 붙는 어댑터를 10 g 이하로 만들 수 있나요? 그 무게에서 6축이 되나요, 1축으로 줄여야 하나요?
+          <span>무게가 먼저다. 무게를 넘기면 시술자가 가장 먼저 거부한다.</span></div></li>
+        <li data-n="Q2"><div>µL 단위 부피를 플런저 변위로 역산할 때 오차는 얼마나 되나요? 주사기 마찰과 손가락 압축을 어떻게 분리하나요?</div></li>
+        <li data-n="Q3"><div>촉지하는 반대손의 힘도 데이터로 남길 가치가 있을까요? 남긴다면 장갑을 건드리지 않는 방법이 있나요?</div></li>
       </ul>
     </div>
 
@@ -772,14 +778,14 @@ h4:first-child{margin-top:0}
         <li data-n="05">환자가 아프다고 하면 시술자가 속도와 압력을 즉시 바꾼다. 사람의 판단이 개입하는 구간이 데이터에 남아야 한다.</li>
       </ul>
 
-      <h4>물어볼 것</h4>
+      <h4>맞춰 볼 기준</h4>
       <ul class="qs">
-        <li data-n="Q1">넥에 6축을 달면 팁 접촉면의 수직력과 전단력을 충분히 분리할 수 있나요? 팁에서 몇 cm 떨어져도 괜찮은가요?
-          <span>넥과 팁 사이 강성과 길이가 힘 전달을 결정한다.</span></li>
-        <li data-n="Q2">써마지 진동처럼 기기 자체가 흔드는 성분을 힘 신호에서 분리할 수 있나요? 진동을 끈 상태로만 수집하는 게 맞을까요?</li>
-        <li data-n="Q3">샷 시점을 힘·속도 데이터와 ms 단위로 맞추려면 기기에서 신호를 받아야 하나요? 제조사 API 없이 마이크나 광센서로 대신할 수 있나요?
-          <span>로그를 못 받으면 카메라로 샷 표시를 읽는 방법이 남는다.</span></li>
-        <li data-n="Q4">스캔 속도는 IMU 적분으로 충분한가요, 아니면 비전으로 위치를 따라가는 게 나은가요?</li>
+        <li data-n="Q1"><div>넥에 6축을 달면 팁 접촉면의 수직력과 전단력을 충분히 분리할 수 있나요? 팁에서 몇 cm 떨어져도 괜찮은가요?
+          <span>넥과 팁 사이 강성과 길이가 힘 전달을 결정한다.</span></div></li>
+        <li data-n="Q2"><div>써마지 진동처럼 기기 자체가 흔드는 성분을 힘 신호에서 분리할 수 있나요? 진동을 끈 상태로만 수집하는 게 맞을까요?</div></li>
+        <li data-n="Q3"><div>샷 시점을 힘·속도 데이터와 ms 단위로 맞추려면 기기에서 신호를 받아야 하나요? 제조사 API 없이 마이크나 광센서로 대신할 수 있나요?
+          <span>로그를 못 받으면 카메라로 샷 표시를 읽는 방법이 남는다.</span></div></li>
+        <li data-n="Q4"><div>스캔 속도는 IMU 적분으로 충분한가요, 아니면 비전으로 위치를 따라가는 게 나은가요?</div></li>
       </ul>
     </div>
 
@@ -893,11 +899,11 @@ h4:first-child{margin-top:0}
         <li data-n="03">환자는 목에 바늘이 들어간 상태다. 어댑터 무게가 늘면 허브가 처지고 팁이 원하지 않는 방향으로 움직인다.</li>
       </ul>
 
-      <h4>물어볼 것</h4>
+      <h4>맞춰 볼 기준</h4>
       <ul class="qs">
-        <li data-n="Q1">허브에 끼울 수 있는 가장 작은 6축 힘·토크 센서가 어느 정도 크기와 무게인가요? 어댑터 전체를 15 g 안쪽으로 맞출 수 있나요?</li>
-        <li data-n="Q2">프로브와 허브의 상대 자세를 광학 마커 없이 IMU 두 개와 영상만으로 복원하면 각도 오차가 몇 도까지 줄어들까요?</li>
-        <li data-n="Q3">초음파 영상이 30 fps일 때 그 사이 힘 데이터를 붙이려면 프레임 사이 구간을 어떻게 라벨링해야 하나요? 화면 녹화로 충분한가요?</li>
+        <li data-n="Q1"><div>허브에 끼울 수 있는 가장 작은 6축 힘·토크 센서가 어느 정도 크기와 무게인가요? 어댑터 전체를 15 g 안쪽으로 맞출 수 있나요?</div></li>
+        <li data-n="Q2"><div>프로브와 허브의 상대 자세를 광학 마커 없이 IMU 두 개와 영상만으로 복원하면 각도 오차가 몇 도까지 줄어들까요?</div></li>
+        <li data-n="Q3"><div>초음파 영상이 30 fps일 때 그 사이 힘 데이터를 붙이려면 프레임 사이 구간을 어떻게 라벨링해야 하나요? 화면 녹화로 충분한가요?</div></li>
       </ul>
     </div>
 
@@ -1005,11 +1011,11 @@ h4:first-child{margin-top:0}
         <li data-n="04">케이블 무게가 허브 각도를 흔든다. 45°를 유지하는 것 자체가 평가 대상이라 이 교란은 라벨을 오염시킨다.</li>
       </ul>
 
-      <h4>물어볼 것</h4>
+      <h4>맞춰 볼 기준</h4>
       <ul class="qs">
-        <li data-n="Q1">벽을 뚫는 힘 강하가 수십 ms라면 대역폭은 최소 얼마가 필요한가요? 500 Hz면 충분한가요, 1 kHz가 필요한가요?</li>
-        <li data-n="Q2">허브 하나에 붙인 센서로 삽입력과 카테터 전진력을 시간으로 나눠 볼 수 있나요? 아니면 물리적으로 두 자리에 나눠야 하나요?</li>
-        <li data-n="Q3">손목 IMU만으로 45° 유지 여부를 평가할 수 있나요? 드리프트를 감안하면 어느 정도 오차까지 감당할 수 있나요?</li>
+        <li data-n="Q1"><div>벽을 뚫는 힘 강하가 수십 ms라면 대역폭은 최소 얼마가 필요한가요? 500 Hz면 충분한가요, 1 kHz가 필요한가요?</div></li>
+        <li data-n="Q2"><div>허브 하나에 붙인 센서로 삽입력과 카테터 전진력을 시간으로 나눠 볼 수 있나요? 아니면 물리적으로 두 자리에 나눠야 하나요?</div></li>
+        <li data-n="Q3"><div>손목 IMU만으로 45° 유지 여부를 평가할 수 있나요? 드리프트를 감안하면 어느 정도 오차까지 감당할 수 있나요?</div></li>
       </ul>
     </div>
 
@@ -1088,10 +1094,10 @@ h4:first-child{margin-top:0}
   <div class="wrap">
     <div class="sec-head">
       <span class="sec-no">03</span>
-      <span class="sec-label">Domain Translation</span>
+      <span class="sec-label">Shared Vocabulary</span>
     </div>
-    <h2>공학 용어를 의학 쪽 언어로 옮겨 둔다</h2>
-    <p class="sec-sub">대화 중에 나오는 말을 알아듣고, 같은 자리에서 되물을 수 있게 정리했다. 각 항목 끝의 물어보기는 그대로 읽어도 되는 문장이다.</p>
+    <h2>센서와 데이터 용어를 같은 뜻으로 맞춘다</h2>
+    <p class="sec-sub">센서 종류, 시간 동기화, 데이터 포맷, 팬텀 검증에서 쓰는 말을 같은 뜻으로 맞춰 둔다. 아래 기준을 같이 보면서 우리 파일럿에 맞는 값을 정한다.</p>
 
     <h4>센서 네 갈래</h4>
     <table class="cmp">
@@ -1124,8 +1130,8 @@ h4:first-child{margin-top:0}
     </table>
 
     <div class="ask" style="margin-top:16px">
-      <span>물어보기</span>
-      <p>“허브나 핸드피스 넥에 달 수 있는 가장 작은 6축 센서가 뭔가요? 스펙보다 무게와 축 길이부터 보고 싶습니다.”</p>
+      <span>토의 포인트</span>
+      <p>허브나 핸드피스 넥에 달 수 있는 가장 작은 6축 센서의 크기와 무게를 먼저 확인한다. 스펙표의 분해능보다 무게와 축 길이가 채택을 가른다.</p>
     </div>
 
     <div class="concept">
@@ -1138,8 +1144,8 @@ h4:first-child{margin-top:0}
         <li><b>영상 기준 정렬</b><span>영상 속 사건(플래시백, 융기, 샷 표시)을 기준점으로 삼아 다른 스트림을 정렬한다. 장비를 못 건드릴 때 쓰는 차선책.</span></li>
       </ul>
       <div class="ask">
-        <span>물어보기</span>
-        <p>“초음파 30 fps 사이에 들어온 힘 샘플들은 어느 프레임에 붙이나요? 첫 파일럿은 유선 트리거로 가는 게 맞을까요?”</p>
+        <span>토의 포인트</span>
+        <p>초음파 30 fps 사이에 들어온 힘 샘플을 어느 프레임에 붙일지 정한다. 첫 파일럿은 유선 트리거로 가는 쪽이 안전하다.</p>
       </div>
     </div>
 
@@ -1153,8 +1159,8 @@ h4:first-child{margin-top:0}
         <li><b>지연</b><span>센서에서 제어까지 걸리는 시간. 사람 손에는 없던 값이라 데이터에 같이 남겨야 한다.</span></li>
       </ul>
       <div class="ask">
-        <span>물어보기</span>
-        <p>“사람 데이터를 로봇에 옮길 때 결국 툴팁 기준으로 다시 계산해야 하나요? 핸드피스는 위치 제어보다 힘 제어가 먼저인가요?”</p>
+        <span>토의 포인트</span>
+        <p>사람 데이터를 로봇으로 옮길 때 툴팁 기준으로 다시 계산할지 정한다. 핸드피스는 위치 제어보다 힘 제어가 먼저다.</p>
       </div>
     </div>
 
@@ -1168,8 +1174,8 @@ h4:first-child{margin-top:0}
         <li><b>원본 시계열</b><span>우리가 보관하는 원본. 납품 포맷과 별개로 원본을 남겨야 나중에 다시 변환할 수 있다.</span></li>
       </ul>
       <div class="ask">
-        <span>물어보기</span>
-        <p>“우리가 LeRobot으로 내면 MCAP을 쓰는 팀은 변환을 따로 해야 하나요? 원본을 어떤 단위로 남기는 게 나을까요?”</p>
+        <span>토의 포인트</span>
+        <p>납품을 LeRobot으로 할 때 MCAP 기반 팀의 변환 부담까지 함께 계산한다. 원본을 어떤 단위로 남길지도 같이 정한다.</p>
       </div>
     </div>
 
@@ -1182,8 +1188,8 @@ h4:first-child{margin-top:0}
         <li><b>보정</b><span>팬텀과 조직에서 같은 술기를 반복해 계수를 구한다. 이 계수가 없으면 팬텀 데이터는 참고값에 머문다.</span></li>
       </ul>
       <div class="ask">
-        <span>물어보기</span>
-        <p>“팬텀 힘 분포를 실제 조직으로 옮길 때 보정 계수를 어떻게 잡나요? 갭을 수치로 보여준 사례가 있나요?”</p>
+        <span>토의 포인트</span>
+        <p>팬텀 힘 분포를 실제 조직으로 옮길 때 보정 계수를 어떻게 잡을지가 남은 과제다. 갭을 수치로 보여줄 수 있어야 납품 스펙이 선다.</p>
       </div>
     </div>
   </div>
@@ -1197,7 +1203,7 @@ h4:first-child{margin-top:0}
       <span class="sec-label">MVP Scope</span>
     </div>
     <h2>오늘 정할 다섯 가지</h2>
-    <p class="sec-sub">값을 정하면 체크하고, 정하지 못한 것은 남은 쟁점을 적는다. 입력은 이 브라우저에만 저장된다.</p>
+    <p class="sec-sub">같이 정한 값은 체크하고, 정하지 못한 것은 남은 쟁점으로 적어 둔다. 입력은 이 브라우저에만 저장된다.</p>
 
     <div class="mvp" id="mvp-list">
       <div class="mvp-item">
