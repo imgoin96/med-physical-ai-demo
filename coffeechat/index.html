@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>술기 센서 아키텍처 — 커피챗 토의 보드</title>
-<meta name="description" content="미용 주사, 핸드피스, 초음파 유도 천자, 정맥천자 영상으로 센서 부착 위치와 측정 물리량을 토의하는 자리용 보드.">
+<meta name="description" content="미용 주사, 핸드피스, 초음파 유도 천자, 정맥천자, 기관삽관 영상으로 센서 부착 위치와 측정 물리량을 토의하는 자리용 보드.">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0a0b0d">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230a0b0d'/%3E%3Crect x='4.5' y='4.5' width='7' height='7' fill='none' stroke='%234dbfa6' stroke-width='1.2'/%3E%3C/svg%3E">
@@ -158,14 +158,13 @@ h4:first-child{margin-top:0}
 /* ---------- tabs ---------- */
 
 .tabs{
-  display:flex;margin-top:24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-  overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+  margin-top:24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
 }
-.tabs::-webkit-scrollbar{display:none}
 .tabs button{
-  flex:0 0 auto;background:none;border:0;border-right:1px solid var(--line-faint);
+  min-width:0;background:none;border:0;border-right:1px solid var(--line-faint);
   border-bottom:1px solid transparent;margin-bottom:-1px;
-  padding:14px 20px 12px;text-align:left;cursor:pointer;border-radius:0;
+  padding:14px 16px 12px;text-align:left;cursor:pointer;border-radius:0;
   font-family:var(--sans);font-size:13.5px;line-height:1.4;color:var(--text-3);
   transition:color .15s,border-color .15s,background .15s;
 }
@@ -285,7 +284,7 @@ h4:first-child{margin-top:0}
 
 /* signals figure */
 
-.signals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);margin-top:10px}
+.signals{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);margin-top:10px}
 .signals > div{padding:14px 16px 12px 0;border-right:1px solid var(--line-faint);min-width:0}
 .signals > div:last-child{border-right:0;padding-right:0}
 .signals svg{width:100%;height:auto;margin-bottom:8px}
@@ -390,8 +389,10 @@ h4:first-child{margin-top:0}
   .meta div{padding:14px 18px 12px 0;border-bottom:1px solid var(--line-faint)}
   .meta div:nth-child(2n){border-right:0}
   .signals{grid-template-columns:1fr 1fr}
+  .signals > div{border-bottom:1px solid var(--line-faint);padding-top:14px;padding-bottom:12px}
   .signals > div:nth-child(2n){border-right:0;padding-right:0;padding-left:16px;border-left:1px solid var(--line-faint)}
-  .signals > div:nth-child(-n+2){border-bottom:1px solid var(--line-faint)}
+  .signals > div:nth-child(odd){padding-left:0;border-left:0}
+  .signals > div:nth-child(5){border-right:0;border-bottom:0}
 }
 
 @media (max-width:768px){
@@ -413,8 +414,11 @@ h4:first-child{margin-top:0}
   .sec{padding:52px 0 48px}
   .sec-head{gap:12px;flex-wrap:wrap}
   h2{max-width:none}
-  .tabs button{padding:12px 14px 10px;font-size:12.5px}
-  .tabs button .tno{font-size:9px}
+  .tabs{grid-template-columns:1fr 1fr;border-bottom:0}
+  .tabs button{padding:11px 13px 10px;font-size:12.5px;border-bottom:1px solid var(--line-faint)}
+  .tabs button:nth-child(2n){border-right:0}
+  .tabs button .tno{font-size:9px;margin-bottom:3px}
+  .tabs button[aria-selected="true"]{background:rgba(77,191,166,.045)}
   .rows > div{grid-template-columns:1fr;gap:4px;padding:12px 0}
   .rows dt{padding-top:0}
   .legend{grid-template-columns:1fr}
@@ -482,7 +486,7 @@ h4:first-child{margin-top:0}
   <div class="wrap bar-in">
     <span class="bar-id"><b>Medical Physical AI</b> / Procedure Sensor Brief</span>
     <nav class="bar-nav" aria-label="목차">
-      <a href="#proc">01 술기 4종</a>
+      <a href="#proc">01 술기 5종</a>
       <a href="#signals">02 신호 모양</a>
       <a href="#cheat">03 용어</a>
       <a href="#mvp">04 체크</a>
@@ -497,9 +501,9 @@ h4:first-child{margin-top:0}
   <div class="wrap">
     <p class="kicker">Discussion board · 2026-12-04 · 60 min</p>
     <h1>술기 손감각을 <span class="nw">어떻게 계측할 것인가</span><span class="sub">센서 부착 · 동기화 · 첫 스펙 토의</span></h1>
-    <p class="lede">실제 시술 영상 네 편을 같이 보면서 <strong>어디에 무엇을 붙이고 무엇을 재야 하는지</strong> 정하는 자리다. 술기마다 탭을 열어 측정할 물리량, 부착 후보 A~D, 임상 제약, 맞춰 볼 기준을 같은 순서로 짚는다. 뒤에는 용어 정리와 오늘 정할 다섯 가지가 이어진다.</p>
+    <p class="lede">실제 시술 영상 다섯 편을 같이 보면서 <strong>어디에 무엇을 붙이고 무엇을 재야 하는지</strong> 정하는 자리다. 술기마다 탭을 열어 측정할 물리량, 부착 후보 A~D, 임상 제약, 맞춰 볼 기준을 같은 순서로 짚는다. 뒤에는 용어 정리와 오늘 정할 다섯 가지가 이어진다.</p>
     <dl class="meta">
-      <div><dt>다루는 술기</dt><dd>미용 주사 · 핸드피스 · 초음파 천자 · 정맥천자</dd></div>
+      <div><dt>다루는 술기</dt><dd>미용 주사 · 핸드피스 · 초음파 천자 · 정맥천자 · 기관삽관</dd></div>
       <div><dt>목표</dt><dd>첫 파일럿 센서 구성과 동기화 조건 합의</dd></div>
       <div><dt>표기 원칙</dt><dd>영상 속 표준값과 우리가 정할 값을 구분</dd></div>
       <div><dt>열람</dt><dd>대화용 · 검색 비노출</dd></div>
@@ -510,7 +514,7 @@ h4:first-child{margin-top:0}
 <nav class="toc" aria-label="문서 목차">
   <div class="wrap">
     <ol>
-      <li><a href="#proc"><span class="toc-no">01</span><span class="toc-t">영상으로 보는 네 술기와 센서 위치</span></a></li>
+      <li><a href="#proc"><span class="toc-no">01</span><span class="toc-t">영상으로 보는 다섯 술기와 센서 위치</span></a></li>
       <li><a href="#signals"><span class="toc-no">02</span><span class="toc-t">힘-시간 파형이 술기마다 다른 이유</span></a></li>
       <li><a href="#cheat"><span class="toc-no">03</span><span class="toc-t">센서·데이터 용어 정리</span></a></li>
       <li><a href="#mvp"><span class="toc-no">04</span><span class="toc-t">오늘 정할 다섯 가지</span></a></li>
@@ -526,7 +530,7 @@ h4:first-child{margin-top:0}
       <span class="sec-label">Procedure · Sensor Placement</span>
     </div>
     <h2>영상을 보면서 센서 자리를 정한다</h2>
-    <p class="sec-sub">네 술기는 다 바늘과 접촉면을 쓰지만 손이 하는 일이 다르다. 깊이를 맞추는 손, 압력을 누르는 손, 접촉을 유지하며 미끄러지는 손이 각각 다르고, 그 차이가 센서 위치와 대역을 바꾼다.</p>
+    <p class="sec-sub">다섯 술기는 다 바늘과 접촉면을 쓰지만 손이 하는 일이 다르다. 깊이를 맞추는 손, 압력을 누르는 손, 접촉을 유지하며 미끄러지는 손, 기구를 들어 올리는 손이 각각 다르고, 그 차이가 센서 위치와 대역을 바꾼다.</p>
 
     <div class="tabs" role="tablist" aria-label="술기 선택">
       <button role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true" tabindex="0">
@@ -540,6 +544,9 @@ h4:first-child{margin-top:0}
       </button>
       <button role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" tabindex="-1">
         <span class="tno">술기 04</span>정맥천자 · 채혈
+      </button>
+      <button role="tab" id="tab-5" aria-controls="panel-5" aria-selected="false" tabindex="-1">
+        <span class="tno">술기 05</span>기관삽관 · 후두경
       </button>
     </div>
 
@@ -682,7 +689,19 @@ h4:first-child{margin-top:0}
           <span>4세대 써마지FLX 리프팅 실제시술, 3세대 써마지CPT 와의 비교 · 벨더마의원(W CLINIC)</span>
           <a href="https://www.youtube.com/watch?v=_Piuo5oCF7g" target="_blank" rel="noopener">YouTube에서 열기 ↗</a>
         </div>
-        <p class="extra-link">전체 시술 흐름은 <a href="https://www.youtube.com/watch?v=ucdkBrQIAZw" target="_blank" rel="noopener">V&amp;MJ피부과의 써마지 600샷 브이로그</a>에서 더 길게 볼 수 있다. 울세라와 써마지를 함께 한 실제 시술은 <a href="https://www.youtube.com/watch?v=sOlXxf5eZrc" target="_blank" rel="noopener">넬클리닉 영상</a>에 있다. 온다(ONDA)는 제품 소개 영상만 확인되어 본문에서는 같은 원리(접촉 수직력·스캔 속도)로만 다룬다.</p>
+        <p class="extra-link">전체 시술 흐름은 <a href="https://www.youtube.com/watch?v=ucdkBrQIAZw" target="_blank" rel="noopener">V&amp;MJ피부과의 써마지 600샷 브이로그</a>에서 더 길게 볼 수 있다. 울세라와 써마지를 함께 한 실제 시술은 <a href="https://www.youtube.com/watch?v=sOlXxf5eZrc" target="_blank" rel="noopener">넬클리닉 영상</a>에 있다.</p>
+      </div>
+
+      <h4>같은 접촉, 다른 기구 — 온다(ONDA)</h4>
+      <div class="media">
+        <div class="embed">
+          <iframe src="https://www.youtube.com/embed/eR9ndtkaIVU?rel=0" title="온다 리프팅 실제 시술 시연 영상 — 벨더마의원" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+        <div class="media-cap">
+          <span>온다리프팅! (Onda) 이탈리아에서 덜 아프고 효과 빠른 이중턱, 볼살 V라인 리프팅이 물건너왔다? · 벨더마의원(W CLINIC)</span>
+          <a href="https://www.youtube.com/watch?v=eR9ndtkaIVU" target="_blank" rel="noopener">YouTube에서 열기 ↗</a>
+        </div>
+        <p class="extra-link">기기 설명 뒤에 원형 어플리케이터를 얼굴에 대고 문지르는 시술 장면이 이어진다. 접촉면이 원형이고 표면을 계속 냉각하므로, 써마지의 격자 샷보다 접촉 유지와 이동 속도가 결과를 가른다. 들어간 에너지는 샷이 아니라 줄(J) 단위로 남고, 어플리케이터를 바꿔 깊이를 정한다.</p>
       </div>
 
       <h4>측정할 물리량</h4>
@@ -1019,6 +1038,146 @@ h4:first-child{margin-top:0}
       </ul>
     </div>
 
+    <!-- ---------------- panel 5 ---------------- -->
+    <div class="panel proc" id="panel-5" role="tabpanel" aria-labelledby="tab-5" tabindex="0" hidden>
+      <div class="proc-head">
+        <span class="proc-no">술기 05</span>
+        <h3>기관삽관 — 들어 올리는 힘과 앞니에 걸리는 지렛대</h3>
+      </div>
+      <p class="proc-line">입을 벌리고 후두경 블레이드를 넣어 성대를 드러낸 뒤 튜브를 성대 사이로 넘긴다. 손은 미는 대신 들어 올리고, 그 힘이 앞니에 걸리면 치아가 깨진다. 시술자의 손이 가장 크게 힘을 쓰는 술기다.</p>
+
+      <div class="media">
+        <div class="embed">
+          <iframe src="https://www.youtube.com/embed/ZJtFb7lGPic?rel=0" title="직접 후두경 기관삽관 시연 영상 — Dr. Gallagher's Neighborhood" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+        <div class="media-cap">
+          <span>Lesson 5 — Direct Laryngoscopy: MICU Fellows Airway Course · Dr. Gallagher's Neighborhood (2012)</span>
+          <a href="https://www.youtube.com/watch?v=ZJtFb7lGPic" target="_blank" rel="noopener">YouTube에서 열기 ↗</a>
+        </div>
+        <p class="extra-link">마네킹으로 후두경 조작을 처음부터 끝까지 보여준다. 블레이드를 오른쪽으로 넣어 혀를 밀어내고, 핸들 축 방향으로 들어 올리는 법, 핸들을 젖히면 앞니에 부딪혀 소리가 나는 장면, 스타일렛과 카프 확인까지 모두 나온다. 실제 환자에서의 순서는 <a href="https://www.youtube.com/watch?v=iIGAmdyZr4Y" target="_blank" rel="noopener">InterAnest의 COVID-19 기관삽관 시연</a>, 소아 Miller 블레이드 예는 <a href="https://www.youtube.com/watch?v=hsUkSkStXOA" target="_blank" rel="noopener">Mooncat 영상</a>에서 볼 수 있다.</p>
+      </div>
+
+      <h4>측정할 물리량</h4>
+      <dl class="rows">
+        <div>
+          <dt>블레이드 견인력</dt>
+          <dd>후두개와 설골을 들어 올리는 힘 <em>F_lift</em>. 핸들 축 방향으로 45° 들어 올리는 것이 표준이고, 크기는 <em>대략 10~40 N</em> 범위에서 환자와 난이도에 따라 크게 갈린다. 미는 힘이 아니라 들어 올리는 힘이라는 점이 파형에도 나타난다.</dd>
+        </div>
+        <div>
+          <dt>지렛대 토크</dt>
+          <dd>핸들을 손목으로 젖히면 앞니가 지렛점이 된다 <em>T_lever</em>. 앞니에 걸리는 힘은 몇 N만으로도 깨짐 위험이 생기는데, 지금은 ‘딸깍’ 소리와 술기자의 감으로만 남는다. 핸들-블레이드 각도와 토크로 이 오류를 따로 잡는다.</dd>
+        </div>
+        <div>
+          <dt>진입·거상 각도</dt>
+          <dd>블레이드 끝이 후두개곡(vallecula)에 닿는 깊이와, 그때 핸들이 환자 수평면에 대해 갖는 각도. 각도가 서면 성대가 열리고, 젖히면 시야가 닫히면서 동시에 치아에 힘이 걸린다. IMU로 초당 수백 번 잡는다.</dd>
+        </div>
+        <div>
+          <dt>관 삽입 깊이</dt>
+          <dd>앞니 기준 성인 남 23 cm, 여 21 cm 근처가 흔한 기준. 1~2 cm 차이로 기관지에 들어가 한쪽 폐만 환기될 수 있다. 튜브에 눈금이 있어도 영상에는 남지 않는다.</dd>
+        </div>
+        <div>
+          <dt>성대 통과 저항</dt>
+          <dd>튜브가 성대 사이를 지날 때의 저항과 카프 압 <em>20~30 cmH2O</em>. 저항이 크면 튜브가 굵거나 성대가 부어 있다는 뜻이고, 너무 약하면 깊이 들어간 것이다.</dd>
+        </div>
+        <div>
+          <dt>시야 등급</dt>
+          <dd>성대가 보이는 정도를 Cormack-Lehane 1~4등급으로 남긴다. 카메라나 비디오 후두경 화면에서 읽는 라벨이고, 힘 데이터와 같은 시간축에 놓여야 "어느 각도에서 성대가 열렸는지"가 남는다.</dd>
+        </div>
+      </dl>
+
+      <h4>센서 부착 후보</h4>
+      <figure class="fig">
+        <svg viewBox="0 0 720 360" role="img" aria-label="기관삽관에서의 센서 부착 위치 도식: 핸들-블레이드 넥 A, 핸들 IMU B, 튜브·손목 C, 카메라 D">
+          <line x1="40" y1="304" x2="680" y2="304" stroke="#4a525b" stroke-width="1.2"/>
+          <text x="40" y="322" font-family="ui-monospace,monospace" font-size="9" fill="#6b747e">침대면</text>
+
+          <!-- torso -->
+          <path d="M392 304 L392 258 C392 250 400 245 410 245 L664 245" fill="none" stroke="#8a949e" stroke-width="1.2"/>
+          <path d="M300 262 L392 262" fill="none" stroke="#8a949e" stroke-width="1.2"/>
+
+          <!-- head -->
+          <ellipse cx="216" cy="208" rx="82" ry="64" fill="none" stroke="#8a949e" stroke-width="1.2"/>
+          <line x1="298" y1="194" x2="300" y2="218" stroke="#8a949e" stroke-width="1.2"/>
+
+          <!-- mouth -->
+          <line x1="262" y1="152" x2="292" y2="144" stroke="#e9ecef" stroke-width="1.6"/>
+          <line x1="262" y1="166" x2="292" y2="162" stroke="#e9ecef" stroke-width="1.6"/>
+          <text x="296" y="140" font-family="ui-monospace,monospace" font-size="8.5" fill="#6b747e">앞니</text>
+
+          <!-- trachea -->
+          <path d="M300 168 L300 262" stroke="#2a3037" stroke-width="1" stroke-dasharray="3 4"/>
+          <text x="308" y="286" font-family="ui-monospace,monospace" font-size="8.5" fill="#6b747e">기관</text>
+
+          <!-- pharynx / vallecula -->
+          <path d="M272 160 C286 180 296 196 302 212" fill="none" stroke="#2f7d6e" stroke-width="1" stroke-dasharray="2 3"/>
+          <text x="316" y="206" font-family="ui-monospace,monospace" font-size="8.5" fill="#2f7d6e">후두개곡</text>
+
+          <!-- laryngoscope blade + handle -->
+          <path d="M262 154 C280 176 296 198 304 218" fill="none" stroke="#9aa4ae" stroke-width="5"/>
+          <line x1="262" y1="154" x2="186" y2="78" stroke="#9aa4ae" stroke-width="9"/>
+          <text x="150" y="68" font-family="ui-monospace,monospace" font-size="9" fill="#6b747e">후두경</text>
+
+          <!-- lift force -->
+          <g stroke="#4dbfa6" stroke-width="1.2" fill="none">
+            <line x1="196" y1="88" x2="158" y2="50"/>
+            <path d="M170 46 L156 46 L156 60"/>
+          </g>
+          <text x="112" y="44" font-family="ui-monospace,monospace" font-size="9" fill="#2f7d6e">F_lift 45°</text>
+
+          <!-- lever torque at incisor -->
+          <g stroke="#c9a45f" stroke-width="1.1" fill="none">
+            <path d="M268 128 A 22 22 0 0 1 292 124"/>
+            <path d="M286 120 L294 124 L286 130"/>
+          </g>
+          <text x="300" y="118" font-family="ui-monospace,monospace" font-size="9" fill="#c9a45f">T_lever</text>
+
+          <!-- tube -->
+          <path d="M356 74 C332 116 318 166 306 214 L306 262" fill="none" stroke="#e9ecef" stroke-width="2"/>
+          <ellipse cx="306" cy="234" rx="5" ry="9" fill="none" stroke="#9aa4ae" stroke-width="1"/>
+
+          <!-- markers -->
+          <circle cx="238" cy="176" r="10" fill="#0a0b0d" stroke="#4dbfa6" stroke-width="1.2"/>
+          <text x="238" y="180" font-family="ui-monospace,monospace" font-size="9.5" fill="#4dbfa6" text-anchor="middle">A</text>
+          <circle cx="214" cy="108" r="10" fill="#0a0b0d" stroke="#4dbfa6" stroke-width="1.2"/>
+          <text x="214" y="112" font-family="ui-monospace,monospace" font-size="9.5" fill="#4dbfa6" text-anchor="middle">B</text>
+          <circle cx="344" cy="188" r="10" fill="#0a0b0d" stroke="#4dbfa6" stroke-width="1.2"/>
+          <text x="344" y="192" font-family="ui-monospace,monospace" font-size="9.5" fill="#4dbfa6" text-anchor="middle">C</text>
+          <circle cx="72" cy="64" r="10" fill="#0a0b0d" stroke="#4dbfa6" stroke-width="1.2"/>
+          <text x="72" y="68" font-family="ui-monospace,monospace" font-size="9.5" fill="#4dbfa6" text-anchor="middle">D</text>
+          <text x="90" y="68" font-family="ui-monospace,monospace" font-size="9" fill="#6b747e">카메라</text>
+        </svg>
+        <figcaption class="fig-cap">측면 도식. A는 핸들과 블레이드가 만나는 넥, B는 핸들 자세, C는 튜브와 시술자 손목, D는 성대 시야를 담는 카메라다.</figcaption>
+      </figure>
+
+      <div class="legend">
+        <div><span class="k">A</span><div><b>넥 6축 힘·토크</b><span>핸들과 블레이드 사이에 인라인으로. 들어 올리는 힘과 지렛대 토크를 한 자리에서 분리한다. 일회용 블레이드를 갈아 끼워도 센서는 재사용부인 넥에 남는다.</span></div></div>
+        <div><span class="k">B</span><div><b>핸들 IMU</b><span>핸들의 각도와 각속도. 거상 방향과 젖힘을 자세로 잡는다. 힘 센서가 못 보는 손목의 회전을 보완하고, 드리프트는 짧은 구간이라 작다.</span></div></div>
+        <div><span class="k">C</span><div><b>튜브·손목 센서</b><span>튜브 전진력과 깊이, 손목의 미세 조정. 튜브는 멸균 일회용이라 튜브 위보다 손목 밴드 쪽이 현실적이다. 넥 센서와 시간을 맞춰 성대 통과 지점을 본다.</span></div></div>
+        <div><span class="k">D</span><div><b>카메라 · 비디오 후두경 화면</b><span>성대 시야와 튜브 통과를 담는다. 비디오 후두경이면 화면을 그대로 받을 수 있고, 직접 후두경이면 시야 등급을 사람이 읽어 라벨로 남긴다.</span></div></div>
+      </div>
+
+      <h4>임상 제약</h4>
+      <ul class="limits">
+        <li data-n="01">입안 공간이 좁다. 블레이드 옆으로 센서나 케이블이 지나가면 시야와 튜브 통로를 동시에 막는다.</li>
+        <li data-n="02">타액과 혈액이 센서와 테이프를 적신다. 블레이드는 일회용으로 교체되므로 센서는 넥 쪽 재사용부에 두어야 소독 문제가 작다.</li>
+        <li data-n="03">앞니는 지렛점이 되기 쉽다. 어댑터 무게나 케이블 장력이 핸들을 젖히면 치아 손상으로 이어진다. 측정하려고 붙인 부품이 손상을 만들면 안 된다.</li>
+        <li data-n="04">산소가 빠르게 떨어진다. 세팅이 길면 시술자가 측정을 포기한다. 부착과 영점 조정은 1분 안에 끝나야 실제 술기에서 쓸 수 있다.</li>
+      </ul>
+
+      <h4>맞춰 볼 기준</h4>
+      <ul class="qs">
+        <li data-n="Q1"><div>블레이드를 빼고 넥에만 센서를 두고도 앞니에 걸리는 지렛대 힘을 복원할 수 있나요? 블레이드마다 형상이 달라 보정이 매번 필요하지 않나요?
+          <span>넥의 토크와 핸들 각도로 지렛점 힘을 역산하는 문제다.</span></div></li>
+        <li data-n="Q2"><div>견인력 수십 N과 지렛대 오류의 몇 N을 한 센서에서 같이 잡을 수 있나요? 분해능과 대역을 어느 쪽에 맞춰야 하나요?</div></li>
+        <li data-n="Q3"><div>성대 통과 저항은 튜브 센서와 손목 pMMG 중 어느 쪽으로 더 잘 남나요? 튜브를 건드리지 않는 쪽으로 가야 한다면 손목만으로 충분한가요?</div></li>
+      </ul>
+
+      <div class="ask" style="margin-top:20px">
+        <span>토의 포인트</span>
+        <p>같은 손에서 나오는 힘이라도 핸들 축을 따라 들어 올리면 견인력이고, 손목으로 젖히면 앞니를 누르는 지렛대가 된다. 두 신호의 모양이 갈리는 지점을 먼저 보고, 토크 임계값과 넘었을 때 알림을 줄지 오늘 정한다.</p>
+      </div>
+    </div>
+
     <div class="note">
       <span>표기</span>
       <p>각도, 깊이, 힘 범위는 영상과 일반적인 술기 표준을 참고한 대략값이다. 우리가 파일럿에서 쓸 값은 계측 후에 확정한다. 이 페이지의 숫자는 토의를 시작하기 위한 기준선으로만 쓴다.</p>
@@ -1034,7 +1193,7 @@ h4:first-child{margin-top:0}
       <span class="sec-label">Signal Shape</span>
     </div>
     <h2>힘-시간 파형의 모양이 라벨을 만든다</h2>
-    <p class="sec-sub">네 술기는 같은 손을 쓰지만 힘 곡선의 모양이 다르다. 데이터 스키마를 정할 때도, 라벨 체계를 정할 때도 이 모양에서 출발한다.</p>
+    <p class="sec-sub">다섯 술기는 같은 손을 쓰지만 힘 곡선의 모양이 다르다. 데이터 스키마를 정할 때도, 라벨 체계를 정할 때도 이 모양에서 출발한다.</p>
 
     <div class="signals">
       <div>
@@ -1082,6 +1241,20 @@ h4:first-child{margin-top:0}
         </svg>
         <h3>04 관통 — 급강하</h3>
         <p>벽이 무너지는 순간 힘이 떨어진다. 강하 폭보다 하강 시간이 대역폭을 정한다.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 220 100" role="img" aria-label="기관삽관 시 힘-시간 파형 개념도: 높은 견인력 유지와 지렛대 토크 컷오프">
+          <line x1="24" y1="84" x2="206" y2="84" stroke="#23272d" stroke-width="1"/>
+          <line x1="24" y1="8" x2="24" y2="84" stroke="#23272d" stroke-width="1"/>
+          <polyline points="24,82 36,58 46,36 60,30 74,32 88,29 102,31 116,29 130,30 144,28 158,30 172,29 186,30 200,29" fill="none" stroke="#4dbfa6" stroke-width="1.4"/>
+          <line x1="24" y1="42" x2="206" y2="42" stroke="#c9a45f" stroke-width="1" stroke-dasharray="3 3"/>
+          <polyline points="24,84 52,80 74,70 92,56 102,44 108,40 116,52 126,74 134,84 200,84" fill="none" stroke="#2f7d6e" stroke-width="1.2" stroke-dasharray="2 2"/>
+          <text x="132" y="38" font-family="ui-monospace,monospace" font-size="8" fill="#c9a45f">컷오프</text>
+          <text x="30" y="16" font-family="ui-monospace,monospace" font-size="8" fill="#6b747e">N</text>
+          <text x="196" y="96" font-family="ui-monospace,monospace" font-size="8" fill="#6b747e">t</text>
+        </svg>
+        <h3>05 기관삽관 — 견인과 컷오프</h3>
+        <p>힘은 크고 완만하게 오래 간다. 위험은 크기가 아니라 핸들이 젖는 방향에 있다. 토크가 선을 넘은 구간은 실패로 라벨링한다.</p>
       </div>
     </div>
 
@@ -1267,7 +1440,7 @@ h4:first-child{margin-top:0}
 <footer class="foot">
   <div class="wrap foot-in">
     <span>대화용 페이지. 검색 비노출(robots: noindex, nofollow)로 두고 외부에서 링크하지 않는다. 영상은 각 원본 채널의 임베드를 그대로 불러온다.</span>
-    <span class="foot-mono">2026-12-04 · v1.2 · DISCUSSION</span>
+    <span class="foot-mono">2026-12-04 · v1.3 · DISCUSSION</span>
   </div>
 </footer>
 
