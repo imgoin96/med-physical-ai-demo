@@ -210,6 +210,7 @@ details.code-f > summary:hover{color:#cfd6cf}
 
 /* ---------- figures ---------- */
 .figure{margin:22px 0 0;border:1px solid var(--line);background:#fff;padding:18px 18px 10px;max-width:100%}
+.figscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .figure svg{width:100%;height:auto}
 figcaption{font-size:12px;line-height:1.65;color:var(--ink-3);margin-top:12px;padding-top:10px;border-top:1px solid var(--line-3)}
 .formula{font-family:var(--mono);font-size:12.5px;line-height:1.8;color:#243029;background:var(--paper-2);border:1px solid var(--line-2);padding:12px 14px;margin:16px 0 0;overflow-x:auto;white-space:pre}
@@ -294,6 +295,8 @@ figcaption{font-size:12px;line-height:1.65;color:var(--ink-3);margin-top:12px;pa
   table.stack td{border-bottom:0;padding:3px 0;font-size:13px;line-height:1.65}
   table.stack td::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-4);margin-bottom:1px}
   table.stack td:empty{display:none}
+  table.stack caption{display:block;width:auto;max-width:none;margin-bottom:8px}
+  .figscroll svg{min-width:640px}
 }
 
 /* ---------- print ---------- */
@@ -758,6 +761,7 @@ figcaption{font-size:12px;line-height:1.65;color:var(--ink-3);margin-top:12px;pa
   <p class="sec-sub">선 일곱 가닥입니다. 그림의 색과 핀 이름을 그대로 따라 하면 되고, 납땜은 하지 않습니다. 배선을 마친 뒤 USB를 꽂는 순서만 지키면 쇼트 위험은 거의 없습니다.</p>
 
   <figure class="figure">
+    <div class="figscroll">
     <svg viewBox="0 0 1000 660" role="img" aria-label="ESP32, FSR402, MPU6050 배선도">
       <defs>
         <marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#6c737a"/></marker>
@@ -856,7 +860,8 @@ figcaption{font-size:12px;line-height:1.65;color:var(--ink-3);margin-top:12px;pa
         <text x="40" y="642" fill="#8d949a">번호는 표 3-1의 순서와 같습니다. 선 색은 예시이고 핀 이름이 기준입니다.</text>
       </g>
     </svg>
-    <figcaption>그림 1. 배선도. FSR402는 다리 방향이 없고, MPU6050은 기판에 인쇄된 VCC·GND·SDA·SCL 글자를 보고 꽂습니다. 전원은 3V3 한 곳에서 두 갈래로 나갑니다.</figcaption>
+    </div>
+    <figcaption>그림 1. 배선도. FSR402는 다리 방향이 없고, MPU6050은 기판에 인쇄된 VCC·GND·SDA·SCL 글자를 보고 꽂습니다. 전원은 3V3 한 곳에서 두 갈래로 나갑니다. 휴대폰에서는 그림을 옆으로 밀어 볼 수 있습니다.</figcaption>
   </figure>
 
   <div class="body">
@@ -901,6 +906,7 @@ figcaption{font-size:12px;line-height:1.65;color:var(--ink-3);margin-top:12px;pa
   </div>
 
   <figure class="figure">
+    <div class="figscroll">
     <svg viewBox="0 0 900 470" role="img" aria-label="손등 부착 위치 개념도">
       <rect width="900" height="470" fill="#ffffff"/>
       <!-- hand -->
@@ -950,7 +956,8 @@ figcaption{font-size:12px;line-height:1.65;color:var(--ink-3);margin-top:12px;pa
       <line x1="212" y1="312" x2="258" y2="236" stroke="#c9cdc6" stroke-width="1"/>
       <line x1="512" y1="205" x2="466" y2="232" stroke="#c9cdc6" stroke-width="1"/>
     </svg>
-    <figcaption>그림 2. 부착 위치 개념도(손등에서 본 모습). 센서는 손끝, IMU는 손등 중앙, 보드는 팔뚝에 둡니다. 선은 손목 쪽으로 모아 고정합니다.</figcaption>
+    </div>
+    <figcaption>그림 2. 부착 위치 개념도(손등에서 본 모습). 센서는 손끝, IMU는 손등 중앙, 보드는 팔뚝에 둡니다. 선은 손목 쪽으로 모아 고정합니다. 휴대폰에서는 그림을 옆으로 밀어 볼 수 있습니다.</figcaption>
   </figure>
 
   <div class="body">
