@@ -11,12 +11,15 @@ iframe{display:block;width:390px;height:900px;border:0;background:#08090a}
 <body>
 <iframe id="f" src="./?lang=ko"></iframe>
 <script>
-var lang = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "ko";
+var qs = new URLSearchParams(location.search);
+var lang = qs.get("lang") === "en" ? "en" : "ko";
+var w = parseInt(qs.get("w") || "390", 10);
 var f = document.getElementById("f");
+f.style.width = w + "px";
 f.addEventListener("load", function () {
   try { f.style.height = f.contentDocument.documentElement.scrollHeight + "px"; } catch (e) {}
 });
-f.src = "./?lang=" + lang + "&frame=1";
+f.src = "./?lang=" + lang + "&frame=1&w=" + w;
 </script>
 </body>
 </html>
