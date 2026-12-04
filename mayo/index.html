@@ -312,7 +312,10 @@ h1 .nw{white-space:nowrap}
   .sec{padding:7mm 0 4mm;margin-top:6mm}
   .sec:first-of-type{margin-top:0;padding-top:0;border-top:0}
   h2{font-size:15pt;max-width:none}
-  .claim,.benefit,.q,.phase,.log > div,.stack > div,.tbl tr{break-inside:avoid}
+  .q,.phase,.log > div,.stack > div,.tbl tr{break-inside:avoid}
+  .claim,.benefit{break-inside:auto;display:block}
+  .claim-n,.benefit-n{display:block;margin:0 0 1mm}
+  h2,h3,h4{break-after:avoid}
   .pull{break-inside:avoid}
   .foot{padding:6mm 0 0}
 }
