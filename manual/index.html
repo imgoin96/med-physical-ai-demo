@@ -1,0 +1,2864 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>촉각 데이터 v0.1 구현 매뉴얼 — 의료 피지컬 AI</title>
+<meta name="description" content="CTO 없이 혼자, 4~5만 원으로 시작하는 의료 촉각 데이터 수집 파이프라인. 아키텍처 비교, 배선, 펌웨어, 수집기, SOP.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fcfcfa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23fcfcfa'/%3E%3Cpath d='M3 12.5h10M3 8h6M3 3.5h10' stroke='%230d6b5d' stroke-width='1.1'/%3E%3C/svg%3E">
+<style>
+/* ==========================================================================
+   Manual — editorial, hairlines, whitespace.
+   No gradients, no rounded cards, no decorative bars, no dot grids.
+   ========================================================================== */
+
+:root{
+  --paper:#fcfcfa;
+  --paper-2:#f6f6f1;
+  --ink:#1b1e21;
+  --ink-2:#41474d;
+  --ink-3:#6c737a;
+  --ink-4:#8d949a;
+  --line:#dfe0d9;
+  --line-2:#e9e9e3;
+  --line-3:#f0f0eb;
+  --accent:#0d6b5d;
+  --accent-2:#0a554a;
+  --warn:#8a5a12;
+  --warn-bg:#fbf5e8;
+  --code-bg:#15181b;
+  --code-ink:#e6e9e3;
+  --code-dim:#8f9893;
+
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+
+  --wrap:1220px;
+  --pad:40px;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:76px}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.76;letter-spacing:-.004em;
+  word-break:keep-all;overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+::selection{background:rgba(13,107,93,.14)}
+h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-.022em;line-height:1.3}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+ol,ul,dl,dd,dt,figure,figcaption{margin:0;padding:0}
+li{list-style:none}
+strong{font-weight:600;color:var(--ink)}
+em{font-style:normal;color:var(--ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+img,svg{max-width:100%}
+svg{display:block}
+
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;border:1px solid var(--line);padding:10px 14px;font-size:13px;z-index:80}
+.skip:focus{left:12px;top:12px}
+
+/* ---------- top bar ---------- */
+.bar{position:sticky;top:0;z-index:50;background:rgba(252,252,250,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.bar-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px}
+.bar-id{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-id b{color:var(--ink);font-weight:500}
+.bar-right{display:flex;align-items:center;gap:14px;flex:0 0 auto}
+.bar-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--warn);border:1px solid rgba(138,90,18,.28);padding:3px 7px;white-space:nowrap}
+.bar-ver{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--ink-4);white-space:nowrap}
+
+/* ---------- hero ---------- */
+.hero{padding:76px 0 52px}
+.kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin-bottom:24px}
+h1{font-size:clamp(2rem,4.3vw,3.05rem);line-height:1.14;letter-spacing:-.034em;margin-bottom:22px;max-width:22ch}
+h1 .sub{display:block;color:var(--ink-2);font-size:.58em;letter-spacing:-.02em;margin-top:10px;font-weight:500;line-height:1.4}
+.lede{font-size:16.5px;line-height:1.82;color:var(--ink-2);max-width:66ch}
+.lede strong{color:var(--ink)}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:44px;border-top:1px solid var(--line)}
+.meta div{padding:15px 18px 2px 0;border-right:1px solid var(--line-2);min-width:0}
+.meta div:last-child{border-right:0}
+.meta dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-4);margin-bottom:6px}
+.meta dd{font-size:12.5px;line-height:1.55;color:var(--ink-2)}
+.meta dd b{color:var(--ink);font-weight:500}
+
+/* ---------- layout ---------- */
+.main{display:grid;grid-template-columns:208px minmax(0,1fr);gap:64px;align-items:start;border-top:1px solid var(--line)}
+.article{min-width:0;padding-bottom:40px}
+
+/* ---------- toc ---------- */
+.toc{padding:40px 0 0;position:sticky;top:56px}
+.toc-h{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-4);margin-bottom:14px}
+.toc ol{counter-reset:none}
+.toc li{border-top:1px solid var(--line-3)}
+.toc li:first-child{border-top:1px solid var(--line)}
+.toc a{display:flex;gap:10px;padding:9px 0;font-size:12.5px;line-height:1.5;color:var(--ink-3);transition:color .15s}
+.toc a:hover{color:var(--ink)}
+.toc a .n{font-family:var(--mono);font-size:10px;color:var(--ink-4);padding-top:2px;flex:0 0 auto}
+.toc a.on{color:var(--accent)}
+.toc a.on .n{color:var(--accent)}
+.toc-f{padding:16px 0 0;font-size:11.5px;color:var(--ink-4);line-height:1.6}
+
+/* ---------- sections ---------- */
+.sec{padding:64px 0 8px;border-top:1px solid var(--line);margin-top:56px}
+.sec:first-of-type{border-top:0;margin-top:36px;padding-top:40px}
+.sec-head{margin-bottom:12px}
+.sec-no{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--accent);display:block;margin-bottom:12px}
+h2{font-size:clamp(1.5rem,2.7vw,2.05rem);line-height:1.32;letter-spacing:-.028em;max-width:26ch;margin-bottom:18px}
+.sec-sub{font-size:15.5px;line-height:1.82;color:var(--ink-2);max-width:72ch;margin-bottom:34px}
+h3{font-size:16.5px;line-height:1.5;margin:40px 0 10px}
+h4{font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-4);margin:32px 0 10px}
+.body p{font-size:15px;line-height:1.85;color:var(--ink-2);max-width:74ch}
+.body p + p{margin-top:13px}
+.body h3 + p{margin-top:0}
+.body ul{margin:14px 0 0;max-width:74ch}
+.body ul li{position:relative;padding-left:16px;font-size:14.5px;line-height:1.8;color:var(--ink-2)}
+.body ul li + li{margin-top:5px}
+.body ul li::before{content:"";position:absolute;left:0;top:.82em;width:4px;height:1px;background:var(--ink-4)}
+.body ol.num{counter-reset:n;margin:16px 0 0;max-width:74ch}
+.body ol.num > li{counter-increment:n;position:relative;padding-left:34px;font-size:14.5px;line-height:1.8;color:var(--ink-2);border-top:1px solid var(--line-3);padding-top:12px;margin-top:12px}
+.body ol.num > li::before{content:counter(n,decimal-leading-zero);position:absolute;left:0;top:12px;font-family:var(--mono);font-size:10.5px;color:var(--accent)}
+.body ol.num > li b{color:var(--ink)}
+
+/* refs */
+.ref{font-family:var(--mono);font-size:9.5px;color:var(--accent);vertical-align:super;line-height:0;margin-left:1px;text-decoration:none;white-space:nowrap}
+.ref:hover{text-decoration:underline}
+.src{border-left:1px solid var(--line);padding:2px 0 2px 14px;margin:18px 0 0;max-width:72ch}
+.src p{font-size:12.5px;line-height:1.7;color:var(--ink-3)}
+.src .t{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-4);display:block;margin-bottom:5px}
+
+/* note / warn */
+.note{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin:22px 0;max-width:74ch}
+.note span{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent-2);margin-bottom:6px}
+.note p{font-size:13.5px;line-height:1.75;color:var(--ink-2)}
+.warn{background:var(--warn-bg);border-top:1px solid #e8dcbf;border-bottom:1px solid #e8dcbf;padding:14px 16px;margin:22px 0;max-width:74ch}
+.warn span{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--warn);margin-bottom:6px}
+.warn p{font-size:13.5px;line-height:1.75;color:#4a3a1c}
+
+/* ---------- tables ---------- */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0 0;max-width:100%}
+table.tbl{width:100%;border-collapse:collapse;table-layout:auto;min-width:520px}
+table.tbl th,table.tbl td{text-align:left;vertical-align:top;padding:11px 18px 12px 0;border-bottom:1px solid var(--line-2);font-size:13.5px;line-height:1.65;color:var(--ink-2)}
+table.tbl thead th{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-4);border-bottom:1px solid var(--line);padding-bottom:9px;font-weight:400}
+table.tbl tbody th{font-weight:500;color:var(--ink);font-size:13.5px}
+table.tbl td.n,table.tbl th.n{font-family:var(--mono);font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.tbl tr:last-child td,table.tbl tr:last-child th{border-bottom:0}
+table.tbl .yes{color:var(--accent);font-weight:500}
+table.tbl .no{color:var(--ink-4)}
+table.tbl .mid{color:var(--warn)}
+table.tbl caption{caption-side:top;text-align:left;font-size:12px;color:var(--ink-4);padding-bottom:8px}
+
+/* stacking table for phones */
+table.stack td::before{display:none}
+
+/* ---------- direction blocks ---------- */
+.dir{border-top:1px solid var(--line);padding:30px 0 26px;margin-top:8px}
+.dir:first-of-type{border-top:1px solid var(--line)}
+.dir-head{display:flex;align-items:baseline;gap:14px;margin-bottom:10px}
+.dir-k{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--accent);flex:0 0 auto;padding-top:3px}
+.dir h3{margin:0;font-size:16.5px}
+.dir .one{font-size:14.5px;line-height:1.8;color:var(--ink-2);max-width:72ch}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line-2);margin-top:18px}
+.facts div{padding:11px 14px 2px 0;border-right:1px solid var(--line-3);min-width:0}
+.facts div:last-child{border-right:0}
+.facts dt{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-4);margin-bottom:4px}
+.facts dd{font-size:12.5px;line-height:1.55;color:var(--ink-2)}
+.facts dd b{color:var(--ink);font-weight:500}
+.pros{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:16px;border-top:1px solid var(--line-2)}
+.pros > div{padding:14px 18px 4px 0}
+.pros > div + div{border-left:1px solid var(--line-3);padding-left:18px}
+.pros h4{margin:0 0 8px}
+.pros li{font-size:13px;line-height:1.7;color:var(--ink-2);padding:3px 0 3px 13px;position:relative}
+.pros li::before{content:"·";position:absolute;left:2px;color:var(--ink-4)}
+
+/* ---------- steps ---------- */
+.steps{counter-reset:s;margin-top:20px;max-width:74ch}
+.steps > li{counter-increment:s;position:relative;padding:16px 0 16px 42px;border-top:1px solid var(--line-2)}
+.steps > li:last-child{border-bottom:1px solid var(--line-2)}
+.steps > li::before{content:counter(s);position:absolute;left:0;top:16px;font-family:var(--mono);font-size:10.5px;color:var(--accent);width:22px}
+.steps .st{font-size:14.5px;color:var(--ink);font-weight:500;line-height:1.6}
+.steps .sd{font-size:13.5px;color:var(--ink-2);line-height:1.75;margin-top:3px}
+.steps .sd code{font-size:12.5px}
+code{font-family:var(--mono);font-size:12.5px;background:var(--paper-2);padding:1px 4px;border:1px solid var(--line-3);color:#243029;white-space:nowrap}
+pre code{background:none;border:0;padding:0;white-space:pre;color:inherit;font-size:inherit}
+
+/* ---------- code blocks ---------- */
+.code{position:relative;margin:18px 0 0;border:1px solid #22272b;background:var(--code-bg);max-width:100%;min-width:0}
+.code-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px 8px 14px;border-bottom:1px solid #262c30}
+.code-name{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--code-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.copy{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:#cfd6cf;background:transparent;border:1px solid #3a4246;padding:3px 9px;cursor:pointer;white-space:nowrap}
+.copy:hover{color:#fff;border-color:#5c6a68}
+.copy.done{color:#8fd8c7;border-color:#3f7d6f}
+.code pre{margin:0;padding:16px 16px 20px;overflow-x:auto;color:var(--code-ink);font-family:var(--mono);font-size:11.8px;line-height:1.62;tab-size:4;max-width:100%}
+.code pre::-webkit-scrollbar{height:8px}
+.code pre::-webkit-scrollbar-thumb{background:#3a4246}
+details.code-f{border-top:1px solid #262c30}
+details.code-f > summary{cursor:pointer;padding:9px 14px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--code-dim);list-style:none}
+details.code-f > summary::-webkit-details-marker{display:none}
+details.code-f > summary::before{content:"＋ ";color:#5f6a66}
+details.code-f[open] > summary::before{content:"− "}
+details.code-f > summary:hover{color:#cfd6cf}
+
+/* ---------- figures ---------- */
+.figure{margin:22px 0 0;border:1px solid var(--line);background:#fff;padding:18px 18px 10px;max-width:100%}
+.figure svg{width:100%;height:auto}
+figcaption{font-size:12px;line-height:1.65;color:var(--ink-3);margin-top:12px;padding-top:10px;border-top:1px solid var(--line-3)}
+.formula{font-family:var(--mono);font-size:12.5px;line-height:1.8;color:#243029;background:var(--paper-2);border:1px solid var(--line-2);padding:12px 14px;margin:16px 0 0;overflow-x:auto;white-space:pre}
+
+/* ---------- misc ---------- */
+.kv{border-top:1px solid var(--line);margin-top:16px}
+.kv > div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;padding:11px 0;border-bottom:1px solid var(--line-2)}
+.kv dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;color:var(--ink-4);padding-top:3px}
+.kv dd{font-size:13.5px;line-height:1.7;color:var(--ink-2);min-width:0}
+.kv dd b{color:var(--ink);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;color:var(--ink-3);border:1px solid var(--line);padding:2px 7px}
+.chip.b{color:var(--accent);border-color:rgba(13,107,93,.3)}
+.foot{border-top:1px solid var(--line);margin-top:64px;padding:26px 0 64px}
+.foot p{font-size:11.5px;line-height:1.75;color:var(--ink-4);max-width:70ch}
+.foot p + p{margin-top:6px}
+.refs{margin-top:22px}
+.refs > li{position:relative;padding:11px 0 11px 40px;border-top:1px solid var(--line-2);font-size:12.5px;line-height:1.7;color:var(--ink-2)}
+.refs .rn{position:absolute;left:0;top:11px;font-family:var(--mono);font-size:10px;color:var(--accent)}
+.refs .au{color:var(--ink)}
+.refs .ti{color:var(--ink);font-weight:500}
+.refs .ve{color:var(--ink-3)}
+.refs a{color:var(--accent);word-break:break-all}
+.refs .tag{font-family:var(--mono);font-size:8.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-4);border:1px solid var(--line);padding:1px 5px;margin-left:6px;white-space:nowrap}
+.refs :target{background:#f4f8f6}
+.grp{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-4);margin:26px 0 6px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  :root{--pad:28px}
+  .main{grid-template-columns:1fr;gap:0}
+  .toc{position:static;padding:0 0 8px;border-bottom:1px solid var(--line);margin-bottom:8px}
+  .toc-h{display:none}
+  .toc ol{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
+  .toc li{border-top:0;border-bottom:1px solid var(--line-3)}
+  .toc li:first-child{border-top:0}
+  .toc a{padding:10px 0}
+  .toc-f{display:none}
+}
+@media (max-width:820px){
+  .facts{grid-template-columns:1fr 1fr}
+  .facts div:nth-child(2n){border-right:0}
+  .facts div{padding:10px 14px 10px 0;border-bottom:1px solid var(--line-3)}
+  .pros{grid-template-columns:1fr}
+  .pros > div + div{border-left:0;border-top:1px solid var(--line-3);padding-left:0}
+  .meta{grid-template-columns:1fr 1fr}
+  .meta div:nth-child(2n){border-right:0}
+  .meta div{padding:13px 12px 12px 0;border-bottom:1px solid var(--line-2)}
+}
+@media (max-width:720px){
+  :root{--pad:18px}
+  body{font-size:15.5px;line-height:1.74}
+  .hero{padding:48px 0 34px}
+  h1{font-size:clamp(1.8rem,7.2vw,2.25rem);letter-spacing:-.032em;max-width:none}
+  .lede{font-size:15px;line-height:1.8}
+  .meta{margin-top:30px}
+  .sec{padding:46px 0 4px;margin-top:40px}
+  .sec:first-of-type{padding-top:30px;margin-top:24px}
+  h2{max-width:none;font-size:1.45rem;margin-bottom:16px}
+  .sec-sub{font-size:14.5px;margin-bottom:26px}
+  h3{font-size:15.5px;margin-top:32px}
+  .body p{font-size:14.5px}
+  .body ul li,.body ol.num > li{font-size:14px}
+  .bar-id{font-size:9px;letter-spacing:.06em}
+  .bar-tag{display:none}
+  .toc ol{grid-template-columns:1fr}
+  .toc a{font-size:12.5px;padding:9px 0}
+  .kv > div{grid-template-columns:1fr;gap:2px}
+  .kv dt{padding-top:0}
+  .code pre{font-size:11px;padding:14px 12px 18px}
+  .figure{padding:12px 12px 6px}
+  .steps > li{padding-left:34px}
+  .steps > li::before{width:20px}
+  .refs > li{padding-left:32px}
+  /* stacked tables */
+  table.stack{min-width:0;display:block}
+  table.stack thead{display:none}
+  table.stack tbody,table.stack tr,table.stack th,table.stack td{display:block}
+  table.stack tr{padding:12px 0;border-bottom:1px solid var(--line-2)}
+  table.stack tbody th{border-bottom:0;padding:0 0 6px;color:var(--ink);font-size:13.5px}
+  table.stack td{border-bottom:0;padding:3px 0;font-size:13px;line-height:1.65}
+  table.stack td::before{content:attr(data-l);display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-4);margin-bottom:1px}
+  table.stack td:empty{display:none}
+}
+
+/* ---------- print ---------- */
+@media print{
+  :root{--paper:#fff;--line:#ccc;--line-2:#ddd;--line-3:#eee;--ink:#111;--ink-2:#2a2f33;--ink-3:#555;--ink-4:#777;--wrap:100%;--pad:0}
+  @page{margin:16mm 15mm}
+  html{scroll-behavior:auto}
+  body{background:#fff;font-size:9.5pt;line-height:1.6}
+  .bar,.toc,.skip,.copy{display:none!important}
+  .main{display:block}
+  .hero{padding:0 0 10mm}
+  .sec{padding:8mm 0 4mm;margin-top:0;break-inside:auto}
+  h2{break-after:avoid}
+  h3,h4{break-after:avoid}
+  .dir,.steps > li,table.tbl tr,.figure,.note,.warn{break-inside:avoid}
+  .code{background:#f5f5f2;border:1px solid #ccc}
+  .code pre{color:#111;font-size:7.6pt}
+  .code-top{border-bottom:1px solid #ccc}
+  .code-name{color:#555}
+  a{color:inherit}
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<div class="bar">
+  <div class="wrap bar-in">
+    <span class="bar-id"><b>Medical Physical AI</b> / Tactile Data v0.1 — Implementation Manual</span>
+    <span class="bar-right">
+      <span class="bar-ver">2026-12-05</span>
+      <span class="bar-tag">Private · Noindex</span>
+    </span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Implementation manual · v0.1 · 2026-12-05</p>
+    <h1>의료 촉각 데이터 v0.1 구현 매뉴얼<span class="sub">CTO 없이 혼자, 4~5만 원으로 시작하는 수집 파이프라인</span></h1>
+    <p class="lede">이 페이지 순서대로 따라 하면 팬텀 위 시술 손감각을 <strong>100 Hz 압력·6축 IMU·30 fps 영상</strong>으로 기록하고, 로봇 학습 표준 형식에 맞춘 납품 폴더를 만들 수 있습니다. 전자공학 비전공자 기준으로 썼고, 각 단계마다 확인해야 할 숫자를 함께 적었습니다. 먼저 네 가지 수집 방향을 비교해 지금 만들 것을 정하고, 그다음 배선·펌웨어·수집기·품질 검사 순으로 진행합니다.</p>
+    <dl class="meta">
+      <div><dt>목표 사양</dt><dd>압력 100 Hz · IMU 100 Hz · 영상 30 fps · 클록 정렬 p95 10 ms</dd></div>
+      <div><dt>예산</dt><dd>전자부품 + 장착 용품 <b>4~5만 원대</b><br>저울·웹캠·팬텀은 보유 전제</dd></div>
+      <div><dt>소요</dt><dd>부품 도착 후 반나절<br>배선 30분 · 소프트웨어 1시간 · 테스트 1~2시간</dd></div>
+      <div><dt>검증 범위</dt><dd>소프트웨어 전 구간 실행 확인(합성 데이터)<br>실물 조립은 §06-1 체크리스트로 확인</dd></div>
+    </dl>
+  </div>
+</header>
+
+<div class="wrap main" id="main">
+
+<nav class="toc" aria-label="문서 목차">
+  <p class="toc-h">Contents</p>
+  <ol>
+    <li><a href="#s01"><span class="n">01</span><span>수집 방향 비교와 데이터 스펙</span></a></li>
+    <li><a href="#s02"><span class="n">02</span><span>준비물과 구매</span></a></li>
+    <li><a href="#s03"><span class="n">03</span><span>배선과 부착</span></a></li>
+    <li><a href="#s04"><span class="n">04</span><span>ESP32 펌웨어</span></a></li>
+    <li><a href="#s05"><span class="n">05</span><span>PC 수집기</span></a></li>
+    <li><a href="#s06"><span class="n">06</span><span>수집 SOP와 품질 기준</span></a></li>
+    <li><a href="#s07"><span class="n">07</span><span>v0.2 로드맵</span></a></li>
+    <li><a href="#refs"><span class="n">A</span><span>참고문헌</span></a></li>
+    <li><a href="#files"><span class="n">B</span><span>파일과 명령</span></a></li>
+  </ol>
+  <p class="toc-f">코드 전문은 각 절에서 복사하거나 <code>manual/code/</code> 파일을 그대로 쓰면 됩니다.</p>
+</nav>
+
+<article class="article">
+
+<!-- ================================================================== 01 -->
+<section class="sec" id="s01">
+  <div class="sec-head"><span class="sec-no">01 — Architecture &amp; Specification</span></div>
+  <h2>수집 방향 네 갈래와 지금 만들 것</h2>
+  <p class="sec-sub">촉각 데이터를 모으는 방법은 크게 네 갈래입니다. 어느 갈래를 고르느냐에 따라 장비 값, 준비 기간, 6개월 뒤 남는 데이터의 성질이 달라집니다. 네 방향을 같은 기준으로 비교해 출발점을 정하고, 그 위에서 v0.1의 데이터 스펙을 확정합니다.</p>
+
+  <div class="body">
+    <h3>네 방향을 한눈에</h3>
+    <p>방향 A는 사람 손을 재고, B는 기구에 걸리는 힘을 재고, C는 접촉면의 형상을 재고, D는 영상으로 맥락과 궤적을 붙입니다. 네 방향은 층이 다릅니다. A는 사람, B는 기구, C는 접촉면, D는 맥락을 맡습니다. 지금 조건(혼자, 4~5만 원, 개발 인력 없음)에서는 A와 D를 결합한 형태가 유일하게 오늘 시작할 수 있는 조합입니다.</p>
+  </div>
+
+  <div class="tw">
+    <table class="tbl stack">
+      <caption>표 1-1. 네 방향 비교 (비용은 2026-12 기준 추정, 견적이 필요한 항목은 표시)</caption>
+      <thead>
+        <tr><th style="width:118px">기준</th><th>A. 손끝·장갑 박막 압력 + IMU</th><th>B. 기구 직결형 F/T·로드셀</th><th>C. 비전 기반 촉각 (GelSight·DIGIT)</th><th>D. 멀티카메라 + 동기화</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>측정 대상</th>
+          <td data-l="A">손끝 압력, 손 자세·회전</td>
+          <td data-l="B">기구–조직 사이 힘·토크</td>
+          <td data-l="C">접촉면 형상, 전단, 미끄럼</td>
+          <td data-l="D">손·기구 궤적, 과제 맥락</td></tr>
+        <tr><th>절대 단위</th>
+          <td data-l="A" class="mid">캘리브레이션 후 근사 N</td>
+          <td data-l="B" class="yes">N·Nm (계측기급)</td>
+          <td data-l="C" class="mid">형상에서 힘 추정</td>
+          <td data-l="D" class="no">없음 (영상 좌표)</td></tr>
+        <tr><th>시간 해상도</th>
+          <td data-l="A">100 Hz 구현</td>
+          <td data-l="B">40 kHz까지 (Nano17)</td>
+          <td data-l="C">30~60 fps</td>
+          <td data-l="D">30~60 fps + 100 Hz 힘 채널</td></tr>
+        <tr><th>비용</th>
+          <td data-l="A"><b>4~5만 원</b></td>
+          <td data-l="B" class="no">견적 필요 · 산업용 6축은 고가</td>
+          <td data-l="C">부품 원가 $15(DIGIT, 1000개 기준) + 카메라·젤·가공</td>
+          <td data-l="D">5~15만 원 (웹캠 2대 + PC)</td></tr>
+        <tr><th>혼자 구현</th>
+          <td data-l="A" class="yes">가능 · 반나절</td>
+          <td data-l="B" class="mid">기구 개조·어댑터 가공 필요</td>
+          <td data-l="C" class="no">젤 제작·광학 정렬 필요</td>
+          <td data-l="D" class="yes">가능 · A와 함께</td></tr>
+        <tr><th>얻는 것</th>
+          <td data-l="A">시술자의 손 기술</td>
+          <td data-l="B">기구가 조직에 준 실제 힘</td>
+          <td data-l="C">접촉의 기하학</td>
+          <td data-l="D">재현·학습 가능한 궤적</td></tr>
+        <tr><th>첫 적용</th>
+          <td data-l="A" class="yes">v0.1 (지금)</td>
+          <td data-l="B">v0.2 (절대 N이 계약 조건일 때)</td>
+          <td data-l="C">v0.3 (로봇 팁 제품으로 갈 때)</td>
+          <td data-l="D" class="yes">v0.1 (A와 결합)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin-top:44px">방향 A — 손끝·장갑 부착형 박막 압력 센서 + IMU</h3>
+  <div class="dir" style="border-top:0;padding-top:0">
+    <p class="one">엄지·검지 손끝에 0.53 mm 필름 압력센서(FSR402)를 붙이고 손등에 6축 IMU(MPU6050)를 고정합니다. 시술 기구는 그대로 두고 사람 손만 측정합니다.</p>
+    <div class="facts">
+      <div><dt>비용</dt><dd><b>4~5만 원</b></dd></div>
+      <div><dt>준비 기간</dt><dd>반나절</dd></div>
+      <div><dt>측정</dt><dd>압력 1~2채널, 자세 6축</dd></div>
+      <div><dt>적용</dt><dd>v0.1 · 팬텀 전용</dd></div>
+    </div>
+    <div class="pros">
+      <div>
+        <h4>강점</h4>
+        <ul>
+          <li>시술자의 손 기술 자체를 기록합니다. 기구를 바꿔도 같은 장갑을 씁니다.</li>
+          <li>기구 무게·균형이 변하지 않아 실제 시술 감각이 유지됩니다.</li>
+          <li>바늘·기구를 건드리지 않아 멸균 문제가 단순합니다.</li>
+          <li>부품이 싸고 납땜 없이 반나절에 조립됩니다.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>한계</h4>
+        <ul>
+          <li>상대값입니다. 뉴턴 단위 절대 힘은 캘리브레이션 후 근사값으로만 얻습니다. 제조사 표기 정확도 ±5~25%, 부품 편차 ±15~25%.</li>
+          <li>비선형·히스테리시스·크리프가 있어 5점 캘리브레이션이 필수입니다.</li>
+          <li>접촉 면적과 누르는 각도가 값에 영향을 줍니다.</li>
+          <li>전단력·미끄럼·접촉 분포는 알 수 없습니다.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="src">
+      <p><span class="t">근거</span>제조사 문서가 FSR을 “정밀 측정에 적합하지 않다”고 명시하고, 힘–저항이 역멱함수를 따른다고 설명합니다<sup><a class="ref" href="#r1">[1]</a></sup>. 비선형성과 히스테리시스는 각각 실측 연구가 있습니다<sup><a class="ref" href="#r2">[2]</a></sup><sup><a class="ref" href="#r3">[3]</a></sup>. 접촉 면적·각도·반복에 따른 오차 요인도 정량 보고되어 있습니다<sup><a class="ref" href="#r4">[4]</a></sup>. 사람 손을 재는 접근의 임상적 가치는 복강경 봉합에서 숙련자 최대 2.6 N·초보 4.7 N으로 힘이 유의하게 갈린 연구<sup><a class="ref" href="#r17">[17]</a></sup>, 감각 장갑으로 술기 숙련도를 0.6% 오류율로 분류한 연구<sup><a class="ref" href="#r20">[20]</a></sup>, 열린 수술 봉합 동작을 장갑 센서로 구분한 초기 연구<sup><a class="ref" href="#r22">[22]</a></sup>, 복강경 훈련에서 힘 파라미터 9개로 숙련·초보를 84% 정확도로 분류한 연구<sup><a class="ref" href="#r18">[18]</a></sup>, 신경외과용 센서 장갑이 기구–조직 힘을 측정한 연구<sup><a class="ref" href="#r19">[19]</a></sup>가 뒷받침합니다.</p>
+    </div>
+  </div>
+
+  <h3>방향 B — 기구 직결형 6축 힘/토크 또는 로드셀 + IMU 클립</h3>
+  <div class="dir" style="border-top:0;padding-top:0">
+    <p class="one">핸드피스·주사기 축에 소형 6축 F/T 센서나 로드셀을 넣고 IMU를 함께 붙입니다. 기구와 조직 사이에 실제로 걸리는 힘과 토크를 직접 잽니다.</p>
+    <div class="facts">
+      <div><dt>비용</dt><dd>6축은 <b>견적 필요</b>, DIY 로드셀은 2만 원 이하</dd></div>
+      <div><dt>준비 기간</dt><dd>2~4주 (어댑터 가공 포함)</dd></div>
+      <div><dt>측정</dt><dd>힘 3축 + 토크 3축</dd></div>
+      <div><dt>적용</dt><dd>v0.2 이후</dd></div>
+    </div>
+    <div class="pros">
+      <div>
+        <h4>강점</h4>
+        <ul>
+          <li>뉴턴·뉴턴미터 단위의 절대값이 나옵니다. 논문·계약에 쓸 수 있습니다.</li>
+          <li>대역폭이 높습니다. 산업용 Nano17은 40 kHz, 지연 1 ms 미만입니다.</li>
+          <li>바늘 팁에 달면 조직 경계를 힘으로 구분할 수 있습니다.</li>
+          <li>기구 조작 분석(삽입·회전·당김)에 그대로 대응합니다.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>한계</h4>
+        <ul>
+          <li>기구 무게와 무게중심이 바뀝니다. 보상 계산이 필요합니다.</li>
+          <li>멸균·세척 문제가 생깁니다. 기구별 어댑터를 따로 만들어야 합니다.</li>
+          <li>케이블이 손목 움직임을 방해할 수 있습니다.</li>
+          <li>값이 비싸고, 사람 손의 기술은 보이지 않습니다.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="src">
+      <p><span class="t">근거</span>최소침습수술의 힘·촉각 센서를 정리한 리뷰가 방식별 장단을 비교합니다<sup><a class="ref" href="#r5">[5]</a></sup><sup><a class="ref" href="#r7">[7]</a></sup>. 촉진용 센서 구현 리뷰는 소형 6축 센서(Nano17, 지름 17 mm)를 대표 구성으로 듭니다<sup><a class="ref" href="#r6">[6]</a></sup>. 제조사 스펙은 분해능 0.0125 N, 샘플레이트 40 kHz, 무게 9 g입니다<sup><a class="ref" href="#r23">[23]</a></sup>. 광섬유 팁 힘 센서로 조직을 66.7~86.7% 식별한 연구<sup><a class="ref" href="#r21">[21]</a></sup>, 복강경 봉합의 힘 구간이 0.59~6.09 N이라는 보고<sup><a class="ref" href="#r28">[28]</a></sup>가 있습니다.</p>
+    </div>
+    <div class="warn">
+      <span>힘의 크기를 혼동하지 말 것</span>
+      <p>필러 압출력은 플런저에 걸리는 힘으로 제품에 따라 7.1~17.1 N, 점도가 높은 볼류마이저는 34~100 N까지 나옵니다<sup><a class="ref" href="#r24">[24]</a></sup><sup><a class="ref" href="#r25">[25]</a></sup>. 같은 27G·30G라도 제조사에 따라 압출력이 달라진다는 보고도 있어<sup><a class="ref" href="#r26">[26]</a></sup>, 압출력을 지표로 쓸 때는 바늘과 제품을 함께 명시해야 합니다. FSR402의 측정 범위(0.2~20 N)는 이 상한을 넘습니다. v0.1이 재는 값은 <b>손끝이 누르는 접촉 압력</b>이고, 압출력과는 다른 물리량입니다. 절대 압출력이 필요해지는 순간 방향 B로 넘어가야 합니다.</p>
+    </div>
+  </div>
+
+  <h3>방향 C — 비전 기반 고해상도 촉각 센서 (GelSight·DIGIT·TacTip)</h3>
+  <div class="dir" style="border-top:0;padding-top:0">
+    <p class="one">엘라스토머 젤 표면의 변형을 안쪽 카메라로 찍어 접촉 형상·힘·미끄럼을 추정합니다. 센서 표면 자체가 접촉면이 됩니다.</p>
+    <div class="facts">
+      <div><dt>비용</dt><dd>부품 원가 <b>$15</b>(DIGIT, 1000개 배치) + 가공·카메라</dd></div>
+      <div><dt>준비 기간</dt><dd>2~6주 (젤·광학 정렬)</dd></div>
+      <div><dt>측정</dt><dd>640×480, 30~60 fps</dd></div>
+      <div><dt>적용</dt><dd>v0.3 이후</dd></div>
+    </div>
+    <div class="pros">
+      <div>
+        <h4>강점</h4>
+        <ul>
+          <li>접촉면의 형상을 sub-mm로 봅니다. 표면 거칠기·형상 복원이 가능합니다.</li>
+          <li>전단 변형에서 미끄럼을 검출합니다.</li>
+          <li>접촉부에 전자가 없어 자기장·전기적 간섭이 적습니다.</li>
+          <li>젤을 바꾸면 감도와 측정 범위를 조정할 수 있습니다.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>한계</h4>
+        <ul>
+          <li>젤이 마모되고 교체 주기가 짧습니다.</li>
+          <li>조명·광학 정렬·젤 두께에 따라 보정이 달라집니다.</li>
+          <li>부피가 있어 손끝 장갑 안에 넣기 어렵습니다.</li>
+          <li>접촉면이 센서이므로 <b>사람 손끝의 힘은 재지 못합니다</b>. 로봇 손가락·기구 팁에 붙입니다.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="src">
+      <p><span class="t">근거</span>GelSight는 젤 변형으로 형상·힘·미끄럼을 추정하는 광학 촉각 센서입니다<sup><a class="ref" href="#r8">[8]</a></sup>. 개선형은 미끄럼 검출에서 79~84% 정확도를 보고했습니다<sup><a class="ref" href="#r9">[9]</a></sup>. DIGIT은 640×480·60 fps·20 g·부품 원가 $15(1000개 배치)로 소형화했습니다<sup><a class="ref" href="#r10">[10]</a></sup>. TacTip 계열은 3D 프린팅 젤로 0.2 mm 국소화 정확도를 냅니다<sup><a class="ref" href="#r11">[11]</a></sup>.</p>
+    </div>
+  </div>
+
+  <h3>방향 D — 멀티카메라 비전 + 동기화 파이프라인</h3>
+  <div class="dir" style="border-top:0;padding-top:0">
+    <p class="one">2~4대의 카메라로 손과 기구를 찍고, 힘·IMU 신호와 한 클록으로 묶어 로봇 학습 표준 형식(LeRobot·ALOHA·UMI 계열)으로 저장합니다.</p>
+    <div class="facts">
+      <div><dt>비용</dt><dd><b>5~15만 원</b> (웹캠 + PC)</dd></div>
+      <div><dt>준비 기간</dt><dd>1~3일</dd></div>
+      <div><dt>측정</dt><dd>RGB 30~60 fps, 다중 시점</dd></div>
+      <div><dt>적용</dt><dd>v0.1 (A와 결합)</dd></div>
+    </div>
+    <div class="pros">
+      <div>
+        <h4>강점</h4>
+        <ul>
+          <li>힘 신호만으로는 알 수 없는 맥락(각도, 위치, 접근 경로)을 남깁니다.</li>
+          <li>표준 포맷으로 저장하면 팀이 붙었을 때 다시 모으지 않아도 됩니다.</li>
+          <li>언어 지시·과제 라벨을 붙여 정책 학습까지 확장됩니다.</li>
+          <li>웹캠만으로 시작할 수 있어 비용이 낮습니다.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>한계</h4>
+        <ul>
+          <li>카메라마다 버퍼·노출 지연이 달라 시간 정렬이 어렵습니다.</li>
+          <li>손이 기구에 가려지는 순간이 생깁니다.</li>
+          <li>영상 용량이 큽니다. 에피소드당 수십 MB가 기본입니다.</li>
+          <li>다중 시점은 캘리브레이션(체커보드)이 필요합니다.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="src">
+      <p><span class="t">근거</span>ALOHA는 카메라 4대와 조작 데이터를 50 Hz로 기록합니다<sup><a class="ref" href="#r12">[12]</a></sup>. UMI는 GoPro의 영상·IMU를 하드웨어로 동기화해 “이미지 대비 지연이 0”이라고 보고합니다<sup><a class="ref" href="#r13">[13]</a></sup>. LeRobotDataset v3는 Parquet(센서) + MP4(영상) + JSON/Parquet(메타)로 표준화했습니다<sup><a class="ref" href="#r14">[14]</a></sup><sup><a class="ref" href="#r15">[15]</a></sup>. Open X-Embodiment는 22종 로봇의 100만 궤적을 하나의 형식으로 모았습니다<sup><a class="ref" href="#r16">[16]</a></sup>.</p>
+    </div>
+  </div>
+
+  <div class="note">
+    <span>결론</span>
+    <p>v0.1은 <b>A + D</b>입니다. 사람 손의 압력·자세를 100 Hz로 재고, 같은 클록의 영상과 표준 메타데이터로 묶습니다. B는 절대 N이 계약 조건이 될 때, C는 로봇 팁 제품으로 갈 때, 멀티카메라는 의원 3곳에서 데이터 재사용 문의가 온 뒤에 붙입니다.</p>
+  </div>
+
+  <div class="body">
+    <h3>공학 기준 네 가지, 왜 이 숫자인가</h3>
+    <p>방향과 무관하게 B2B로 데이터를 넘기려면 같은 네 가지를 지켜야 합니다. 각 기준에 실제 문헌·제품 스펙 근거를 붙였습니다.</p>
+  </div>
+
+  <div class="tw">
+    <table class="tbl stack">
+      <caption>표 1-2. v0.1이 지키는 공학 기준</caption>
+      <thead><tr><th style="width:96px">항목</th><th style="width:150px">기준값</th><th>근거와 실측 확인 방법</th></tr></thead>
+      <tbody>
+        <tr><th>샘플링</th>
+          <td data-l="기준" class="n">압력 100 Hz<br>IMU 100 Hz<br>영상 30 fps</td>
+          <td data-l="근거">접촉 시작·이탈이 보통 0.05~0.3초라 0.01초 간격이면 5~30개 점으로 잡힙니다. 10 Hz 성분까지 나이퀴스트 기준 5배 여유입니다. 사람 손 데이터의 선행 사례는 ALOHA 50 Hz 기록<sup><a class="ref" href="#r12">[12]</a></sup>, DIGIT 60 fps<sup><a class="ref" href="#r10">[10]</a></sup>이고, 산업용 F/T는 40 kHz<sup><a class="ref" href="#r23">[23]</a></sup>입니다. <b>확인:</b> <code>meta.json</code>의 <code>sensor_measured_hz ≥ 95</code>, 행 간격 p99 ≤ 20 ms.</td></tr>
+        <tr><th>시간 동기화</th>
+          <td data-l="기준" class="n">단일 클록<br>지연 p95 ≤ 10 ms<br>드롭 ≤ 2%</td>
+          <td data-l="근거">PC 한 대의 <code>time.perf_counter()</code> 하나로 센서 행과 영상 프레임에 시각을 찍습니다. 센서 도착 지연은 한쪽으로만 생기므로 가장 빠른 패킷을 기준점으로 잡고 나머지 지연의 p95를 기록합니다. 하드웨어 동기(UMI의 GoPro)<sup><a class="ref" href="#r13">[13]</a></sup>가 최상이고, 소프트웨어 클록은 그 다음입니다. 남는 오차는 카메라 버퍼 1프레임 이내입니다.</td></tr>
+        <tr><th>캘리브레이션</th>
+          <td data-l="기준" class="n">저울 5점<br>R² ≥ 0.97<br>±20% 이내</td>
+          <td data-l="근거">FSR은 힘–저항이 역멱함수이고 부품 편차가 큽니다<sup><a class="ref" href="#r1">[1]</a></sup>. 제조사도 “곡선 적합이 가장 완전한 보정 방법”이라고 안내합니다<sup><a class="ref" href="#r1">[1]</a></sup>. 비선형성<sup><a class="ref" href="#r2">[2]</a></sup>과 히스테리시스<sup><a class="ref" href="#r3">[3]</a></sup>는 5점 적합으로 줄입니다. <b>확인:</b> <code>calibration.json</code>의 <code>r2_log</code>와 점별 오차.</td></tr>
+        <tr><th>Verifier</th>
+          <td data-l="기준" class="n">에피소드별<br>success / fail</td>
+          <td data-l="근거">ALOHA·UMI는 과제별 성공률을 반복 실험으로 보고합니다<sup><a class="ref" href="#r12">[12]</a></sup><sup><a class="ref" href="#r13">[13]</a></sup>. LeRobot v3 메타는 과제·길이·오프셋을 담고 성공 필드는 고정되어 있지 않으므로<sup><a class="ref" href="#r15">[15]</a></sup> 별도 컬럼과 판정 기준 문서를 함께 넘깁니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="body">
+    <h3>압력값을 뉴턴으로 바꾸는 식</h3>
+    <p>FSR402와 10 kΩ 저항을 쓰면 <code>raw</code>는 0~4095입니다. 저울 5점을 재서 다음 멱함수의 a, b를 구하고, 영점(raw0)을 뺀 값에 적용합니다. 이 식이 <code>calibration.json</code>에 저장되고 수집기가 모든 행에 적용합니다.</p>
+  </div>
+  <div class="formula">N = a · max(raw − raw0, 0) ^ b        (raw0 = 0 g에서의 raw, a·b = 5점 log-log 최소제곱)
+
+예: a = 0.000397, b = 1.3021, raw0 = 35
+    raw 720  →  1.96 N  (저울 200 g 지점)
+    raw 1421 →  4.90 N  (저울 500 g 지점)</div>
+
+  <div class="tw">
+    <table class="tbl">
+      <caption>표 1-3. 저울 눈금과 뉴턴 (g × 9.80665 / 1000)</caption>
+      <thead><tr><th>저울</th><th class="n">0 g</th><th class="n">100 g</th><th class="n">200 g</th><th class="n">300 g</th><th class="n">500 g</th></tr></thead>
+      <tbody><tr><th>뉴턴</th><td class="n">0</td><td class="n">0.981</td><td class="n">1.961</td><td class="n">2.942</td><td class="n">4.903</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="body">
+    <h3>파일 구조와 LeRobot 매핑</h3>
+    <p>한 세션이 폴더 하나입니다. 센서는 CSV, 영상은 MP4, 설명은 meta.json에 둡니다. 팀이 LeRobot으로 학습할 때는 아래 표대로 옮기면 됩니다.</p>
+  </div>
+
+  <div class="code">
+    <div class="code-top"><span class="code-name">session_20261205_101500/</span><button class="copy" data-copy="tree" type="button">복사</button></div>
+    <pre id="tree">session_20261205_101500/
+├─ video.mp4          30 fps, 1280×720, mp4v
+├─ sensor.csv         100 Hz, host_s·esp_s·raw·N·IMU 6축·episode_id
+├─ frames.csv         프레임 인덱스와 시각, 드롭 수
+├─ episodes.csv       에피소드 구간과 Verifier 라벨
+├─ meta.json          기기·캘리브레이션·동기화·품질 요약 (데이터 카드)
+└─ qc_report.json     품질 검사 결과 (qc.py 실행 시)</pre>
+  </div>
+
+  <div class="tw">
+    <table class="tbl">
+      <caption>표 1-4. sensor.csv 열 정의</caption>
+      <thead><tr><th style="width:120px">열</th><th style="width:88px">단위</th><th>의미</th></tr></thead>
+      <tbody>
+        <tr><td class="n">host_s</td><td>초</td><td>PC <code>perf_counter</code> 기준 세션 시작부터의 시각. 영상과 공통</td></tr>
+        <tr><td class="n">esp_s</td><td>초</td><td>ESP32 부팅 후 시각. 71분 랩 보정 완료</td></tr>
+        <tr><td class="n">pressure_raw</td><td>0~4095</td><td>12비트 ADC 원값. 4095 = 3.3 V 포화</td></tr>
+        <tr><td class="n">pressure_n</td><td>N</td><td>캘리브레이션 적용값. 캘리브레이션이 없으면 빈 칸</td></tr>
+        <tr><td class="n">ax·ay·az</td><td>g</td><td>가속도. 평평히 두면 az ≈ 1.00</td></tr>
+        <tr><td class="n">gx·gy·gz</td><td>dps</td><td>각속도. 손목 회전 방향과 부호가 대응</td></tr>
+        <tr><td class="n">episode_id</td><td>정수</td><td>0 = 에피소드 밖, 1부터 에피소드 번호</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tw">
+    <table class="tbl stack">
+      <caption>표 1-5. LeRobotDataset v3로 옮길 때의 대응</caption>
+      <thead><tr><th style="width:180px">LeRobot 항목</th><th>이 세션의 값</th></tr></thead>
+      <tbody>
+        <tr><th>meta/info.json · fps</th><td data-l="값">영상 fps(30). 힘 채널이 100 Hz라면 Parquet에 100 Hz로 저장하고 정책 학습 시 30 Hz로 리샘플합니다.</td></tr>
+        <tr><th>observation.state</th><td data-l="값"><code>pressure_n, ax, ay, az, gx, gy, gz</code> 7차원(실수)</td></tr>
+        <tr><th>observation.images.wrist</th><td data-l="값"><code>video.mp4</code></td></tr>
+        <tr><th>episode_index</th><td data-l="값"><code>episodes.csv</code>의 episode_id</td></tr>
+        <tr><th>task_index</th><td data-l="값"><code>meta.json</code>의 <code>labels.task</code> (예: phantom_injection)</td></tr>
+        <tr><th>성공/실패</th><td data-l="값"><code>episodes.csv</code>의 verifier 컬럼. 표준에 고정 필드가 없으므로 별도 컬럼으로 유지</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="body">
+    <h3>지금 결정할 것과, 나중에 결정할 것</h3>
+    <p>v0.1은 팬텀에서 손 기술이 숫자로 갈리는지 확인하는 단계입니다. 아래 조건이 나타나면 다음 방향으로 넘어갑니다. 지금 이 조건을 미리 정해 두면 장비를 두 번 사지 않습니다.</p>
+  </div>
+
+  <div class="kv">
+    <div><dt>B로 넘어갈 때</dt><dd>의원·기업이 “압출력 몇 N” 같은 <b>절대값</b>을 계약 조건으로 요구할 때. 그때는 FSR402 대신 로드셀(0.1 N 분해능) 또는 6축 F/T로 교체합니다.</dd></div>
+    <div><dt>C로 넘어갈 때</dt><dd>제품이 <b>로봇 팁·기구 끝단</b>으로 바뀌어 접촉 형상·미끄럼이 필요해질 때. 손끝 장갑으로는 C의 정보를 얻을 수 없습니다.</dd></div>
+    <div><dt>멀티카메라로 갈 때</dt><dd>의원 3곳 이상에서 “데이터를 다시 쓸 수 있나” 문의가 오고, 시점 추가가 정확도에 기여한다는 근거가 생겼을 때.</dd></div>
+    <div><dt>지금 하지 않을 것</dt><dd>환자 접촉, 무선화, 멸균 장갑 일체형. 셋 다 v0.2 이후이며 1월 팬텀 실험에는 필요하지 않습니다.</dd></div>
+  </div>
+</section>
+
+<!-- ================================================================== 02 -->
+<section class="sec" id="s02">
+  <div class="sec-head"><span class="sec-no">02 — Bill of Materials</span></div>
+  <h2>준비물과 국내 구매</h2>
+  <p class="sec-sub">전자부품은 디바이스마트에서 한 번에 주문합니다. 나머지는 집에 있는 것을 쓰고, 없는 것만 삽니다. 2026-11-25 표시가 기준이고 재고·가격은 바뀔 수 있으니 주문 직전에 한 번만 확인하세요.</p>
+
+  <div class="body">
+    <h3>전자부품</h3>
+  </div>
+  <div class="tw">
+    <table class="tbl">
+      <caption>표 2-1. 전자부품 (디바이스마트, 부가세 포함)</caption>
+      <thead><tr><th style="width:30px">#</th><th>품명</th><th style="width:190px">규격 메모</th><th class="n" style="width:52px">수량</th><th class="n" style="width:82px">단가</th><th class="n" style="width:92px">상품번호</th></tr></thead>
+      <tbody>
+        <tr><td class="n">1</td><td><a href="https://www.devicemart.co.kr/goods/view?no=15314103" target="_blank" rel="noopener"><b>ESP32 DevKitC WROOM-32D V4</b></a> [CMODULE-43]</td><td>두뇌. micro-5핀 USB. 핀 이름이 인쇄된 DevKit 형태</td><td class="n">1</td><td class="n">8,690</td><td class="n">15314103</td></tr>
+        <tr><td class="n">2</td><td><a href="https://www.devicemart.co.kr/goods/view?no=33870" target="_blank" rel="noopener"><b>Interlink FSR402</b></a> (30-81794)</td><td>활성부 12.07 mm, 두께 0.53 mm, 0.2~20 N</td><td class="n">2</td><td class="n">7,920</td><td class="n">33870</td></tr>
+        <tr><td class="n">3</td><td><a href="https://www.devicemart.co.kr/goods/view?no=1247052" target="_blank" rel="noopener"><b>MPU-6050 모듈</b></a> GY-521 [SZH-EK007]</td><td>6축 IMU. 핀이 달린 기판 형태</td><td class="n">1</td><td class="n">4,950</td><td class="n">1247052</td></tr>
+        <tr><td class="n">4</td><td><a href="https://www.devicemart.co.kr/goods/view?no=1385274" target="_blank" rel="noopener"><b>10 kΩ 저항 키트</b></a> [KIT050014]</td><td>전압 분배용. 10K 50개 포함</td><td class="n">1</td><td class="n">1,980</td><td class="n">1385274</td></tr>
+        <tr><td class="n">5</td><td><a href="https://www.devicemart.co.kr/goods/view?no=1322408" target="_blank" rel="noopener"><b>브레드보드 830핀</b></a> MB-102</td><td>납땜 없이 꽂아서 테스트</td><td class="n">1</td><td class="n">1,540</td><td class="n">1322408</td></tr>
+        <tr><td class="n">6</td><td><a href="https://www.devicemart.co.kr/goods/view?no=1321196" target="_blank" rel="noopener"><b>점퍼 케이블 40P M/M</b></a> 20 cm</td><td>보드↔브레드보드</td><td class="n">1</td><td class="n">935</td><td class="n">1321196</td></tr>
+        <tr><td class="n">7</td><td><a href="https://www.devicemart.co.kr/goods/view?no=1321195" target="_blank" rel="noopener"><b>점퍼 케이블 40P M/F</b></a> 20 cm</td><td>FSR 필름 다리에 꽂을 때</td><td class="n">1</td><td class="n">935</td><td class="n">1321195</td></tr>
+        <tr><td class="n">8</td><td><b>micro-5핀 USB 데이터 케이블</b></td><td>보드에 미포함. <b>충전 전용은 인식되지 않음</b></td><td class="n">1</td><td class="n">1,500 내외</td><td class="n">시중</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:12.5px;color:var(--ink-3);margin-top:10px">부품 합계 36,370원. FSR402 2개는 엄지·검지용 1세트와 예비 1개입니다. v0.1 로거는 1채널로 동작하고, 두 번째 센서는 v0.2의 2채널 확장에 씁니다.</p>
+
+  <div class="body">
+    <h3>장착·측정 용품</h3>
+  </div>
+  <div class="tw">
+    <table class="tbl">
+      <caption>표 2-2. 장착 용품 (쿠팡·약국·집)</caption>
+      <thead><tr><th style="width:30px">#</th><th>품명</th><th>규격 메모</th><th class="n" style="width:52px">수량</th><th class="n" style="width:100px">예상 가격</th></tr></thead>
+      <tbody>
+        <tr><td class="n">9</td><td>손등 밴드</td><td>스마트워치 20 mm 밴드 또는 벨크로 스트랩</td><td class="n">1</td><td class="n">3,000~8,000</td></tr>
+        <tr><td class="n">10</td><td>니트릴 장갑 (연습용)</td><td>100매. <b>평소보다 한 사이즈 크게</b> (센서 압박 방지)</td><td class="n">1박스</td><td class="n">5,000~8,000</td></tr>
+        <tr><td class="n">11</td><td>실리콘 패드 (팬텀 대용)</td><td>두께 5~10 mm 주방 실리콘 매트 또는 젤리</td><td class="n">1</td><td class="n">5,000~10,000</td></tr>
+        <tr><td class="n">12</td><td>의료용 종이 테이프</td><td>마이크로포어. 센서·선 고정</td><td class="n">1</td><td class="n">2,000~3,000</td></tr>
+        <tr><td class="n">13</td><td>디지털 저울 0.1 g</td><td>캘리브레이션용. 0.1 g 해상도, 500 g 이상</td><td class="n">1</td><td class="n">15,000~30,000</td></tr>
+        <tr><td class="n">14</td><td>외장 웹캠 30 fps</td><td>노트북 내장 카메라도 가능. 손이 옆에서 보이면 충분</td><td class="n">1</td><td class="n">20,000~50,000</td></tr>
+        <tr><td class="n">15</td><td>OSCE 팬텀</td><td>학교 실습실 모형 사용. 구매 시 견적 필요</td><td class="n">1</td><td class="n">실습실 우선</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="body">
+    <h3>총액</h3>
+  </div>
+  <div class="tw">
+    <table class="tbl">
+      <thead><tr><th>구성</th><th>내용</th><th class="n" style="width:140px">합계</th></tr></thead>
+      <tbody>
+        <tr><th>최소</th><td>전자부품 8종 + 테이프 + 연습 장갑 (저울·웹캠·패드는 집에 있는 것)</td><td class="n"><b>약 4.3~4.7만 원</b></td></tr>
+        <tr><th>표준</th><td>최소 + 실리콘 패드 + 손등 밴드 + 예비 저항</td><td class="n">약 5.1~5.6만 원</td></tr>
+        <tr><th>저울·웹캠 추가</th><td>둘 다 없을 때</td><td class="n">+3.5~8만 원</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="body">
+    <h3>주문 전 체크 세 가지</h3>
+    <ol class="num">
+      <li><b>ESP32는 DevKitC 형태</b>를 고릅니다. 핀에 이름이 인쇄되어 있고 USB로 바로 프로그램할 수 있는 제품입니다. “ESP32 모듈(칩만)”을 사면 납땜과 전원 회로를 직접 만들어야 합니다.</li>
+      <li><b>MPU6050은 GY-521 모듈</b>을 고릅니다. 칩만 있으면 손으로 납땜해야 하고, 기판에 핀이 달린 모듈이 브레드보드에 바로 꽂힙니다.</li>
+      <li><b>USB 케이블은 데이터 전송용</b>이어야 합니다. 충전 전용 케이블은 전원만 연결되어 포트가 보이지 않습니다. 이 증상이 전체 문제의 절반입니다.</li>
+    </ol>
+  </div>
+
+  <div class="warn">
+    <span>ESP32-S3를 샀다면 핀이 다릅니다</span>
+    <p>S3에는 GPIO34가 없습니다. FSR 신호는 <b>GPIO4</b>(ADC1 채널)로, I2C는 보드 기본값인 <b>GPIO8(SDA)·GPIO9(SCL)</b>로 바꿉니다. 펌웨어 상단의 <code>FSR_PIN</code>, <code>I2C_SDA</code>, <code>I2C_SCL</code> 세 줄만 고치면 나머지는 같습니다. 보드마다 기본 I2C 핀이 다르니 핀맵을 한 번 확인하세요.</p>
+  </div>
+
+  <div class="note">
+    <span>팬텀</span>
+    <p>1월 실험은 학교 실습실의 OSCE 팬텀을 쓰는 것을 전제로 합니다. 아직 확보가 안 되었다면 두께 10 mm 실리콘 매트로 먼저 시작해도 배선·수집·품질 검사 전 구간을 연습할 수 있습니다. 팬텀이 없어서 시작을 미루는 일은 없어야 합니다.</p>
+  </div>
+</section>
+
+<!-- ================================================================== 03 -->
+<section class="sec" id="s03">
+  <div class="sec-head"><span class="sec-no">03 — Wiring &amp; Mounting</span></div>
+  <h2>납땜 없는 배선과 부착</h2>
+  <p class="sec-sub">선 일곱 가닥입니다. 그림의 색과 핀 이름을 그대로 따라 하면 되고, 납땜은 하지 않습니다. 배선을 마친 뒤 USB를 꽂는 순서만 지키면 쇼트 위험은 거의 없습니다.</p>
+
+  <figure class="figure">
+    <svg viewBox="0 0 1000 660" role="img" aria-label="ESP32, FSR402, MPU6050 배선도">
+      <defs>
+        <marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#6c737a"/></marker>
+      </defs>
+      <rect x="0" y="0" width="1000" height="660" fill="#ffffff"/>
+
+      <!-- board -->
+      <rect x="370" y="120" width="250" height="400" fill="#f4f5f0" stroke="#2a2f33" stroke-width="1.2"/>
+      <text x="495" y="150" text-anchor="middle" font-family="-apple-system,'Noto Sans KR',sans-serif" font-size="14" font-weight="600" fill="#1b1e21">ESP32 DevKitC</text>
+      <text x="495" y="168" text-anchor="middle" font-family="-apple-system,'Noto Sans KR',sans-serif" font-size="10" fill="#6c737a">WROOM-32 · micro-5핀 USB</text>
+      <rect x="462" y="512" width="66" height="14" fill="#ffffff" stroke="#2a2f33" stroke-width="1"/>
+      <text x="495" y="548" text-anchor="middle" font-family="-apple-system,'Noto Sans KR',sans-serif" font-size="10" fill="#6c737a">USB → PC (데이터 케이블)</text>
+
+      <!-- left pins -->
+      <g font-family="-apple-system,'Noto Sans KR',sans-serif" font-size="12" fill="#1b1e21">
+        <rect x="362" y="192" width="16" height="16" fill="#fff" stroke="#2a2f33" stroke-width="1.2"/>
+        <text x="388" y="204">3V3</text>
+        <rect x="362" y="334" width="16" height="16" fill="#fff" stroke="#2a2f33" stroke-width="1.2"/>
+        <text x="388" y="346">GPIO34</text>
+        <rect x="362" y="472" width="16" height="16" fill="#fff" stroke="#2a2f33" stroke-width="1.2"/>
+        <text x="388" y="484">GND</text>
+      </g>
+      <!-- right pins -->
+      <g font-family="-apple-system,'Noto Sans KR',sans-serif" font-size="12" fill="#1b1e21">
+        <rect x="612" y="372" width="16" height="16" fill="#fff" stroke="#2a2f33" stroke-width="1.2"/>
+        <text x="600" y="384" text-anchor="end">GPIO21</text>
+        <rect x="612" y="442" width="16" height="16" fill="#fff" stroke="#2a2f33" stroke-width="1.2"/>
+        <text x="600" y="454" text-anchor="end">GPIO22</text>
+      </g>
+      <text x="495" y="300" text-anchor="middle" font-family="-apple-system,'Noto Sans KR',sans-serif" font-size="10" fill="#8d949a">사용한 핀만 표시</text>
+
+      <!-- FSR -->
+      <circle cx="150" cy="330" r="52" fill="#eef1ea" stroke="#2a2f33" stroke-width="1.2"/>
+      <circle cx="150" cy="330" r="38" fill="none" stroke="#9aa39c" stroke-width="1" stroke-dasharray="3 3"/>
+      <rect x="196" y="322" width="34" height="18" fill="#eef1ea" stroke="#2a2f33" stroke-width="1.2"/>
+      <rect x="222" y="314" width="8" height="10" fill="#fff" stroke="#2a2f33"/>
+      <rect x="222" y="336" width="8" height="10" fill="#fff" stroke="#2a2f33"/>
+      <text x="150" y="254" text-anchor="middle" font-family="-apple-system,'Noto Sans KR',sans-serif" font-size="13" font-weight="600" fill="#1b1e21">FSR402</text>
+      <text x="150" y="410" text-anchor="middle" font-family="-apple-system,'Noto Sans KR',sans-serif" font-size="10" fill="#6c737a">0.53 mm 필름 · 극성 없음</text>
+
+      <!-- resistor -->
+      <rect x="282" y="372" width="36" height="46" fill="#ffffff" stroke="#2a2f33" stroke-width="1.2"/>
+      <text x="326" y="400" font-family="-apple-system,'Noto Sans KR',sans-serif" font-size="11" fill="#1b1e21">10 kΩ</text>
+
+      <!-- MPU -->
+      <rect x="700" y="250" width="230" height="220" fill="#f4f5f0" stroke="#2a2f33" stroke-width="1.2"/>
+      <rect x="770" y="300" width="90" height="70" fill="#dfe3dc" stroke="#9aa39c"/>
+      <text x="815" y="278" text-anchor="middle" font-family="-apple-system,'Noto Sans KR',sans-serif" font-size="13" font-weight="600" fill="#1b1e21">MPU6050 (GY-521)</text>
+      <g font-family="-apple-system,'Noto Sans KR',sans-serif" font-size="12" fill="#1b1e21">
+        <rect x="692" y="292" width="16" height="16" fill="#fff" stroke="#2a2f33" stroke-width="1.2"/>
+        <text x="716" y="304">VCC</text>
+        <rect x="692" y="372" width="16" height="16" fill="#fff" stroke="#2a2f33" stroke-width="1.2"/>
+        <text x="716" y="384">SDA</text>
+        <rect x="692" y="422" width="16" height="16" fill="#fff" stroke="#2a2f33" stroke-width="1.2"/>
+        <text x="716" y="434">SCL</text>
+        <rect x="807" y="462" width="16" height="16" fill="#fff" stroke="#2a2f33" stroke-width="1.2"/>
+        <text x="831" y="474">GND</text>
+      </g>
+      <text x="906" y="330" text-anchor="end" font-family="-apple-system,'Noto Sans KR',sans-serif" font-size="9.5" fill="#8d949a">핀 순서는 제품마다 다름</text>
+
+      <!-- wires -->
+      <g fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M230,319 H310 V200 H362" stroke="#b3261e"/>            <!-- 1 3V3 to FSR -->
+        <path d="M310,200 V96 H680 V300 H692" stroke="#b3261e"/>        <!-- 4 3V3 branch to MPU VCC -->
+        <path d="M230,341 H362" stroke="#c2681c"/>                      <!-- 2 FSR to GPIO34 -->
+        <path d="M300,341 V372" stroke="#2a2f33"/>                      <!-- resistor top -->
+        <path d="M300,418 V585 H815 V478" stroke="#2a2f33"/>            <!-- resistor bottom + gnd rail to MPU -->
+        <path d="M340,585 V480 H362" stroke="#2a2f33"/>                 <!-- gnd rail to board GND -->
+        <path d="M692,380 H612" stroke="#1f5fa8"/>                      <!-- 6 SDA -->
+        <path d="M692,430 H655 V450 H612" stroke="#1c7a4a"/>            <!-- 7 SCL -->
+      </g>
+      <!-- junction dots -->
+      <g fill="#2a2f33">
+        <circle cx="310" cy="200" r="3.4"/>
+        <circle cx="300" cy="341" r="3.4"/>
+        <circle cx="300" cy="585" r="3.4"/>
+        <circle cx="340" cy="585" r="3.4"/>
+      </g>
+      <!-- numbered badges -->
+      <g font-family="-apple-system,'Noto Sans KR',sans-serif" font-size="10" font-weight="600" text-anchor="middle">
+        <circle cx="310" cy="262" r="10" fill="#fff" stroke="#b3261e" stroke-width="1.2"/><text x="310" y="266" fill="#b3261e">1</text>
+        <circle cx="336" cy="341" r="10" fill="#fff" stroke="#c2681c" stroke-width="1.2"/><text x="336" y="345" fill="#c2681c">2</text>
+        <circle cx="300" cy="448" r="10" fill="#fff" stroke="#2a2f33" stroke-width="1.2"/><text x="300" y="452" fill="#2a2f33">3</text>
+        <circle cx="500" cy="96" r="10" fill="#fff" stroke="#b3261e" stroke-width="1.2"/><text x="500" y="100" fill="#b3261e">4</text>
+        <circle cx="760" cy="585" r="10" fill="#fff" stroke="#2a2f33" stroke-width="1.2"/><text x="760" y="589" fill="#2a2f33">5</text>
+        <circle cx="660" cy="380" r="10" fill="#fff" stroke="#1f5fa8" stroke-width="1.2"/><text x="660" y="384" fill="#1f5fa8">6</text>
+        <circle cx="672" cy="430" r="10" fill="#fff" stroke="#1c7a4a" stroke-width="1.2"/><text x="672" y="434" fill="#1c7a4a">7</text>
+      </g>
+
+      <!-- legend -->
+      <g font-family="-apple-system,'Noto Sans KR',sans-serif" font-size="10.5" fill="#41474d">
+        <line x1="40" y1="614" x2="66" y2="614" stroke="#b3261e" stroke-width="2"/><text x="72" y="618">3.3 V</text>
+        <line x1="170" y1="614" x2="196" y2="614" stroke="#2a2f33" stroke-width="2"/><text x="202" y="618">GND</text>
+        <line x1="290" y1="614" x2="316" y2="614" stroke="#c2681c" stroke-width="2"/><text x="322" y="618">압력 신호 → GPIO34</text>
+        <line x1="510" y1="614" x2="536" y2="614" stroke="#1f5fa8" stroke-width="2"/><text x="542" y="618">SDA → GPIO21</text>
+        <line x1="700" y1="614" x2="726" y2="614" stroke="#1c7a4a" stroke-width="2"/><text x="732" y="618">SCL → GPIO22</text>
+        <text x="40" y="642" fill="#8d949a">번호는 표 3-1의 순서와 같습니다. 선 색은 예시이고 핀 이름이 기준입니다.</text>
+      </g>
+    </svg>
+    <figcaption>그림 1. 배선도. FSR402는 다리 방향이 없고, MPU6050은 기판에 인쇄된 VCC·GND·SDA·SCL 글자를 보고 꽂습니다. 전원은 3V3 한 곳에서 두 갈래로 나갑니다.</figcaption>
+  </figure>
+
+  <div class="body">
+    <h3>연결표</h3>
+    <p>표만 보고 꽂아도 됩니다. 한 줄씩 꽂고 사진을 찍어 두면 나중에 선이 빠졌을 때 원인을 빨리 찾습니다.</p>
+  </div>
+  <div class="tw">
+    <table class="tbl">
+      <caption>표 3-1. 핀 연결</caption>
+      <thead><tr><th class="n" style="width:34px">#</th><th>시작 (부품 다리)</th><th style="width:34px"></th><th>도착 (ESP32)</th><th style="width:70px">선 색</th></tr></thead>
+      <tbody>
+        <tr><td class="n">1</td><td>FSR402 첫 번째 다리</td><td>→</td><td><b>3V3</b></td><td>빨강</td></tr>
+        <tr><td class="n">2</td><td>FSR402 두 번째 다리</td><td>→</td><td><b>GPIO34</b> + 10 kΩ 한쪽 다리(같은 줄)</td><td>주황</td></tr>
+        <tr><td class="n">3</td><td>10 kΩ 반대쪽 다리</td><td>→</td><td><b>GND</b></td><td>검정</td></tr>
+        <tr><td class="n">4</td><td>MPU6050 VCC</td><td>→</td><td><b>3V3</b> (1번과 같은 전원)</td><td>빨강</td></tr>
+        <tr><td class="n">5</td><td>MPU6050 GND</td><td>→</td><td><b>GND</b></td><td>검정</td></tr>
+        <tr><td class="n">6</td><td>MPU6050 SDA</td><td>→</td><td><b>GPIO21</b></td><td>파랑</td></tr>
+        <tr><td class="n">7</td><td>MPU6050 SCL</td><td>→</td><td><b>GPIO22</b></td><td>초록</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="body">
+    <h3>10 kΩ 저항이 하는 일</h3>
+    <p>FSR402는 누르는 힘이 세질수록 저항이 작아집니다. ESP32는 저항을 읽지 못하고 전압만 읽으므로, 저항과 짝을 지어 전압으로 바꿉니다. 이 회로를 전압 분배라고 합니다.</p>
+  </div>
+  <div class="formula">3V3 ──[ FSR402 ]──┬── GPIO34 (전압을 읽는 지점)
+                  │
+              [ 10 kΩ ]
+                  │
+                 GND
+
+안 누르면  → FSR 저항 매우 큼  → GPIO34 전압 ≈ 0    → raw ≈ 0
+세게 누르면 → FSR 저항 작아짐   → GPIO34 전압 상승  → raw ↑ (최대 4095)</div>
+  <div class="body">
+    <p>10 kΩ은 감도 손잡이입니다. 값이 작으면 둔해지고 크면 예민해집니다. 10 kΩ으로 시작해서 값이 쉽게 4095에 붙으면 4.7 kΩ으로 바꿉니다. 저항 값은 <code>calibration.json</code>에 기록되므로 나중에 바꿨다면 캘리브레이션도 다시 합니다.</p>
+  </div>
+
+  <div class="warn">
+    <span>절대 하지 말 것</span>
+    <p>① GPIO에 5 V를 넣지 않습니다. ESP32 GPIO는 3.3 V까지만 견딥니다. ② USB를 꽂은 채로 배선을 바꾸지 않습니다. 선을 다 꽂고 USB를 꽂습니다. ③ FSR 두 다리를 3V3와 GND에 직접 연결하지 않습니다. 반드시 10 kΩ을 거칩니다. ④ 정전기를 조심합니다. 손을 만지기 전에 금속 책상 다리 등에 한 번 접촉합니다.</p>
+  </div>
+
+  <figure class="figure">
+    <svg viewBox="0 0 900 470" role="img" aria-label="손등 부착 위치 개념도">
+      <rect width="900" height="470" fill="#ffffff"/>
+      <!-- hand -->
+      <g fill="#f7f7f2" stroke="#2a2f33" stroke-width="1.2" stroke-linejoin="round">
+        <rect x="352" y="52" width="48" height="132" rx="24"/>
+        <rect x="412" y="34" width="48" height="150" rx="24"/>
+        <rect x="472" y="48" width="46" height="136" rx="23"/>
+        <rect x="526" y="78" width="42" height="108" rx="21"/>
+        <path d="M330,238 L262,200 L246,228 L310,282 Z"/>
+        <rect x="330" y="170" width="220" height="200" rx="42"/>
+        <rect x="372" y="360" width="134" height="80" rx="8"/>
+      </g>
+      <!-- sensors -->
+      <circle cx="376" cy="76" r="16" fill="#e8efe9" stroke="#0d6b5d" stroke-width="1.6"/>
+      <circle cx="272" cy="222" r="14" fill="#e8efe9" stroke="#0d6b5d" stroke-width="1.6"/>
+      <rect x="414" y="228" width="58" height="58" fill="#e9ecf2" stroke="#2a2f33" stroke-width="1.2"/>
+      <text x="443" y="262" text-anchor="middle" font-family="-apple-system,'Noto Sans KR',sans-serif" font-size="9" fill="#41474d">IMU</text>
+      <!-- axis -->
+      <g stroke="#8d949a" stroke-width="1">
+        <line x1="472" y1="257" x2="472" y2="228" marker-end="url(#ar)"/>
+        <line x1="472" y1="257" x2="500" y2="257" marker-end="url(#ar)"/>
+      </g>
+      <text x="476" y="222" font-family="-apple-system,'Noto Sans KR',sans-serif" font-size="9" fill="#6c737a">X</text>
+      <text x="504" y="260" font-family="-apple-system,'Noto Sans KR',sans-serif" font-size="9" fill="#6c737a">Y</text>
+      <!-- board -->
+      <rect x="600" y="316" width="118" height="76" fill="#f4f5f0" stroke="#2a2f33" stroke-width="1.2"/>
+      <text x="659" y="350" text-anchor="middle" font-family="-apple-system,'Noto Sans KR',sans-serif" font-size="11" fill="#1b1e21">ESP32</text>
+      <text x="659" y="366" text-anchor="middle" font-family="-apple-system,'Noto Sans KR',sans-serif" font-size="9" fill="#6c737a">팔뚝/손목 안쪽</text>
+      <!-- cables -->
+      <g fill="none" stroke="#0d6b5d" stroke-width="1.2" stroke-dasharray="4 3">
+        <path d="M376,92 C372,150 360,190 392,214 C410,226 430,240 440,252"/>
+        <path d="M272,236 C300,280 330,320 380,330 C460,345 540,340 600,344"/>
+        <path d="M443,286 C443,330 470,360 520,368 C550,372 575,380 598,392"/>
+      </g>
+      <!-- labels -->
+      <g font-family="-apple-system,'Noto Sans KR',sans-serif" font-size="11" fill="#1b1e21">
+        <text x="60" y="58">① FSR402 — 검지 지문 중심</text>
+        <text x="60" y="74" font-size="9.5" fill="#6c737a">활성부(둥근 부분)를 지문 위에</text>
+        <text x="40" y="316">② FSR402 — 엄지 지문 중심</text>
+        <text x="40" y="332" font-size="9.5" fill="#6c737a">필름 다리는 손가락 옆면으로 눕힘</text>
+        <text x="512" y="212">MPU6050 — 손등 중앙</text>
+        <text x="512" y="227" font-size="9.5" fill="#6c737a">X축을 검지 방향에 맞춤</text>
+        <text x="736" y="344">센서 리드선은 손목으로</text>
+        <text x="736" y="360" font-size="9.5" fill="#6c737a">종이 테이프로 2~3곳 고정</text>
+      </g>
+      <line x1="235" y1="50" x2="362" y2="70" stroke="#c9cdc6" stroke-width="1"/>
+      <line x1="212" y1="312" x2="258" y2="236" stroke="#c9cdc6" stroke-width="1"/>
+      <line x1="512" y1="205" x2="466" y2="232" stroke="#c9cdc6" stroke-width="1"/>
+    </svg>
+    <figcaption>그림 2. 부착 위치 개념도(손등에서 본 모습). 센서는 손끝, IMU는 손등 중앙, 보드는 팔뚝에 둡니다. 선은 손목 쪽으로 모아 고정합니다.</figcaption>
+  </figure>
+
+  <div class="body">
+    <h3>조립 순서</h3>
+    <ol class="steps">
+      <li><span class="st">책상에서 먼저 확인합니다</span><div class="sd">ESP32를 브레드보드에 꽂고 표 3-1 순서대로 점퍼선을 연결합니다. FSR402 필름 다리는 점퍼선 M/F에 헐겁기 때문에 살짝 접어 끼우거나 테이프로 고정합니다. 이 단계에서는 손가락으로 FSR을 눌러 값이 오르는지만 보면 됩니다.</div></li>
+      <li><span class="st">장갑을 뒤집어 센서를 붙입니다</span><div class="sd">장갑 안쪽이 보이게 놓고 FSR402 활성부를 엄지 지문 중심에 맞춥니다. 검지도 같은 방식입니다. 필름 다리는 손가락 옆면을 따라 손목 방향으로 눕히고, 관절을 넘지 않게 합니다. 관절 위를 넘기면 구부릴 때마다 필름이 꺾여 며칠 만에 끊어집니다.</div></li>
+      <li><span class="st">테이프로 고정합니다</span><div class="sd">종이 테이프 한 겹으로 센서를 덮고, 다리 부분은 테이프를 세로로 붙여 당김을 분산합니다. 테이프를 너무 조이면 장갑을 낄 때 센서가 눌려 영점이 500 이상으로 올라갑니다.</div></li>
+      <li><span class="st">장갑을 끼고 선을 뺍니다</span><div class="sd">장갑을 뒤집어 끼고 센서 선을 손목 쪽으로 뺍니다. 선이 손가락 쪽으로 흘러내리지 않게 손등에서 테이프로 2~3곳 고정합니다.</div></li>
+      <li><span class="st">손등 IMU와 보드를 답니다</span><div class="sd">MPU6050을 손등 중앙(엄지와 검지 사이 등뼈 위)에 붙이고 X축을 손가락 방향에 맞춥니다. 보드는 무게가 있어 손등에 직접 달면 시술 감각을 방해하므로 팔뚝이나 손목 안쪽에 두고, 손등 센서와의 선만 손등을 지나게 고정합니다.</div></li>
+      <li><span class="st">착용 순서를 익혀 둡니다</span><div class="sd">손 위생 → 연습용 속장갑(센서 부착) → 그 위에 멸균 장갑 → 손등 IMU 밴드는 멸균 장갑 위 → 케이블은 소매 밖으로. v0.1은 팬텀 전용이지만 1월 의원 동선에서 순서가 꼬이지 않도록 지금 익혀 둡니다.</div></li>
+      <li><span class="st">사용 후 보관합니다</span><div class="sd">센서는 알코올 솜으로 닦고, 필름 다리는 말지 말고 넓게 펴서 지퍼백에 넣습니다. 브레드보드는 배선을 그대로 두고 랩을 씌우면 다음 세션에 다시 꽂지 않아도 됩니다.</div></li>
+    </ol>
+  </div>
+
+  <div class="note">
+    <span>장갑이 센서를 누를 때</span>
+    <p>센서가 손끝을 누르면 그 자체로 raw가 0이 아니게 됩니다. 500 이상이면 장갑이 한 사이즈 작은 것입니다. 큰 장갑으로 바꾸거나 테이프를 느슨하게 붙이고, 그래도 남는 값은 그 상태에서 영점으로 기록해 분석할 때 뺍니다. 수집기는 세션 시작 직후의 값을 자동으로 빼지 않으므로, SOP의 영점 확인 단계에서 그 값을 적어 둡니다.</p>
+  </div>
+</section>
+
+<!-- ================================================================== 04 -->
+<section class="sec" id="s04">
+  <div class="sec-head"><span class="sec-no">04 — Firmware</span></div>
+  <h2>ESP32 펌웨어 설치와 업로드</h2>
+  <p class="sec-sub">Arduino IDE에서 보드 패키지를 한 번 설치하면 이후에는 코드 복사와 업로드만 반복합니다. 라이브러리는 따로 설치하지 않습니다. 아래 코드는 100 Hz 고정 주기로 8개 값을 시리얼로 내보내고, 부팅할 때 데이터 출처를 남깁니다.</p>
+
+  <div class="body">
+    <h3>설치 순서</h3>
+    <ol class="steps">
+      <li><span class="st">Arduino IDE 2.x를 설치합니다</span><div class="sd">arduino.cc에서 무료로 받습니다. 설치 후 한 번 실행해 초기 설정이 끝나게 합니다.</div></li>
+      <li><span class="st">ESP32 보드 주소를 등록합니다</span><div class="sd"><code>파일 &gt; 환경설정 &gt; 추가 보드 관리자 URL</code>에 아래 주소를 붙여 넣습니다.<br><code>https://espressif.github.io/arduino-esp32/package_esp32_index.json</code></div></li>
+      <li><span class="st">ESP32 패키지를 설치합니다</span><div class="sd"><code>툴 &gt; 보드 &gt; 보드 매니저</code>에서 <code>esp32</code>를 검색하고 <b>esp32 by Espressif Systems</b>를 설치합니다. 1~2 GB라 몇 분 걸립니다.</div></li>
+      <li><span class="st">보드와 포트를 고릅니다</span><div class="sd">USB를 꽂고 <code>툴 &gt; 보드 &gt; esp32 &gt; ESP32 Dev Module</code>, <code>툴 &gt; 포트</code>에서 새로 생긴 포트를 선택합니다. 포트가 안 보이면 데이터 케이블인지, CH9102 드라이버가 설치됐는지 확인합니다.</div></li>
+      <li><span class="st">아래 코드를 붙여 넣고 업로드합니다</span><div class="sd">오른쪽 위 <code>→</code> 버튼을 누릅니다. <code>Connecting...</code>에서 멈추면 보드의 <b>BOOT</b> 버튼을 누른 채로 업로드하고, <code>Writing at</code>이 나오면 뗍니다.</div></li>
+      <li><span class="st">시리얼 모니터로 값을 확인합니다</span><div class="sd"><code>툴 &gt; 시리얼 모니터</code>, 오른쪽 아래 속도 <b>115200</b>. 손가락으로 FSR을 누르면 <code>pressure_raw</code>가 0에서 2500 이상으로 올라가야 합니다. 확인이 끝나면 시리얼 모니터를 <b>닫습니다</b>. 열어 두면 수집기가 포트를 잡지 못합니다.</div></li>
+    </ol>
+  </div>
+
+  <div class="code">
+    <div class="code-top"><span class="code-name">tactile_logger_v0.1.1.ino</span><button class="copy" data-copy="ino" type="button">복사</button></div>
+    <pre id="ino">/*
+ * tactile_logger_v0.1.1.ino
+ * 의료·미용 시술 촉각 데이터 로거 v0.1.1 (ESP32 DevKitC)
+ *
+ * 측정   FSR402 필름 압력센서 1채널 + MPU6050 6축 IMU
+ * 출력   100 Hz(10 ms 고정 주기) 시리얼 CSV
+ *        timestamp_ms,pressure_raw,ax,ay,az,gx,gy,gz
+ *        ax·ay·az = g(중력 1.00 기준), gx·gy·gz = dps(도/초)
+ *
+ * 배선   FSR402 한쪽 다리 → 3V3
+ *        FSR402 다른 다리 → GPIO34, 그리고 10 k옴 → GND   (전압 분배)
+ *        MPU6050 VCC → 3V3, GND → GND, SDA → GPIO21, SCL → GPIO22
+ *
+ * 보드   Arduino IDE &gt; 툴 &gt; 보드 &gt; esp32 &gt; "ESP32 Dev Module"
+ * 라이브러리  없음 (ESP32 패키지에 포함된 Wire.h 만 사용)
+ *
+ * 시리얼 명령
+ *   m  → 지금 시점을 표시(marker)로 기록. "#MARK,&lt;timestamp_ms&gt;" 한 줄 출력
+ *        PC 수집기(collect.py)가 스페이스바를 누를 때 자동으로 보낸다.
+ *
+ * v0.1 → v0.1.1 변경
+ *   · 부팅 시 "#CFG" 줄로 주기·해상도·핀·펌웨어 버전을 내보낸다(데이터 출처 기록용)
+ *   · 주석을 한 줄 단위로 보강, 오탈자 수정
+ *   · 로직·핀·출력 형식은 v0.1과 동일 (기존 수집기와 호환)
+ */
+
+#include &lt;Wire.h&gt;
+
+// ---------------- 사용자가 손대는 설정 ----------------
+const int      FSR_PIN     = 34;      // FSR 신호선이 들어오는 ADC 핀 (입력 전용)
+const int      I2C_SDA     = 21;      // MPU6050 SDA (ESP32 기본 I2C)
+const int      I2C_SCL     = 22;      // MPU6050 SCL
+const uint8_t  MPU_ADDR    = 0x68;    // AD0 핀이 LOW일 때의 기본 주소
+
+const uint32_t PERIOD_US   = 10000;   // 10,000 us = 10 ms = 100 Hz
+const int      ADC_SAMPLES = 4;       // FSR을 4번 읽어 평균 (잡음 감소)
+const float    PULLDOWN_OHM = 10000;  // 전압 분배 저항 값 (기록용, 계산에는 안 씀)
+
+// ---------------- MPU6050 레지스터 주소 ----------------
+const uint8_t REG_SMPLRT_DIV   = 0x19;  // 샘플레이트 분주
+const uint8_t REG_CONFIG       = 0x1A;  // 저역통과필터
+const uint8_t REG_GYRO_CONFIG  = 0x1B;  // 자이로 범위
+const uint8_t REG_ACCEL_CONFIG = 0x1C;  // 가속도 범위
+const uint8_t REG_ACCEL_XOUT_H = 0x3B;  // 데이터 시작 주소
+const uint8_t REG_PWR_MGMT_1   = 0x6B;  // 전원 관리
+const uint8_t REG_WHO_AM_I     = 0x75;  // 칩 식별 레지스터
+
+// ±2 g 범위에서 1 g = 16384 LSB, ±250 dps 범위에서 1 dps = 131 LSB
+const float ACCEL_SCALE = 16384.0;
+const float GYRO_SCALE  = 131.0;
+
+uint32_t nextTick    = 0;   // 다음 샘플을 내보낼 시각(us)
+uint32_t markRequest = 0;   // 'm'을 받은 시각(us), 0이면 요청 없음
+bool     mpuOK       = false;
+
+// ---------------- I2C 쓰기 도우미 ----------------
+void mpuWrite(uint8_t reg, uint8_t value) {
+  Wire.beginTransmission(MPU_ADDR);   // 통신 시작
+  Wire.write(reg);                    // 쓸 레지스터 주소
+  Wire.write(value);                  // 쓸 값
+  Wire.endTransmission();             // 전송
+}
+
+// ---------------- MPU6050 초기화 ----------------
+bool mpuSetup() {
+  Wire.beginTransmission(MPU_ADDR);
+  Wire.write(REG_WHO_AM_I);
+  if (Wire.endTransmission(false) != 0) return false;   // 응답 없음 → 배선 문제
+  if (Wire.requestFrom((int)MPU_ADDR, 1) != 1) return false;
+  uint8_t who = Wire.read();
+  if (who != 0x68 &amp;&amp; who != 0x70 &amp;&amp; who != 0x98) {
+    Serial.printf("#WARN WHO_AM_I=0x%02X\n", who);      // 다른 칩이 붙은 경우
+    return false;
+  }
+
+  mpuWrite(REG_PWR_MGMT_1, 0x00);    // 슬립 해제
+  delay(50);                          // 안정화 대기
+  mpuWrite(REG_PWR_MGMT_1, 0x01);    // 자이로 X축 PLL을 클록 원본으로 사용
+  mpuWrite(REG_SMPLRT_DIV, 0x09);    // 1 kHz / (1+9) = 100 Hz 내부 샘플링
+  mpuWrite(REG_CONFIG, 0x03);        // DLPF: 가속도 44 Hz / 자이로 42 Hz
+  mpuWrite(REG_GYRO_CONFIG, 0x00);   // ±250 dps
+  mpuWrite(REG_ACCEL_CONFIG, 0x00);  // ±2 g
+  delay(10);
+  return true;
+}
+
+// ---------------- FSR 읽기 (4회 평균) ----------------
+int readPressure() {
+  int sum = 0;
+  for (int i = 0; i &lt; ADC_SAMPLES; i++) {
+    sum += analogRead(FSR_PIN);      // 0 ~ 4095 (12비트)
+  }
+  return sum / ADC_SAMPLES;
+}
+
+// ---------------- MPU6050에서 14바이트 읽기 ----------------
+bool readMPU(int16_t &amp;ax, int16_t &amp;ay, int16_t &amp;az,
+             int16_t &amp;gx, int16_t &amp;gy, int16_t &amp;gz) {
+  Wire.beginTransmission(MPU_ADDR);
+  Wire.write(REG_ACCEL_XOUT_H);
+  if (Wire.endTransmission(false) != 0) return false;
+  if (Wire.requestFrom((int)MPU_ADDR, 14) != 14) return false;
+
+  uint8_t b[14];
+  for (int i = 0; i &lt; 14; i++) b[i] = Wire.read();
+
+  ax = (int16_t)((b[0]  &lt;&lt; 8) | b[1]);   // 가속도 X
+  ay = (int16_t)((b[2]  &lt;&lt; 8) | b[3]);   // 가속도 Y
+  az = (int16_t)((b[4]  &lt;&lt; 8) | b[5]);   // 가속도 Z (평평히 두면 약 +1 g)
+  // b[6], b[7] = 온도 (사용하지 않음)
+  gx = (int16_t)((b[8]  &lt;&lt; 8) | b[9]);   // 자이로 X
+  gy = (int16_t)((b[10] &lt;&lt; 8) | b[11]);  // 자이로 Y
+  gz = (int16_t)((b[12] &lt;&lt; 8) | b[13]);  // 자이로 Z
+  return true;
+}
+
+// ---------------- 시작 ----------------
+void setup() {
+  Serial.begin(115200);              // 수집기와 같은 속도
+  delay(300);                        // USB 인식 대기
+  analogReadResolution(12);          // ADC를 0~4095로
+  pinMode(FSR_PIN, INPUT);           // GPIO34는 입력 전용 핀
+
+  Wire.begin(I2C_SDA, I2C_SCL);      // I2C 시작
+  Wire.setClock(400000);             // 400 kHz (100 Hz 유지에 충분한 여유)
+  mpuOK = mpuSetup();
+
+  // ---- 데이터 출처를 남기는 헤더 (수집기가 CSV 옆 meta로 옮겨 적는다) ----
+  Serial.println("#tactile_logger_v0.1.1");
+  Serial.printf("#CFG,period_us=%lu,hz=%lu,adc_bits=12,adc_pin=%d,pulldown_ohm=%.0f\n",
+                (unsigned long)PERIOD_US,
+                (unsigned long)(1000000UL / PERIOD_US),
+                FSR_PIN, PULLDOWN_OHM);
+  Serial.printf("#mpu6050=%s\n", mpuOK ? "ok" : "not_found");
+  Serial.println("timestamp_ms,pressure_raw,ax,ay,az,gx,gy,gz");
+
+  nextTick = micros();               // 첫 주기의 기준점
+}
+
+// ---------------- 메인 루프 ----------------
+void loop() {
+  // 1) 시리얼로 들어온 표시(marker) 요청 확인
+  while (Serial.available()) {
+    char c = (char)Serial.read();
+    if (c == 'm' || c == 'M') markRequest = micros();
+  }
+
+  // 2) 아직 10 ms가 지나지 않았으면 여기서 나간다 (고정 주기)
+  uint32_t now = micros();
+  if ((int32_t)(now - nextTick) &lt; 0) return;
+
+  // 3) 다음 기준 시각을 10 ms 뒤로 (누적 오차 없이 고정)
+  nextTick += PERIOD_US;
+
+  // 4) 3주기 이상 밀렸으면(PC가 바쁜 경우 등) 기준을 지금으로 재정렬
+  if ((int32_t)(now - nextTick) &gt; (int32_t)(PERIOD_US * 3)) {
+    nextTick = now + PERIOD_US;
+  }
+
+  // 5) 표시 요청이 있었으면 한 줄로 내보낸다
+  if (markRequest) {
+    Serial.printf("#MARK,%.3f\n", markRequest / 1000.0);
+    markRequest = 0;
+  }
+
+  // 6) 이번 샘플 시각(부팅 후 경과 ms). 71분이 지나면 0으로 돌아간다.
+  double t_ms = now / 1000.0;
+
+  // 7) 센서 읽기
+  int raw = readPressure();
+  int16_t ax = 0, ay = 0, az = 0, gx = 0, gy = 0, gz = 0;
+  if (mpuOK &amp;&amp; !readMPU(ax, ay, az, gx, gy, gz)) {
+    mpuOK = false;                                   // 한 번 실패하면 이후 IMU는 0으로 기록
+    Serial.println("#WARN mpu read failed");
+  }
+
+  // 8) CSV 한 줄 출력. %.3f 는 소수점 3자리(ms 단위 1 us 해상도)
+  Serial.printf("%.3f,%d,%.3f,%.3f,%.3f,%.2f,%.2f,%.2f\n",
+                t_ms, raw,
+                ax / ACCEL_SCALE, ay / ACCEL_SCALE, az / ACCEL_SCALE,
+                gx / GYRO_SCALE,  gy / GYRO_SCALE,  gz / GYRO_SCALE);
+}</pre>
+  </div>
+
+  <div class="body">
+    <h3>정상 부팅 출력</h3>
+    <p>업로드 직후 시리얼 모니터에 아래처럼 나오면 배선과 펌웨어가 모두 정상입니다. <code>#CFG</code> 줄은 나중에 수집기가 meta.json에 그대로 옮겨 적는 데이터 출처입니다.</p>
+  </div>
+  <div class="code">
+    <div class="code-top"><span class="code-name">예상 출력 (115200 baud)</span><button class="copy" data-copy="out1" type="button">복사</button></div>
+    <pre id="out1">#tactile_logger_v0.1.1
+#CFG,period_us=10000,hz=100,adc_bits=12,adc_pin=34,pulldown_ohm=10000
+#mpu6050=ok
+timestamp_ms,pressure_raw,ax,ay,az,gx,gy,gz
+312.441,38,0.012,0.985,0.031,0.21,-0.12,0.05
+322.447,41,0.014,0.980,0.040,0.25,-0.10,0.07
+332.452,1520,0.016,0.979,0.042,0.22,-0.09,0.06</pre>
+  </div>
+
+  <div class="body">
+    <h3>업로드 직후 확인할 숫자</h3>
+  </div>
+  <div class="tw">
+    <table class="tbl">
+      <thead><tr><th style="width:190px">확인</th><th>정상</th><th>비정상이면</th></tr></thead>
+      <tbody>
+        <tr><td><code>#mpu6050=ok</code></td><td>IMU 인식 성공</td><td><code>not_found</code>면 SDA·SCL 뒤바뀜, 3V3 미연결, 접촉 불량</td></tr>
+        <tr><td>가만히 둘 때 <code>az</code></td><td>0.95~1.05 g</td><td>0 또는 2 이상이면 MPU 데이터 파싱·범위 설정 문제</td></tr>
+        <tr><td>누르지 않을 때 <code>raw</code></td><td>0~60</td><td>500 이상이면 장갑 압박, 늘 4095면 3V3와 신호선 단락</td></tr>
+        <tr><td>힘껏 누를 때 <code>raw</code></td><td>2500 이상</td><td>안 오르면 저항이 GND에 안 물렸거나 GPIO34가 아닌 핀</td></tr>
+        <tr><td>줄 간격</td><td>약 10 ms (100 Hz)</td><td>20 ms 이상이면 시리얼 모니터 동시 실행, USB 허브</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="body">
+    <h3>펌웨어 단계 문제 해결</h3>
+  </div>
+  <div class="tw">
+    <table class="tbl">
+      <thead><tr><th style="width:230px">증상</th><th>원인</th><th>해결</th></tr></thead>
+      <tbody>
+        <tr><td>업로드가 <code>Connecting...</code>에서 멈춤</td><td>BOOT 타이밍</td><td>BOOT 버튼을 누른 채 업로드, <code>Writing at</code>에서 손을 뗌</td></tr>
+        <tr><td>포트 목록이 비어 있음</td><td>충전 전용 케이블, 드라이버 없음</td><td>데이터 케이블로 교체, “CH9102 드라이버” 설치</td></tr>
+        <tr><td>업로드는 되는데 출력이 깨짐</td><td>baud 불일치</td><td>시리얼 모니터 115200 확인</td></tr>
+        <tr><td>값이 0으로만 나옴</td><td>FSR 신호선이 GPIO34가 아님</td><td>표 3-1 재확인, 핀 이름을 직접 읽기</td></tr>
+        <tr><td>값이 심하게 튐</td><td>노트북 충전기 노이즈</td><td>노트북을 배터리로 쓰고 측정</td></tr>
+        <tr><td>100 Hz가 안 나옴</td><td>시리얼 모니터 동시 실행, USB 허브</td><td>모니터 닫기, 노트북 본체 포트에 직결</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ================================================================== 05 -->
+<section class="sec" id="s05">
+  <div class="sec-head"><span class="sec-no">05 — PC Collector</span></div>
+  <h2>PC 수집기와 캘리브레이션</h2>
+  <p class="sec-sub">파이썬 프로그램 세 개로 끝납니다. <code>calibrate.py</code>는 저울 5점으로 센서를 보정하고, <code>collect.py</code>는 센서와 웹캠을 한 클록으로 기록하고, <code>qc.py</code>는 납품 전 품질을 검사합니다. 세 파일 모두 이 페이지에서 복사하거나 <code>manual/code/</code>에서 내려받습니다.</p>
+
+  <div class="chips" style="margin-bottom:4px">
+    <a class="chip b" href="code/calibrate.py" download>calibrate.py ↓</a>
+    <a class="chip b" href="code/collect.py" download>collect.py ↓</a>
+    <a class="chip b" href="code/qc.py" download>qc.py ↓</a>
+    <a class="chip b" href="code/tactile_logger_v0.1.1.ino" download>tactile_logger_v0.1.1.ino ↓</a>
+  </div>
+
+  <div class="body">
+    <h3>파이썬 설치</h3>
+    <ol class="steps">
+      <li><span class="st">Python 3.9 이상을 설치합니다</span><div class="sd">python.org에서 받습니다. Windows 설치 화면에서 <b>Add Python to PATH</b>를 반드시 체크합니다.</div></li>
+      <li><span class="st">패키지를 설치합니다</span><div class="sd">터미널(Windows는 명령 프롬프트)에서 한 줄을 실행합니다.</div></li>
+    </ol>
+  </div>
+  <div class="code">
+    <div class="code-top"><span class="code-name">terminal</span><button class="copy" data-copy="pip" type="button">복사</button></div>
+    <pre id="pip">pip install pyserial opencv-python numpy</pre>
+  </div>
+
+  <div class="body">
+    <h3>1단계 · 캘리브레이션 (10분)</h3>
+    <p>디지털 저울 위에 FSR402를 올리고, 화면이 안내하는 무게(0/100/200/300/500 g)를 같은 손가락으로 누릅니다. 5점이 끝나면 멱함수 적합 결과와 점별 오차를 보여 주고 <code>calibration.json</code>을 저장합니다.</p>
+  </div>
+  <div class="code">
+    <div class="code-top"><span class="code-name">terminal</span><button class="copy" data-copy="calcmd" type="button">복사</button></div>
+    <pre id="calcmd">python calibrate.py --port COM5 --out calibration.json
+python calibrate.py --port /dev/ttyUSB0 --out calibration.json   # Linux·macOS
+python calibrate.py --demo --out calibration.json                # 장비 없이 연습</pre>
+  </div>
+  <div class="code">
+    <div class="code-top"><span class="code-name">예상 출력</span><button class="copy" data-copy="calout" type="button">복사</button></div>
+    <pre id="calout">[0 g] 아무것도 누르지 말고 Enter (영점)  → raw 중앙값 35  (n=150, 26~44)
+[100 g ≈ 0.98 N] ...                    → raw 중앙값 438 (n=151, 427~447)
+[500 g ≈ 4.90 N] ...                    → raw 중앙값 1421 (n=151, 1409~1434)
+
+  모델   : N = a * max(raw - raw0, 0) ^ b
+  a      : 0.000397422      b : 1.3021      raw0 : 35      R²(log): 1.0000
+
+  목표(g)   목표(N)   raw     예측(N)   오차
+      438     0.981     438     0.981     +0.0%
+     1421     4.903    1421     4.901     -0.1%
+
+저장: calibration.json
+  ✓ 점검 항목 모두 통과</pre>
+  </div>
+  <div class="note">
+    <span>측정 요령</span>
+    <p>다섯 번 모두 <b>같은 지점</b>을 같은 손가락으로 누릅니다. 접촉 면적과 각도가 값에 영향을 주기 때문입니다<sup><a class="ref" href="#r4">[4]</a></sup>. 저울 숫자가 목표에서 ±3 g 안에 들어오고 1초쯤 흔들리지 않을 때 Enter를 누릅니다. R²가 0.97보다 낮게 나오면 같은 지점에서 다시 잽니다.</p>
+  </div>
+
+  <div class="code">
+    <div class="code-top"><span class="code-name">calibrate.py</span><button class="copy" data-copy="calibrate" type="button">복사</button></div>
+    <details class="code-f">
+      <summary>전체 코드 보기 (약 320줄)</summary>
+      <pre id="calibrate">#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+calibrate.py — FSR402 5점 캘리브레이션 (디지털 저울 → 뉴턴 환산)
+
+왜 필요한가
+    FSR402는 누르는 힘과 출력 전압이 정비례하지 않는다(제조사 문서 기준 역멱함수).
+    그래서 "raw 1500 = 몇 N"을 계산하려면 이 센서 하나에 대한 보정 곡선이 필요하다.
+    이 스크립트는 주방 저울 0.1 g 해상도로 5점을 재고, 멱함수 N = a·(raw-raw0)^b 를
+    최소제곱으로 적합해 calibration.json 에 저장한다.
+
+준비
+    pip install pyserial numpy
+    (보드가 없어도 --demo 로 전체 절차를 연습할 수 있다)
+
+실행
+    python calibrate.py --port COM5 --out calibration.json
+    python calibrate.py --port /dev/ttyUSB0 --out calibration.json
+    python calibrate.py --demo --out calibration.json
+
+절차 (화면 안내를 그대로 따르면 된다)
+    1) FSR402를 디지털 저울 위에 올린다.
+    2) 안내된 무게(0/100/200/300/500 g)가 저울에 뜨도록 손가락으로 누른다.
+       * 누르는 지점은 매번 같은 곳(활성부 중심)으로 한다. 이게 가장 중요한 변수다.
+    3) 안정되면 Enter. 1.5초 동안 값을 모아 중앙값을 쓴다.
+    4) 5점이 끝나면 적합 결과와 점별 오차를 보여 준다.
+
+주의
+    · 저울은 0.1 g 해상도(주방용)면 충분하다. 500 g 이상은 FSR402 포화에 가까워진다.
+    · 이 곡선은 "이 센서, 이 저항, 이 누르는 방식"에만 유효하다. 센서를 바꾸면 다시 한다.
+    · 캘리브레이션 후에도 정확도는 ±5~25% 수준이다. 절대값은 계약서에 쓰지 말고
+      같은 조건의 비교(숙련 vs 초보)에 쓴다.
+"""
+
+import argparse
+import datetime as dt
+import json
+import math
+import os
+import statistics
+import sys
+import time
+
+G_ACCEL = 9.80665  # 표준 중력가속도 m/s^2
+
+
+# ----------------------------------------------------------------------------
+# 입력 소스: 실제 시리얼 또는 데모 발생기
+# ----------------------------------------------------------------------------
+
+def _parse_raw(line: str):
+    """'t_ms,raw,ax,...' 한 줄에서 raw(int)를 꺼낸다. 헤더/주석 줄은 None."""
+    line = line.strip()
+    if not line or line.startswith("#"):
+        return None
+    parts = line.split(",")
+    if len(parts) &lt; 2:
+        return None
+    try:
+        return int(float(parts[1]))
+    except ValueError:
+        return None
+
+
+class SerialSource:
+    def __init__(self, port_name, baud):
+        import serial  # 지연 임포트: --demo 에서는 필요 없음
+        self.ser = serial.Serial(port_name, baud, timeout=0.5)
+        time.sleep(0.8)          # 보드 리셋 대기 (USB 연결 시 ESP32가 재부팅된다)
+        self.ser.reset_input_buffer()
+
+    def read_raw(self):
+        line = self.ser.readline().decode("utf-8", errors="ignore")
+        return _parse_raw(line)
+
+    def close(self):
+        try:
+            self.ser.close()
+        except Exception:
+            pass
+
+
+class DemoSource:
+    """보드 없이 절차를 연습하기 위한 가짜 센서. 하드웨어 없이 코드 검증용."""
+
+    def __init__(self):
+        self.t0 = time.perf_counter()
+        self.i = 0
+        self.press_n = 0.0
+        self.press_until = 0.0
+        # 실제 FSR402와 비슷한 역멱함수 (raw 4095 부근에서 약 20 N)
+        self.a_true = 0.000403
+        self.b_true = 1.30
+        self.raw0_true = 35
+
+    def set_force(self, newtons):
+        self.press_n = newtons
+        self.press_until = time.perf_counter() + 0.05
+
+    def read_raw(self):
+        # 100 Hz 로 한 줄씩 내보낸다
+        now = time.perf_counter()
+        next_t = self.t0 + (self.i + 1) * 0.01
+        if next_t &gt; now:
+            time.sleep(next_t - now)
+        self.i += 1
+        # 누르는 힘에 대응하는 이상적 raw + 잡음
+        x = (max(self.press_n, 0.0) / self.a_true) ** (1.0 / self.b_true) if self.press_n &gt; 0 else 0.0
+        raw = self.raw0_true + x * (1.0 + 0.004 * math.sin(self.i / 37.0))
+        raw += 6.0 * math.sin(self.i / 3.1) + 3.0 * math.sin(self.i / 1.7)
+        return int(max(0, min(4095, round(raw))))
+
+    def close(self):
+        pass
+
+
+def collect_median(src, seconds, demo_source=None, target_n=None):
+    """지정 시간 동안 raw를 모아 중앙값을 돌려준다. 데모면 목표 힘을 주입한다."""
+    if demo_source is not None:
+        demo_source.set_force(target_n or 0.0)
+    end = time.perf_counter() + seconds
+    values = []
+    while time.perf_counter() &lt; end:
+        raw = src.read_raw()
+        if raw is not None:
+            values.append(raw)
+    if not values:
+        raise SystemExit("센서 값을 한 개도 받지 못했습니다. 포트·보드 상태를 확인하세요.")
+    return int(statistics.median(values)), len(values), min(values), max(values)
+
+
+# ----------------------------------------------------------------------------
+# 멱함수 적합: N = a * (raw - raw0) ^ b
+# ----------------------------------------------------------------------------
+
+def fit_power_law(points):
+    """
+    points: [(raw_median, force_n), ...]  force_n &gt; 0 인 점만 적합에 쓴다.
+    반환: dict(a, b, raw0, r2, n_points, predicted) — predicted 는 점별 예측값.
+    """
+    import numpy as np
+
+    raw0 = float(points[0][0])                     # 0 g 지점의 raw = 영점
+    xs, ys = [], []
+    for raw, force in points[1:]:
+        dx = float(raw) - raw0
+        if dx &lt;= 1.0:
+            continue                               # 영점과 구분되지 않는 점은 제외
+        xs.append(dx)
+        ys.append(force)
+    if len(xs) &lt; 3:
+        raise SystemExit("적합에 쓸 점이 3개 미만입니다. 100/200/300/500 g 지점을 다시 재세요.")
+
+    lx = np.log(np.array(xs, dtype=float))
+    ly = np.log(np.array(ys, dtype=float))
+    b, ln_a = np.polyfit(lx, ly, 1)                # 1차 다항 적합 = log-log 직선
+    a = float(math.exp(ln_a))
+    b = float(b)
+
+    # log 공간 R² (적합이 이루어진 공간에서의 설명력)
+    pred_log = ln_a + b * lx
+    ss_res = float(((ly - pred_log) ** 2).sum())
+    ss_tot = float(((ly - ly.mean()) ** 2).sum())
+    r2 = 1.0 - ss_res / ss_tot if ss_tot &gt; 0 else 0.0
+
+    predicted = []
+    for raw, force in points:
+        dx = max(float(raw) - raw0, 0.0)
+        p = a * (dx ** b) if dx &gt; 0 else 0.0
+        err = (p - force) / force * 100.0 if force &gt; 0 else 0.0
+        predicted.append({"raw": raw, "target_n": force, "pred_n": p, "err_pct": err})
+
+    return {
+        "model": "N = a * max(raw - raw0, 0) ^ b",
+        "a": a,
+        "b": b,
+        "raw0": raw0,
+        "r2_log": r2,
+        "n_points": len(xs),
+        "predicted": predicted,
+    }
+
+
+def main():
+    ap = argparse.ArgumentParser(description="FSR402 5점 캘리브레이션")
+    ap.add_argument("--port", help="시리얼 포트 (예: COM5, /dev/ttyUSB0)")
+    ap.add_argument("--baud", type=int, default=115200)
+    ap.add_argument("--targets", default="0,100,200,300,500",
+                    help="저울 목표 무게(g), 쉼표 구분 (기본 0,100,200,300,500)")
+    ap.add_argument("--seconds", type=float, default=1.5, help="지점당 측정 시간(초)")
+    ap.add_argument("--out", default="calibration.json")
+    ap.add_argument("--resistor-ohm", type=float, default=10000.0, help="풀다운 저항 값")
+    ap.add_argument("--fsr-id", default="", help="센서 식별자(예: FSR-A). 2개를 쓸 때 구분")
+    ap.add_argument("--operator", default="", help="측정자 이름")
+    ap.add_argument("--demo", action="store_true", help="보드 없이 절차/코드 연습")
+    args = ap.parse_args()
+
+    targets_g = [float(x) for x in args.targets.split(",") if x.strip()]
+    if len(targets_g) &lt; 4:
+        raise SystemExit("목표 무게는 0 g 포함 4점 이상이어야 합니다.")
+
+    demo = None
+    if args.demo:
+        src = DemoSource()
+        demo = src
+        print("[데모] 가짜 센서로 진행합니다. 실제 보드에서는 --port 를 쓰세요.\n")
+    else:
+        if not args.port:
+            raise SystemExit("--port 가 필요합니다. 연습만 하려면 --demo 를 붙이세요.")
+        src = SerialSource(args.port, args.baud)
+
+    print("=" * 62)
+    print("FSR402 캘리브레이션 — 5점, 디지털 저울(0.1 g)")
+    print("=" * 62)
+    print("· FSR402를 저울 위에 올리고, 활성부(둥근 부분) 중심을 같은 손가락으로 누릅니다.")
+    print("· 저울 숫자가 목표에 가깝게 안정되면 Enter. 그때 1.5초 값을 모읍니다.")
+    print("· 누르는 지점이 바뀌면 값이 크게 달라집니다. 5점 모두 같은 지점을 쓰세요.\n")
+
+    points = []
+    try:
+        for g in targets_g:
+            n = g / 1000.0 * G_ACCEL
+            if g == 0:
+                prompt = f"[{g:.0f} g] 아무것도 누르지 말고 Enter (영점)"
+            else:
+                prompt = f"[{g:.0f} g ≈ {n:.2f} N] 저울이 {g:.0f} g을 가리키게 누른 뒤 Enter"
+            input(prompt + " ")
+            med, cnt, lo, hi = collect_median(src, args.seconds, demo, n)
+            print(f"    → raw 중앙값 {med}  (n={cnt}, {lo}~{hi})\n")
+            points.append((med, n))
+    except KeyboardInterrupt:
+        print("\n중단되었습니다. 저장하지 않습니다.")
+        src.close()
+        return 1
+    finally:
+        pass
+
+    src.close()
+
+    try:
+        fit = fit_power_law(points)
+    except SystemExit as exc:
+        print(f"적합 실패: {exc}")
+        return 1
+
+    print("-" * 62)
+    print("적합 결과")
+    print("-" * 62)
+    print(f"  모델   : {fit['model']}")
+    print(f"  a      : {fit['a']:.6g}")
+    print(f"  b      : {fit['b']:.4f}")
+    print(f"  raw0   : {fit['raw0']:.0f}  (0 g 영점)")
+    print(f"  R²(log): {fit['r2_log']:.4f}")
+    print()
+    print("  목표(g)   목표(N)   raw     예측(N)   오차")
+    for p in fit["predicted"]:
+        print(f"  {p['raw']:&gt;7.0f}   {p['target_n']:7.3f}   {p['raw']:&gt;5.0f}   "
+              f"{p['pred_n']:7.3f}   {p['err_pct']:+6.1f}%")
+
+    warnings = []
+    if fit["r2_log"] &lt; 0.97:
+        warnings.append("R²가 0.97 미만입니다. 누르는 지점이 흔들렸거나 값이 불안정했습니다. 다시 재세요.")
+    if not (0.3 &lt;= fit["b"] &lt;= 3.0):
+        warnings.append(f"지수 b={fit['b']:.2f} 가 통상 범위(0.3~3.0)를 벗어납니다. 배선·저항 값을 확인하세요.")
+    if points[-1][0] &gt;= 4090:
+        warnings.append("최대 무게에서 ADC가 포화(4090 이상)입니다. 더 낮은 무게 구간으로 다시 재세요.")
+    max_err = max(abs(p["err_pct"]) for p in fit["predicted"] if p["target_n"] &gt; 0)
+    if max_err &gt; 20:
+        warnings.append(f"점별 최대 오차가 {max_err:.1f}% 입니다. 20%를 넘으면 재측정을 권합니다.")
+
+    valid_raw = [points[0][0], points[-1][0]]
+    valid_n = [0.0, points[-1][1]]
+    result = {
+        "schema": "tactile-fsr-calibration/1.0",
+        "created_at": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
+        "fsr_id": args.fsr_id,
+        "operator": args.operator,
+        "device": {
+            "fsr_model": "Interlink FSR402",
+            "adc_bits": 12,
+            "adc_pin": 34,
+            "supply_v": 3.3,
+            "pull_down_ohm": args.resistor_ohm,
+            "firmware": "tactile_logger_v0.1.1",
+        },
+        "fit": {
+            "model": fit["model"],
+            "a": fit["a"],
+            "b": fit["b"],
+            "raw0": fit["raw0"],
+            "r2_log": fit["r2_log"],
+            "n_points": fit["n_points"],
+            "valid_raw": valid_raw,
+            "valid_n": valid_n,
+            "max_point_error_pct": max_err,
+        },
+        "points": [
+            {"target_g": g, "target_n": n, "raw": raw}
+            for (raw, n), g in zip(points, targets_g)
+        ],
+        "press_protocol": "저울 위 FSR402 활성부 중심을 같은 손가락으로 압박, 1.5초 중앙값",
+        "warnings": warnings,
+        "note": "절대 정확도는 제조사 표기 ±5~25% 수준. 조건이 같은 비교에 사용할 것.",
+    }
+
+    with open(args.out, "w", encoding="utf-8") as f:
+        json.dump(result, f, ensure_ascii=False, indent=2)
+
+    print()
+    print(f"저장: {os.path.abspath(args.out)}")
+    for w in warnings:
+        print(f"  ⚠ {w}")
+    if not warnings:
+        print("  ✓ 점검 항목 모두 통과")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())</pre>
+    </details>
+  </div>
+
+  <div class="body">
+    <h3>2단계 · 수집 (세션당 10~30분)</h3>
+    <p>수집기를 실행하면 세션 폴더가 생기고 웹캠 미리보기 창이 뜹니다. 미리보기 창이 선택된 상태에서 <b>Space</b>를 누르면 에피소드가 시작되고 다시 누르면 끝납니다. 종료는 <b>q</b> 또는 <b>Esc</b>입니다. 끝나면 에피소드별로 성공/실패를 묻습니다.</p>
+  </div>
+  <div class="code">
+    <div class="code-top"><span class="code-name">terminal</span><button class="copy" data-copy="collectcmd" type="button">복사</button></div>
+    <pre id="collectcmd">python collect.py --port COM5 --calib calibration.json
+python collect.py --port COM5 --calib calibration.json --camera 1 --fps 30
+python collect.py --port COM5 --task phantom_injection --subject S01 --operator GY
+python collect.py --demo --no-preview --calib calibration.json --seconds 8   # 연습
+
+# 카메라 없이 센서만 확인할 때
+python collect.py --port COM5 --calib calibration.json --no-preview</pre>
+  </div>
+
+  <div class="body">
+    <h3>수집 중 화면</h3>
+    <ul>
+      <li>미리보기 위쪽: 경과 시간, 받은 행 수, 현재 raw, 환산 압력(N)</li>
+      <li>오른쪽 위 빨간 점: 에피소드가 열려 있음</li>
+      <li>종료 후 콘솔: 실효 주파수, 프레임 수, 지연 p95, 포화율, 에피소드 수</li>
+    </ul>
+  </div>
+  <div class="code">
+    <div class="code-top"><span class="code-name">예상 출력 (데모 8초)</span><button class="copy" data-copy="collectout" type="button">복사</button></div>
+    <pre id="collectout">세션 폴더 : .../data/session_20261205_101500
+  · 에피소드 1 → success
+  · 에피소드 2 → success
+
+=== 수집 결과 ===
+센서      : 804행, 8.0초, 실제 100.0 Hz (목표 100 Hz)
+영상      : 241프레임, 30 fps, 640x480, 드롭 0
+동기화    : 기준 오프셋 +0.1 ms, 지연 p95 0.1 ms / 최대 1.0 ms
+압력      : raw 30~1227, 포화 0.00%
+에피소드  : 2개</pre>
+  </div>
+
+  <div class="body">
+    <h3>3단계 · 품질 검사</h3>
+    <p>세션 폴더를 그대로 넣으면 13개 항목을 검사하고 <code>qc_report.json</code>을 남깁니다. FAIL이 하나라도 있으면 그 세션은 납품하지 않고 다시 모읍니다.</p>
+  </div>
+  <div class="code">
+    <div class="code-top"><span class="code-name">terminal</span><button class="copy" data-copy="qccmd" type="button">복사</button></div>
+    <pre id="qccmd">python qc.py data/session_20261205_101500</pre>
+  </div>
+  <div class="code">
+    <div class="code-top"><span class="code-name">예상 출력</span><button class="copy" data-copy="qcout" type="button">복사</button></div>
+    <pre id="qcout"> 품질 검사: data/session_20261205_101500
+ ✓ 파일 video         video.mp4                  존재하고 0바이트 초과
+ ✓ 파일 sensor        sensor.csv                 존재하고 0바이트 초과
+ ✓ 센서 실효 주파수        100.0 Hz                   ≥ 90 Hz
+ ✓ 센서 지연 p95        0.1 ms (최대 1.0)          ≤ 10 ms
+ ✓ 영상·센서 길이 차       0.00 s                     ≤ 1 s
+ ✓ 영상 드롭            0 / 241 (0.0%)             ≤ 2%
+ ✓ 에피소드 라벨          2/2 라벨됨                  모두 success 또는 fail
+ 결과: FAIL 0 · WARN 0 · PASS 13</pre>
+  </div>
+
+  <div class="code">
+    <div class="code-top"><span class="code-name">collect.py</span><button class="copy" data-copy="collect" type="button">복사</button></div>
+    <details class="code-f">
+      <summary>전체 코드 보기 (약 640줄)</summary>
+      <pre id="collect">#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+collect.py — ESP32 촉각 로거 v0.1.1 수집기 (센서 100 Hz + 웹캠 30 fps 동시 기록)
+
+이 스크립트가 하는 일
+    · ESP32 시리얼(100 Hz)과 웹캠(30 fps)을 한 프로세스에서 동시에 읽는다.
+    · 두 스트림의 시각을 PC의 단일 클록(time.perf_counter)으로 찍는다.
+      → 영상과 센서의 시간 오차를 파일마다 따로 맞출 필요가 없다. (목표 ±10 ms)
+    · 스페이스바로 에피소드 시작/끝을 표시한다.
+    · 압력 raw 를 calibration.json 의 멱함수로 뉴턴(N)으로 환산해 함께 저장한다.
+    · 종료할 때 에피소드별 Verifier(성공/실패)를 물어 라벨로 남긴다.
+
+설치
+    pip install pyserial opencv-python numpy
+
+실행
+    python collect.py --port COM5 --calib calibration.json
+    python collect.py --port /dev/ttyUSB0 --calib calibration.json --camera 0
+    python collect.py --demo --calib calibration.json          # 장비 없이 연습
+
+키
+    Space : 에피소드 시작 / 끝 (미리보기 창이 선택된 상태에서)
+    q, Esc: 수집 종료
+
+결과 폴더
+    data/session_YYYYmmdd_HHMMSS/
+        video.mp4        웹캠 영상 (30 fps, h264 계열 mp4v)
+        sensor.csv       host_s, esp_s, pressure_raw, pressure_n, ax..gz, episode_id
+        frames.csv       frame_idx, host_s, dropped
+        episodes.csv     episode_id, start_host_s, end_host_s, verifier, note
+        meta.json        기기·캘리브레이션·동기화·품질 요약 (데이터 카드)
+"""
+
+import argparse
+import csv
+import datetime as dt
+import json
+import math
+import os
+import statistics
+import sys
+import threading
+import time
+
+SCHEMA = "tactile-session/1.0"
+ESP_WRAP_MS = (2 ** 32) / 1000.0        # micros() 32비트 랩 = 약 71.6분
+FIELDS = ["host_s", "esp_s", "pressure_raw", "pressure_n",
+          "ax", "ay", "az", "gx", "gy", "gz", "episode_id"]
+
+
+# ----------------------------------------------------------------------------
+# 보조
+# ----------------------------------------------------------------------------
+
+def load_calibration(path):
+    if not path:
+        return None
+    with open(path, "r", encoding="utf-8") as f:
+        cal = json.load(f)
+    fit = cal.get("fit", {})
+    for key in ("a", "b", "raw0"):
+        if key not in fit:
+            raise SystemExit(f"{path} 에 fit.{key} 가 없습니다. calibrate.py 로 다시 만드세요.")
+    return cal
+
+
+def raw_to_newton(raw, cal):
+    """N = a * max(raw - raw0, 0) ^ b. 캘리브레이션이 없으면 None."""
+    if cal is None:
+        return None
+    fit = cal["fit"]
+    dx = max(float(raw) - float(fit["raw0"]), 0.0)
+    return float(fit["a"]) * (dx ** float(fit["b"]))
+
+
+def parse_sensor_line(line):
+    """'t_ms,raw,ax,ay,az,gx,gy,gz' → (t_ms, raw, ax..gz) 또는 None."""
+    line = line.strip()
+    if not line or line.startswith("#"):
+        return None
+    parts = line.split(",")
+    if len(parts) != 8:
+        return None
+    try:
+        t_ms = float(parts[0])
+        raw = int(float(parts[1]))
+        ax, ay, az, gx, gy, gz = (float(p) for p in parts[2:])
+    except ValueError:
+        return None
+    return t_ms, raw, ax, ay, az, gx, gy, gz
+
+
+# ----------------------------------------------------------------------------
+# 입력 소스
+# ----------------------------------------------------------------------------
+
+class SerialSource:
+    def __init__(self, port_name, baud):
+        import serial
+        self.ser = serial.Serial(port_name, baud, timeout=0.5)
+        time.sleep(0.8)
+        self.ser.reset_input_buffer()
+
+    def readline(self):
+        return self.ser.readline().decode("utf-8", errors="ignore")
+
+    def close(self):
+        try:
+            self.ser.close()
+        except Exception:
+            pass
+
+
+class DemoSource:
+    """보드 없이 전체 파이프라인을 검증하기 위한 가짜 100 Hz 스트림."""
+
+    def __init__(self):
+        self.t0 = time.perf_counter()
+        self.i = 0
+        self.phase_start = 0.0
+        self.a_true, self.b_true, self.raw0_true = 0.000403, 1.30, 35
+
+    def _force(self, t):
+        # 2초마다 0.9초간 누르는 패턴 (0.6 / 2.0 / 4.0 N 세기를 섞는다)
+        cyc = t % 2.0
+        if cyc &lt; 0.9:
+            level = [0.9, 2.0, 4.0][int(t // 2.0) % 3]
+            ramp = min(1.0, cyc / 0.15, (0.9 - cyc) / 0.15)
+            return level * max(ramp, 0.0)
+        return 0.0
+
+    def readline(self):
+        now = time.perf_counter()
+        t = now - self.t0
+        next_t = self.t0 + (self.i + 1) * 0.01
+        if next_t &gt; now:
+            time.sleep(next_t - now)
+        self.i += 1
+        f = self._force(t)
+        x = (f / self.a_true) ** (1.0 / self.b_true) if f &gt; 0 else 0.0
+        raw = self.raw0_true + x + 5.0 * math.sin(self.i / 3.1)
+        raw = int(max(0, min(4095, round(raw))))
+        wob = math.sin(self.i / 11.0)
+        return (f"{self.i * 10.0:.3f},{raw},{0.02 * wob:.3f},{0.98:.3f},{0.05 * wob:.3f},"
+                f"{1.2 * wob:.2f},{-0.8 * wob:.2f},{0.4 * wob:.2f}\n")
+
+    def close(self):
+        pass
+
+
+# ----------------------------------------------------------------------------
+# 센서 읽기 스레드
+# ----------------------------------------------------------------------------
+
+class SensorReader(threading.Thread):
+    def __init__(self, source, clock_origin, cal, csv_writer, csv_file, lock):
+        super().__init__(daemon=True)
+        self.source = source
+        self.t0 = clock_origin
+        self.cal = cal
+        self.w = csv_writer
+        self.f = csv_file
+        self.lock = lock
+
+        self.stop_evt = threading.Event()
+        self.current_episode = 0        # 메인 스레드가 바꾼다
+        self.rows = 0
+        self.last_raw = 0
+        self.saturated = 0
+        self.pmin, self.pmax = 10 ** 9, -1
+        self.first_host = None
+        self.last_host = None
+        self.first_esp = None
+        self.last_esp = None
+        self._esp_offset = 0.0
+        self._prev_esp = None
+        self.offset_samples = []
+        self.max_gap = 0.0
+        self.gaps = 0
+        self.error = None
+
+    def run(self):
+        try:
+            while not self.stop_evt.is_set():
+                line = self.source.readline()
+                host_t = time.perf_counter()
+                parsed = parse_sensor_line(line)
+                if parsed is None:
+                    continue
+                t_ms, raw, ax, ay, az, gx, gy, gz = parsed
+
+                # 마이크로s 카운터 랩(71.6분) 보정
+                if self._prev_esp is not None and t_ms &lt; self._prev_esp - 60000:
+                    self._esp_offset += ESP_WRAP_MS
+                self._prev_esp = t_ms
+                esp_s = (t_ms + self._esp_offset) / 1000.0
+                host_s = host_t - self.t0
+                n = raw_to_newton(raw, self.cal)
+
+                if self.last_host is not None:
+                    gap = (host_s - self.last_host) * 1000.0
+                    self.max_gap = max(self.max_gap, gap)
+                    if gap &gt; 25.0:
+                        self.gaps += 1
+                if self.first_host is None:
+                    self.first_host = host_s
+                    self.first_esp = esp_s
+                self.last_host = host_s
+                self.last_esp = esp_s
+                self.offset_samples.append(host_s - esp_s)
+
+                self.last_raw = raw
+                if raw &gt;= 4090:
+                    self.saturated += 1
+                self.pmin = min(self.pmin, raw)
+                self.pmax = max(self.pmax, raw)
+                self.rows += 1
+
+                with self.lock:
+                    self.w.writerow([
+                        f"{host_s:.4f}", f"{esp_s:.3f}", raw,
+                        "" if n is None else f"{n:.4f}",
+                        f"{ax:.3f}", f"{ay:.3f}", f"{az:.3f}",
+                        f"{gx:.2f}", f"{gy:.2f}", f"{gz:.2f}",
+                        self.current_episode,
+                    ])
+                    if self.rows % 100 == 0:
+                        self.f.flush()
+        except Exception as exc:                      # 시리얼 끊김 등
+            self.error = f"{type(exc).__name__}: {exc}"
+        finally:
+            with self.lock:
+                self.f.flush()
+
+
+# ----------------------------------------------------------------------------
+# 영상
+# ----------------------------------------------------------------------------
+
+class DemoCamera:
+    """--demo 에서 쓰는 합성 영상. 웹캠 없이도 MP4 파이프라인을 검증한다."""
+
+    def __init__(self, w=640, h=480):
+        self.w, self.h = w, h
+        self.i = 0
+        self._np = None
+
+    def read(self):
+        import numpy as np
+        img = np.full((self.h, self.w, 3), 22, dtype=np.uint8)
+        cx = int(self.w * (0.5 + 0.2 * math.sin(self.i / 20.0)))
+        cy = int(self.h * 0.6)
+        img[cy:cy + 60, cx - 30:cx + 30] = (200, 200, 200)
+        img[cy - 90:cy, cx - 6:cx + 6] = (150, 150, 150)
+        cv2 = self._cv2()
+        cv2.putText(img, "DEMO FRAME %05d" % self.i, (20, 40),
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.7, (90, 200, 180), 1, cv2.LINE_AA)
+        self.i += 1
+        return True, img
+
+    @staticmethod
+    def _cv2():
+        import cv2
+        return cv2
+
+    def release(self):
+        pass
+
+
+def open_camera(index, width, height, fps):
+    import cv2
+    cap = cv2.VideoCapture(index)
+    if not cap.isOpened():
+        return None
+    cap.set(cv2.CAP_PROP_FRAME_WIDTH, width)
+    cap.set(cv2.CAP_PROP_FRAME_HEIGHT, height)
+    cap.set(cv2.CAP_PROP_FPS, fps)
+    cap.set(cv2.CAP_PROP_BUFFERSIZE, 1)
+    return cap
+
+
+def ask_verifier(index, start_s, end_s):
+    """에피소드별 성공/실패를 묻는다. Enter=성공, f=실패, s=건너뜀."""
+    while True:
+        ans = input(f"  에피소드 {index} ({start_s:.1f}–{end_s:.1f}s) 성공? "
+                    f"[Enter=성공 / f=실패 / s=미라벨] ").strip().lower()
+        if ans == "":
+            return "success"
+        if ans in ("f", "fail", "실패"):
+            return "fail"
+        if ans in ("s", "skip", "미라벨"):
+            return "unlabeled"
+        print("    Enter, f, s 중 하나로 답하세요.")
+
+
+# ----------------------------------------------------------------------------
+# 메인
+# ----------------------------------------------------------------------------
+
+def main():
+    ap = argparse.ArgumentParser(description="ESP32 촉각 로거 + 웹캠 동시 수집기")
+    ap.add_argument("--port", help="시리얼 포트 (예: COM5, /dev/ttyUSB0)")
+    ap.add_argument("--baud", type=int, default=115200)
+    ap.add_argument("--camera", type=int, default=0, help="웹캠 번호 (기본 0)")
+    ap.add_argument("--width", type=int, default=1280)
+    ap.add_argument("--height", type=int, default=720)
+    ap.add_argument("--fps", type=float, default=30.0)
+    ap.add_argument("--out", default="data", help="세션 폴더를 만들 상위 경로")
+    ap.add_argument("--calib", help="calibration.json 경로 (없으면 raw 만 기록)")
+    ap.add_argument("--task", default="phantom_injection", help="과제 이름")
+    ap.add_argument("--subject", default="", help="측정 대상(익명 ID 권장: S01)")
+    ap.add_argument("--operator", default="", help="수집자")
+    ap.add_argument("--verifier", choices=["success", "fail", "unlabeled"],
+                    help="에피소드 라벨을 묻지 않고 일괄 지정 (자동 수집용)")
+    ap.add_argument("--seconds", type=float, default=None, help="지정 시간(초) 후 자동 종료")
+    ap.add_argument("--no-preview", action="store_true", help="미리보기 창 없이 수집")
+    ap.add_argument("--demo", action="store_true", help="장비 없이 합성 센서·영상으로 연습")
+    args = ap.parse_args()
+
+    cal = load_calibration(args.calib)
+    if cal is None:
+        print("※ 캘리브레이션 없이 실행합니다. pressure_n 은 비고 raw 만 기록됩니다.")
+
+    # ---- 세션 폴더 ----
+    stamp = dt.datetime.now().strftime("%Y%m%d_%H%M%S")
+    session_dir = os.path.join(args.out, f"session_{stamp}")
+    os.makedirs(session_dir, exist_ok=True)
+    paths = {
+        "video": os.path.join(session_dir, "video.mp4"),
+        "sensor": os.path.join(session_dir, "sensor.csv"),
+        "frames": os.path.join(session_dir, "frames.csv"),
+        "episodes": os.path.join(session_dir, "episodes.csv"),
+        "meta": os.path.join(session_dir, "meta.json"),
+    }
+
+    # ---- 입력 소스 ----
+    if args.demo:
+        source = DemoSource()
+        cam = DemoCamera()
+    else:
+        if not args.port:
+            raise SystemExit("--port 가 필요합니다. 연습만 하려면 --demo 를 붙이세요.")
+        try:
+            source = SerialSource(args.port, args.baud)
+        except ImportError:
+            raise SystemExit("pyserial 이 없습니다: pip install pyserial")
+        import cv2
+        cam = open_camera(args.camera, args.width, args.height, args.fps)
+        if cam is None:
+            raise SystemExit(f"카메라 {args.camera} 를 열 수 없습니다. 다른 번호를 쓰거나 웹캠을 확인하세요.")
+
+    # 실제 해상도 확인
+    import cv2
+    if args.demo:
+        vw, vh = cam.w, cam.h
+    else:
+        vw = int(cam.get(cv2.CAP_PROP_FRAME_WIDTH)) or args.width
+        vh = int(cam.get(cv2.CAP_PROP_FRAME_HEIGHT)) or args.height
+    fps = float(args.fps)
+
+    fourcc = cv2.VideoWriter_fourcc(*"mp4v")
+    vw_writer = cv2.VideoWriter(paths["video"], fourcc, fps, (vw, vh))
+    if not vw_writer.isOpened():
+        raise SystemExit("MP4 기록기를 열 수 없습니다. opencv-python 설치 상태를 확인하세요.")
+
+    # ---- CSV 준비 ----
+    lock = threading.Lock()
+    f_sensor = open(paths["sensor"], "w", newline="", encoding="utf-8")
+    w_sensor = csv.writer(f_sensor)
+    w_sensor.writerow(FIELDS)
+
+    f_frames = open(paths["frames"], "w", newline="", encoding="utf-8")
+    w_frames = csv.writer(f_frames)
+    w_frames.writerow(["frame_idx", "host_s", "dropped"])
+
+    t0 = time.perf_counter()
+    if args.demo:
+        source.t0 = t0          # 데모 스트림도 같은 시작점을 쓰게 맞춘다
+        source.i = 0
+    reader = SensorReader(source, t0, cal, w_sensor, f_sensor, lock)
+    reader.start()
+
+    print(f"저장 폴더: {os.path.abspath(session_dir)}")
+    print("수집 중... Space=에피소드 시작/끝, q/Esc=종료" if not args.no_preview
+          else "수집 중... (미리보기 없음) Ctrl+C=종료")
+
+    # ---- 수집 루프 ----
+    episodes = []           # dict(id, start, end, verifier, note)
+    episode_open = None
+    frame_idx = 0
+    dropped = 0
+    last_frame_t = None
+    t_start = time.perf_counter()
+    key = None
+    state_lock = threading.Lock()
+
+    try:
+        while True:
+            ok, frame = cam.read()
+            now = time.perf_counter()
+            if not ok:
+                dropped += 1
+                time.sleep(0.02)
+                continue
+            host_s = now - t0
+
+            if last_frame_t is not None:
+                gap = host_s - last_frame_t
+                missing = max(int(round(gap * fps)) - 1, 0)
+                if missing:
+                    dropped += missing
+            last_frame_t = host_s
+
+            vw_writer.write(frame)
+
+            with lock:
+                w_frames.writerow([frame_idx, f"{host_s:.4f}", dropped])
+                if frame_idx % 30 == 0:
+                    f_frames.flush()
+            frame_idx += 1
+
+            # 데모: 미리보기가 없으면 에피소드 2개를 자동으로 표시한다
+            if args.demo and args.no_preview:
+                if episode_open is None and len(episodes) &lt; 2:
+                    next_start = 1.0 if len(episodes) == 0 else 5.0
+                    if host_s &gt;= next_start:
+                        episode_open = {"id": len(episodes) + 1, "start": host_s,
+                                        "end": None, "verifier": None, "note": ""}
+                        reader.current_episode = episode_open["id"]
+                elif episode_open is not None and host_s &gt;= episode_open["start"] + 1.5:
+                    episode_open["end"] = host_s
+                    episodes.append(episode_open)
+                    episode_open = None
+                    reader.current_episode = 0
+
+            if not args.no_preview:
+                overlay = frame.copy()
+                latest_n = raw_to_newton(reader.last_raw, cal)
+                label = f"{latest_n:.2f} N" if latest_n is not None else "-"
+                cv2.putText(overlay, f"t={host_s:6.1f}s  rows={reader.rows}  "
+                                     f"raw={reader.last_raw}  P={label}",
+                            (16, vh - 20), cv2.FONT_HERSHEY_SIMPLEX, 0.6,
+                            (240, 240, 240), 1, cv2.LINE_AA)
+                if episode_open:
+                    cv2.circle(overlay, (vw - 28, 28), 10, (60, 60, 220), -1)
+                cv2.imshow("tactile collect (Space=episode, q=quit)", overlay)
+                key = cv2.waitKey(1) &amp; 0xFF
+                if key in (ord("q"), 27):
+                    break
+                if key == 32:                     # Space
+                    state_lock.acquire()
+                    if episode_open is None:
+                        episode_open = {"id": len(episodes) + 1, "start": host_s,
+                                        "end": None, "verifier": None, "note": ""}
+                        reader.current_episode = episode_open["id"]
+                        print(f"\n  ● 에피소드 {episode_open['id']} 시작 ({host_s:.2f}s)")
+                    else:
+                        episode_open["end"] = host_s
+                        episodes.append(episode_open)
+                        print(f"  ■ 에피소드 {episode_open['id']} 끝 "
+                              f"({host_s - episode_open['start']:.1f}초)")
+                        episode_open = None
+                        reader.current_episode = 0
+                    state_lock.release()
+            else:
+                time.sleep(max(0.0, (t0 + frame_idx / fps) - time.perf_counter()))
+
+            if args.seconds is not None and (time.perf_counter() - t_start) &gt; args.seconds:
+                break
+    except KeyboardInterrupt:
+        print("\n사용자가 중단했습니다.")
+    finally:
+        # 열린 에피소드 닫기
+        if episode_open is not None:
+            episode_open["end"] = time.perf_counter() - t0
+            episodes.append(episode_open)
+        reader.stop_evt.set()
+        reader.join(timeout=2.0)
+        cam.release()
+        vw_writer.release()
+        if not args.no_preview:
+            cv2.destroyAllWindows()
+        with lock:
+            f_frames.close()
+            f_sensor.close()
+        source.close()
+
+    # ---- Verifier 라벨 ----
+    if episodes:
+        print("\nVerifier 라벨 (에피소드 성공/실패)")
+        for ep in episodes:
+            ep.setdefault("note", "")
+            if args.verifier:
+                ep["verifier"] = args.verifier
+            elif sys.stdin.isatty():
+                ep["verifier"] = ask_verifier(ep["id"], ep["start"], ep["end"])
+            else:
+                ep["verifier"] = "unlabeled"
+            print(f"  · 에피소드 {ep['id']} → {ep['verifier']}")
+    else:
+        print("\n※ 에피소드가 표시되지 않았습니다. 모든 행의 episode_id 는 0 입니다.")
+
+    with open(paths["episodes"], "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["episode_id", "start_host_s", "end_host_s", "duration_s",
+                    "verifier", "note"])
+        for ep in episodes:
+            w.writerow([ep["id"], f"{ep['start']:.4f}", f"{ep['end']:.4f}",
+                        f"{ep['end'] - ep['start']:.3f}", ep["verifier"], ep["note"]])
+
+    # ---- 품질·동기화 요약 ----
+    duration = (reader.last_host - reader.first_host) if reader.first_host is not None else 0.0
+    measured_hz = (reader.rows - 1) / duration if duration &gt; 0 and reader.rows &gt; 1 else 0.0
+    # 도착 지연(host−esp)은 "느려지기만 하는" 값이다. 가장 빠른 패킷을 기준점(anchor)으로 잡고
+    # 나머지가 얼마나 늦게 도착했는지를 확산(spread)으로 기록한다.
+    offsets = reader.offset_samples
+    if offsets:
+        anchor = min(offsets)
+        delays = sorted((o - anchor) * 1000.0 for o in offsets)
+        def pct(q):
+            return delays[min(len(delays) - 1, int(len(delays) * q))]
+        sync_stats = {
+            "anchor_offset_ms": round(anchor * 1000.0, 2),
+            "delay_p50_ms": round(pct(0.50), 2),
+            "delay_p95_ms": round(pct(0.95), 2),
+            "delay_p99_ms": round(pct(0.99), 2),
+            "delay_max_ms": round(delays[-1], 2),
+        }
+    else:
+        sync_stats = {"anchor_offset_ms": 0, "delay_p50_ms": 0,
+                      "delay_p95_ms": 0, "delay_p99_ms": 0, "delay_max_ms": 0}
+
+    meta = {
+        "schema": SCHEMA,
+        "session_id": f"session_{stamp}",
+        "created_at": dt.datetime.now().astimezone().isoformat(timespec="seconds"),
+        "files": {k: os.path.basename(v) for k, v in paths.items()},
+        "clock": {
+            "reference": "time.perf_counter() — PC 단일 클록",
+            "note": "센서와 영상 모두 같은 클록으로 찍었다. host_s = 클록 − 세션 시작",
+        },
+        "device": {
+            "mcu": "ESP32 DevKitC (WROOM-32)",
+            "firmware": "tactile_logger_v0.1.1",
+            "fsr": "Interlink FSR402 (12.07 mm 활성부, 0.53 mm)",
+            "imu": "MPU6050 (GY-521)",
+            "adc_bits": 12,
+            "pull_down_ohm": (cal or {}).get("device", {}).get("pull_down_ohm", 10000),
+        },
+        "calibration": None if cal is None else {
+            "a": cal["fit"]["a"], "b": cal["fit"]["b"], "raw0": cal["fit"]["raw0"],
+            "r2_log": cal["fit"].get("r2_log"),
+            "valid_n": cal["fit"].get("valid_n"),
+            "valid_raw": cal["fit"].get("valid_raw"),
+            "created_at": cal.get("created_at"),
+        },
+        "sampling": {
+            "sensor_target_hz": 100,
+            "sensor_measured_hz": round(measured_hz, 2),
+            "sensor_rows": reader.rows,
+            "sensor_duration_s": round(duration, 3),
+            "video_fps": fps,
+            "video_frames": frame_idx,
+            "video_width": vw,
+            "video_height": vh,
+        },
+        "sync": {
+            **sync_stats,
+            "meaning": "anchor_offset = 가장 빠른 센서 패킷의 (host−esp). delay_* = 나머지 패킷의 추가 지연. "
+                       "영상-센서 정렬 오차는 delay_p95 + 카메라 버퍼 지연(1프레임 이내)으로 본다.",
+            "video_start_host_s": 0.0,
+            "max_sensor_gap_ms": round(reader.max_gap, 1),
+            "gaps_over_25ms": reader.gaps,
+            "dropped_video_frames": dropped,
+        },
+        "quality": {
+            "pressure_raw_min": None if reader.pmin &gt; 4095 else reader.pmin,
+            "pressure_raw_max": None if reader.pmax &lt; 0 else reader.pmax,
+            "saturated_rows": reader.saturated,
+            "saturated_pct": round(reader.saturated / reader.rows * 100.0, 3) if reader.rows else 0.0,
+            "serial_error": reader.error,
+        },
+        "labels": {
+            "task": args.task,
+            "subject": args.subject,
+            "operator": args.operator,
+            "verifier_scheme": "binary success/fail per episode (criteria in SOP §6-2)",
+            "protocol_version": "v0.1",
+        },
+        "episodes": [
+            {"episode_id": ep["id"],
+             "start_host_s": round(ep["start"], 3),
+             "end_host_s": round(ep["end"], 3),
+             "duration_s": round(ep["end"] - ep["start"], 3),
+             "verifier": ep["verifier"], "note": ep.get("note", "")}
+            for ep in episodes
+        ],
+        "lerobot_map": {
+            "fps": fps,
+            "note": "LeRobotDataset v3 로 옮길 때: 센서 CSV → Parquet, video.mp4 → videos/, "
+                    "이 meta.json → meta/info.json 의 features·fps·task 로 매핑한다.",
+            "features": {
+                "observation.state": ["pressure_n", "ax", "ay", "az", "gx", "gy", "gz"],
+                "observation.images.wrist": "video.mp4",
+                "task_index": "labels.task",
+                "episode_index": "episodes[].episode_id",
+                "next.done": "episodes[].verifier == 'success'",
+            },
+        },
+    }
+    with open(paths["meta"], "w", encoding="utf-8") as f:
+        json.dump(meta, f, ensure_ascii=False, indent=2)
+
+    # ---- 콘솔 요약 ----
+    print("\n=== 수집 결과 ===")
+    print(f"세션 폴더 : {os.path.abspath(session_dir)}")
+    print(f"센서      : {reader.rows:,}행, {duration:.1f}초, 실제 {measured_hz:.1f} Hz "
+          f"(목표 100 Hz)")
+    print(f"영상      : {frame_idx:,}프레임, {fps:.0f} fps, {vw}x{vh}, 드롭 {dropped}")
+    print(f"동기화    : 기준 오프셋 {sync_stats['anchor_offset_ms']:+.1f} ms, "
+          f"지연 p95 {sync_stats['delay_p95_ms']:.1f} ms / 최대 {sync_stats['delay_max_ms']:.1f} ms")
+    print(f"압력      : raw {meta['quality']['pressure_raw_min']}~{meta['quality']['pressure_raw_max']}, "
+          f"포화 {meta['quality']['saturated_pct']:.2f}%")
+    print(f"에피소드  : {len(episodes)}개")
+    if reader.error:
+        print(f"⚠ 시리얼 오류: {reader.error}")
+    if measured_hz &lt; 90:
+        print("⚠ 100 Hz보다 낮습니다. 시리얼 모니터를 닫고 USB 직결로 다시 시도하세요.")
+    if meta["quality"]["saturated_pct"] &gt; 1.0:
+        print("⚠ 압력 포화가 1%를 넘습니다. 누르는 힘을 줄이거나 저항 값을 바꾸세요.")
+    print("\n다음: python qc.py " + os.path.abspath(session_dir))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())</pre>
+    </details>
+  </div>
+  <div class="code">
+    <div class="code-top"><span class="code-name">qc.py</span><button class="copy" data-copy="qc" type="button">복사</button></div>
+    <details class="code-f">
+      <summary>전체 코드 보기 (약 160줄)</summary>
+      <pre id="qc">#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+qc.py — 세션 폴더 품질 검사 (납품 전 체크리스트 자동화)
+
+사용
+    python qc.py data/session_20261205_101500
+    python qc.py data/session_20261205_101500 --json
+
+검사 항목
+    · 센서 실효 주파수 (목표 100 Hz)
+    · 시리얼 끊김 (25 ms 초과 간격 비율)
+    · 압력 포화 비율 (raw ≥ 4090)
+    · 영상 프레임 드롭
+    · 클록 오프셋 변동 폭 (목표 ±10 ms 이내)
+    · 에피소드 Verifier 라벨 누락
+    · 파일 존재 여부
+
+종료 코드: 치명(FAIL) 1개 이상이면 1, 아니면 0.
+"""
+
+import argparse
+import csv
+import json
+import os
+import sys
+
+
+def load_rows(path):
+    with open(path, "r", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def main():
+    ap = argparse.ArgumentParser(description="촉각 세션 품질 검사")
+    ap.add_argument("session", help="session_... 폴더 경로")
+    ap.add_argument("--json", action="store_true", help="결과를 JSON으로만 출력")
+    args = ap.parse_args()
+
+    meta_path = os.path.join(args.session, "meta.json")
+    if not os.path.isfile(meta_path):
+        print(f"meta.json 이 없습니다: {meta_path}")
+        return 1
+    with open(meta_path, "r", encoding="utf-8") as f:
+        meta = json.load(f)
+
+    checks = []
+
+    def add(level, name, value, rule):
+        checks.append({"level": level, "name": name, "value": value, "rule": rule})
+
+    samp = meta.get("sampling", {})
+    sync = meta.get("sync", {})
+    qual = meta.get("quality", {})
+    files = meta.get("files", {})
+
+    # 파일
+    for key in ("video", "sensor", "episodes"):
+        p = os.path.join(args.session, files.get(key, ""))
+        ok = os.path.isfile(p) and os.path.getsize(p) &gt; 0
+        add("PASS" if ok else "FAIL", f"파일 {key}", os.path.basename(p), "존재하고 0바이트 초과")
+
+    # 주파수
+    hz = float(samp.get("sensor_measured_hz") or 0)
+    add("PASS" if hz &gt;= 90 else ("WARN" if hz &gt;= 50 else "FAIL"),
+        "센서 실효 주파수", f"{hz:.1f} Hz", "≥ 90 Hz (목표 100 Hz)")
+
+    # 길이
+    dur = float(samp.get("sensor_duration_s") or 0)
+    add("PASS" if dur &gt;= 5 else "WARN", "수집 길이", f"{dur:.1f} s", "≥ 5 s")
+
+    # 시리얼 끊김
+    rows = int(samp.get("sensor_rows") or 0)
+    gaps = int(sync.get("gaps_over_25ms") or 0)
+    gap_pct = gaps / rows * 100.0 if rows else 0.0
+    add("PASS" if gap_pct &lt;= 1.0 else ("WARN" if gap_pct &lt;= 5.0 else "FAIL"),
+        "시리얼 끊김", f"{gaps}회 / {rows}행 ({gap_pct:.2f}%)", "25 ms 초과 간격 ≤ 1%")
+
+    # 포화
+    sat = float(qual.get("saturated_pct") or 0)
+    add("PASS" if sat &lt;= 1.0 else ("WARN" if sat &lt;= 5.0 else "FAIL"),
+        "압력 포화", f"{sat:.2f}%", "raw ≥ 4090 이 1% 이하")
+
+    # 누른 기록
+    pmax = qual.get("pressure_raw_max")
+    if pmax is None:
+        add("FAIL", "압력 최대값", "없음", "raw 최대 ≥ 500")
+    else:
+        add("PASS" if pmax &gt;= 500 else "WARN", "압력 최대값", f"raw {pmax}", "≥ 500 (누른 구간 존재)")
+
+    # 동기화 지연 (가장 빠른 패킷 대비 추가 지연의 p95)
+    p95 = float(sync.get("delay_p95_ms") or 0)
+    pmax_delay = float(sync.get("delay_max_ms") or 0)
+    add("PASS" if p95 &lt;= 10 else ("WARN" if p95 &lt;= 30 else "FAIL"),
+        "센서 지연 p95", f"{p95:.1f} ms (최대 {pmax_delay:.1f})", "≤ 10 ms")
+
+    # 영상 길이와 센서 길이 일치
+    frames0 = int(samp.get("video_frames") or 0)
+    vfps = float(samp.get("video_fps") or 30)
+    if frames0 and dur:
+        vdur = frames0 / vfps
+        add("PASS" if abs(vdur - dur) &lt;= 1.0 else "WARN", "영상·센서 길이 차",
+            f"{abs(vdur - dur):.2f} s", "≤ 1 s")
+
+    # 영상 드롭
+    frames = int(samp.get("video_frames") or 0)
+    dropped = int(sync.get("dropped_video_frames") or 0)
+    drop_pct = dropped / frames * 100.0 if frames else 0.0
+    add("PASS" if drop_pct &lt;= 2.0 else ("WARN" if drop_pct &lt;= 10.0 else "FAIL"),
+        "영상 드롭", f"{dropped} / {frames} ({drop_pct:.1f}%)", "≤ 2%")
+
+    # 라벨
+    eps = meta.get("episodes", [])
+    if not eps:
+        add("WARN", "에피소드 라벨", "에피소드 없음", "1개 이상, success/fail 지정")
+    else:
+        unlabeled = [e for e in eps if e.get("verifier") in (None, "", "unlabeled")]
+        add("PASS" if not unlabeled else "WARN", "에피소드 라벨",
+            f"{len(eps) - len(unlabeled)}/{len(eps)} 라벨됨", "모두 success 또는 fail")
+
+    # 센서 CSV 실제 간격 재확인 (meta 가 없거나 의심될 때)
+    sensor_path = os.path.join(args.session, files.get("sensor", "sensor.csv"))
+    if os.path.isfile(sensor_path):
+        try:
+            rows_data = load_rows(sensor_path)
+            if len(rows_data) &gt; 10:
+                hs = [float(r["host_s"]) for r in rows_data]
+                d = [b - a for a, b in zip(hs, hs[1:])]
+                d_sorted = sorted(d)
+                p99 = d_sorted[int(len(d_sorted) * 0.99)]
+                add("PASS" if p99 &lt;= 0.02 else "WARN",
+                    "행 간격 p99", f"{p99 * 1000:.1f} ms", "≤ 20 ms")
+        except Exception as exc:
+            add("WARN", "CSV 재검사", f"건너뜀 ({exc})", "-")
+
+    fails = [c for c in checks if c["level"] == "FAIL"]
+    warns = [c for c in checks if c["level"] == "WARN"]
+
+    if args.json:
+        print(json.dumps({"checks": checks, "fail": len(fails), "warn": len(warns)},
+                         ensure_ascii=False, indent=2))
+    else:
+        print(f"품질 검사: {args.session}")
+        print("-" * 66)
+        for c in checks:
+            mark = {"PASS": "✓", "WARN": "!", "FAIL": "✕"}[c["level"]]
+            print(f" {mark} {c['name']:&lt;16} {c['value']:&lt;26} {c['rule']}")
+        print("-" * 66)
+        print(f"결과: FAIL {len(fails)} · WARN {len(warns)} · PASS {len(checks) - len(fails) - len(warns)}")
+        if fails:
+            print("납품 불가 항목이 있습니다. 위 ✕ 항목을 고친 뒤 다시 수집하세요.")
+
+    report = {"session": args.session, "checks": checks,
+              "fail": len(fails), "warn": len(warns)}
+    with open(os.path.join(args.session, "qc_report.json"), "w", encoding="utf-8") as f:
+        json.dump(report, f, ensure_ascii=False, indent=2)
+
+    return 1 if fails else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())</pre>
+    </details>
+  </div>
+
+  <div class="body">
+    <h3>첫 구동에서 확인할 것</h3>
+  </div>
+  <div class="tw">
+    <table class="tbl">
+      <thead><tr><th style="width:220px">확인</th><th>정상</th><th>안 될 때</th></tr></thead>
+      <tbody>
+        <tr><td><code>calibrate.py</code>가 값을 받음</td><td>지점마다 raw 중앙값 출력</td><td>포트 이름 확인, 시리얼 모니터 닫기</td></tr>
+        <tr><td>R² 0.97 이상</td><td>0.98~1.00</td><td>같은 지점을 다시 눌러 재측정</td></tr>
+        <tr><td>미리보기 창이 뜸</td><td>웹캠 영상 + 숫자</td><td><code>--camera 1</code>로 다른 카메라 지정</td></tr>
+        <tr><td>실효 100 Hz</td><td>95~102 Hz</td><td>USB 직결, 시리얼 모니터 종료</td></tr>
+        <tr><td>지연 p95 10 ms 이하</td><td>0.1~3 ms</td><td>USB 허브 제거, 백그라운드 프로그램 종료</td></tr>
+        <tr><td>에피소드 라벨</td><td>success/fail 지정</td><td>Space를 두 번 눌러 구간을 닫았는지 확인</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="body">
+    <h3>흔한 에러</h3>
+  </div>
+  <div class="tw">
+    <table class="tbl">
+      <thead><tr><th style="width:260px">메시지·증상</th><th>원인</th><th>해결</th></tr></thead>
+      <tbody>
+        <tr><td><code>could not open port 'COM5'</code></td><td>포트 번호 다름, 점유</td><td>장치 관리자에서 COM 번호 확인, Arduino IDE 닫기</td></tr>
+        <tr><td><code>Access denied</code></td><td>시리얼 모니터·다른 파이썬 창이 점유</td><td>모두 닫고 다시 실행</td></tr>
+        <tr><td><code>ModuleNotFoundError: serial</code></td><td>pyserial 미설치</td><td><code>pip install pyserial</code></td></tr>
+        <tr><td><code>카메라 0 을 열 수 없습니다</code></td><td>내장 카메라가 없거나 점유</td><td><code>--camera 1</code>, 줌·Teams 종료</td></tr>
+        <tr><td>실효 60 Hz</td><td>USB 허브, 시리얼 모니터 동시 실행</td><td>본체 포트 직결, 모니터 닫기</td></tr>
+        <tr><td>raw가 늘 0</td><td>저항이 GND에 안 물림</td><td>10 kΩ 반대쪽이 GND 줄인지 확인</td></tr>
+        <tr><td>raw가 늘 4095</td><td>3V3와 신호선 단락</td><td>브레드보드 이웃 줄로 선이 새는지 확인</td></tr>
+        <tr><td>영상이 0바이트</td><td>VideoWriter 코덱 실패</td><td><code>opencv-python</code> 재설치, 경로에 한글·공백 제거</td></tr>
+        <tr><td>71분 넘으면 esp_s가 0으로</td><td>ESP32 micros 32비트 랩</td><td>수집기가 자동 보정. 세션은 60분 이내 권장</td></tr>
+        <tr><td>한글 경로에서 파일이 안 생김</td><td>구버전 OpenCV</td><td>작업 폴더를 <code>C:\tactile</code>처럼 영문으로</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note">
+    <span>이 매뉴얼의 검증 기록</span>
+    <p>세 프로그램은 합성 센서·합성 영상으로 전 구간을 실행해 확인했습니다. 캘리브레이션 R² 1.0000, 수집 100.0 Hz·241프레임·드롭 0, QC 13항목 PASS였습니다. 펌웨어는 기존 v0.1 스케치를 줄 단위로 검토해 수정했고, 이 환경에 Arduino 툴체인이 없어 컴파일 검증은 하지 못했습니다. 실물 보드에서 §04의 정상 출력과 §05의 첫 구동 표를 확인하는 것이 마지막 검증 단계입니다.</p>
+  </div>
+</section>
+
+<!-- ================================================================== 06 -->
+<section class="sec" id="s06">
+  <div class="sec-head"><span class="sec-no">06 — SOP &amp; Quality</span></div>
+  <h2>수집 절차와 납품 품질 기준</h2>
+  <p class="sec-sub">같은 장비로 모은 데이터도 절차가 달라지면 비교할 수 없습니다. 세션 전 30초 점검, 에피소드 정의, Verifier 판정 기준, 납품 체크리스트 네 가지를 고정합니다.</p>
+
+  <div class="body">
+    <h3>세션 전 30초 점검</h3>
+    <p>장갑을 낀 상태에서 아래 여섯 개를 확인합니다. 하나라도 어긋나면 그 세션의 모든 에피소드를 다시 모읍니다.</p>
+  </div>
+  <div class="tw">
+    <table class="tbl">
+      <thead><tr><th class="n" style="width:34px">#</th><th style="width:190px">항목</th><th>기준</th></tr></thead>
+      <tbody>
+        <tr><td class="n">1</td><td>영점</td><td>아무것도 누르지 않은 3초 <code>raw 0~60</code>. 장갑을 낀 상태라면 그 값을 노트에 적고 이후 분석에서 뺀다</td></tr>
+        <tr><td class="n">2</td><td>저울 재현</td><td>100 g를 눌렀을 때 <code>pressure_n</code>이 캘리브레이션 예측값 ±20% 안</td></tr>
+        <tr><td class="n">3</td><td>IMU 자세</td><td>손등을 평평히 두면 <code>az 0.95~1.05</code>, <code>ax·ay ±0.1</code></td></tr>
+        <tr><td class="n">4</td><td>최대 압력</td><td>힘껏 눌러 <code>raw 2500</code> 이상</td></tr>
+        <tr><td class="n">5</td><td>영상</td><td>미리보기에 손끝과 팬텀 접촉부가 모두 보이고 역광이 없다</td></tr>
+        <tr><td class="n">6</td><td>저장</td><td>남은 공간 5 GB 이상. 세션 30분이면 영상 0.5~1 GB</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="body">
+    <h3>에피소드 정의</h3>
+    <p>한 에피소드는 <b>접근 → 접촉 → 유지 → 회수</b> 한 번입니다. 3~5초를 넘기지 않고, 회수 후 2초 쉬었다가 다음을 시작합니다. 쉬는 구간이 있어야 나중에 곡선이 끊긴 자리로 횟수를 셀 수 있습니다.</p>
+  </div>
+  <div class="tw">
+    <table class="tbl">
+      <thead><tr><th style="width:94px">단계</th><th style="width:110px">시간</th><th>영상에서 보여야 하는 것</th><th style="width:180px">힘 신호</th></tr></thead>
+      <tbody>
+        <tr><th>S1 접근</th><td>0.5~1초</td><td>바늘·기구가 표시점으로 이동</td><td>0 N 근처</td></tr>
+        <tr><th>S2 접촉</th><td>0.2~0.5초</td><td>피부(팬텀)가 눌리기 시작</td><td>급상승, 0.5 N 이상</td></tr>
+        <tr><th>S3 유지</th><td>0.8~2초</td><td>목표 깊이·각도 유지</td><td>0.5 N 이상이 연속</td></tr>
+        <tr><th>S4 회수</th><td>0.5초</td><td>기구가 접촉면에서 떨어짐</td><td>0.2 N 이하로 복귀</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="body">
+    <h3>Verifier 판정 기준</h3>
+    <p>판정은 영상을 보며 하고, 힘 그래프는 참고로만 봅니다. 기준을 문서로 고정하지 않으면 라벨이 사람마다 달라져 학습에 쓸 수 없습니다. 아래 기준은 팬텀 주입 과제의 예시이고, 과제가 바뀌면 이 표만 고칩니다.</p>
+  </div>
+  <div class="tw">
+    <table class="tbl">
+      <thead><tr><th style="width:90px">라벨</th><th>조건</th></tr></thead>
+      <tbody>
+        <tr><th class="yes">success</th><td>S1~S4를 모두 충족하고, 표시점 2 mm 이내 진입 · 목표 깊이 도달 · 누출이나 이탈이 없음</td></tr>
+        <tr><th class="no">fail</th><td>위 중 하나라도 미충족. 접촉이 0.8초 미만이거나, 두 번 찌르거나, 팬텀 밖으로 샜을 때</td></tr>
+        <tr><th class="mid">unlabeled</th><td>영상이 가려 판정할 수 없음. 학습에서 제외</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="body">
+    <p>판정자 이름과 기준 버전을 <code>meta.json</code>의 <code>labels</code>에 남깁니다. 에피소드가 30개를 넘어가면 20%를 다른 사람이 다시 판정해 일치율을 확인합니다. 일치율이 80% 아래면 기준 문장이 모호한 것이므로 표를 고쳐 씁니다.</p>
+  </div>
+
+  <div class="body">
+    <h3>촬영 프로토콜</h3>
+    <ol class="steps">
+      <li><span class="st">카메라를 손 옆에 둡니다</span><div class="sd">손끝과 팬텀이 같은 화면에 들어오게 하고, 렌즈 높이를 접촉면과 비슷하게 맞춥니다. 위에서 찍으면 바늘 각도가 왜곡됩니다.</div></li>
+      <li><span class="st">팬텀을 고정합니다</span><div class="sd">테이프나 클램프로 팬텀이 움직이지 않게 합니다. 팬텀이 밀리면 힘의 일부가 이동에 쓰여 압력이 작게 찍힙니다.</div></li>
+      <li><span class="st">조건을 3개로 나눕니다</span><div class="sd">살짝 / 보통 / 세게. 각 조건 10회, 총 30 에피소드가 한 세션입니다. 조건 순서는 무작위로 섞습니다.</div></li>
+      <li><span class="st">세션 시작과 끝에 표시를 남깁니다</span><div class="sd">첫 에피소드 전에 빈 공간을 3초 찍고, 마지막에 같은 조건으로 한 번 더 찍습니다. 나중에 드리프트를 확인하는 기준이 됩니다.</div></li>
+      <li><span class="st">같은 사람이 두 번, 다른 사람이 한 번</span><div class="sd">본인 30개, 동기 30개를 같은 순서로 모읍니다. 숙련자 섭외가 안 되면 “본인 vs 다른 사람”으로 시작하고, 의원 실습에서 원장님 데이터를 받을 때 같은 프로토콜을 씁니다.</div></li>
+      <li><span class="st">파일명과 폴더를 그대로 둡니다</span><div class="sd"><code>session_YYYYmmdd_HHMMSS</code> 이름을 바꾸지 않습니다. meta.json의 session_id와 어긋나면 나중에 추적이 끊깁니다.</div></li>
+    </ol>
+  </div>
+
+  <div class="body">
+    <h3>납품 체크리스트</h3>
+    <p>세션을 넘기기 전에 <code>qc.py</code> 결과와 육안 확인을 함께 봅니다. qc가 잡지 못하는 것은 영상 품질입니다.</p>
+  </div>
+  <div class="tw">
+    <table class="tbl">
+      <thead><tr><th style="width:34px"></th><th style="width:250px">항목</th><th>기준</th></tr></thead>
+      <tbody>
+        <tr><td>□</td><td>qc.py FAIL 0</td><td>13개 항목 중 FAIL 없음, WARN은 사유 기록</td></tr>
+        <tr><td>□</td><td>에피소드 라벨</td><td>모든 에피소드에 success/fail, unlabeled는 사유</td></tr>
+        <tr><td>□</td><td>영상 가림</td><td>손끝·접촉부가 30% 이상 가려진 에피소드 없음</td></tr>
+        <tr><td>□</td><td>영점·포화</td><td>시작 raw 0~60, 포화 1% 이하</td></tr>
+        <tr><td>□</td><td>메타</td><td>task·subject·operator·calibration 값 채워짐</td></tr>
+        <tr><td>□</td><td>백업</td><td>세션 폴더를 외장 드라이브 1곳에 복사</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="body">
+    <h3>데이터 카드 예시</h3>
+    <p>거래처·교수님께 폴더를 넘길 때 meta.json에서 아래 항목만 뽑아 한 장으로 보냅니다. 수치를 과장하지 않고 측정 조건과 한계를 함께 적는 것이 신뢰를 만듭니다.</p>
+  </div>
+  <div class="code">
+    <div class="code-top"><span class="code-name">data_card.md</span><button class="copy" data-copy="card" type="button">복사</button></div>
+    <pre id="card"># 촉각 데이터 카드 — session_20261205_101500
+
+- 과제: 팬텀 주입 (phantom_injection), 3조건 × 10회
+- 대상: S01 (본인), 판정자: GY, 기준 v0.1
+- 장비: ESP32 DevKitC + FSR402(10 kΩ) + MPU6050, 웹캠 1280×720
+- 샘플링: 압력·IMU 100 Hz (실측 100.0 Hz), 영상 30 fps
+- 동기화: 단일 PC 클록, 지연 p95 0.1 ms, 드롭 0
+- 캘리브레이션: 저울 5점, R² 0.9998, 유효 0~4.9 N
+- 라벨: success 24 / fail 6, 기준 문서 §06-2
+- 한계: FSR402 상대 측정(±5~25%), 팬텀 전용, 환자 데이터 아님
+- 파일: video.mp4, sensor.csv, frames.csv, episodes.csv, meta.json</pre>
+  </div>
+</section>
+
+<!-- ================================================================== 07 -->
+<section class="sec" id="s07">
+  <div class="sec-head"><span class="sec-no">07 — Roadmap</span></div>
+  <h2>v0.2(병원 투입용) 확장 로드맵</h2>
+  <p class="sec-sub">v0.1은 팬텀에서 손 기술이 숫자로 갈리는지 확인하는 장비입니다. 의원에 들어가려면 무선·멸균·절대 힘·다중 시점이 필요하고, 그때는 엔지니어가 붙어야 합니다. 무엇을 넘겨줄지 미리 정리해 둡니다.</p>
+
+  <div class="tw">
+    <table class="tbl stack">
+      <caption>표 7-1. v0.1과 v0.2의 차이</caption>
+      <thead><tr><th style="width:110px">항목</th><th>v0.1 (지금)</th><th>v0.2 (병원 투입)</th></tr></thead>
+      <tbody>
+        <tr><th>연결</th><td data-l="v0.1">USB 유선, 노트북</td><td data-l="v0.2">BLE 5 또는 Wi-Fi, 배터리 8시간</td></tr>
+        <tr><th>센서</th><td data-l="v0.1">FSR402 1채널, 상대값</td><td data-l="v0.2">초박형 스트레인게이지 어레이 2~4채널 + 로드셀(선택), 절대 N</td></tr>
+        <tr><th>멸균</th><td data-l="v0.1">연습용 속장갑, 팬텀 전용</td><td data-l="v0.2">일회용 멸균 파우치·커버, 케이블 전체 슬리브</td></tr>
+        <tr><th>IMU</th><td data-l="v0.1">MPU6050 100 Hz, 유선</td><td data-l="v0.2">6축 200 Hz, 보드 일체형 클립</td></tr>
+        <tr><th>카메라</th><td data-l="v0.1">웹캠 1대 30 fps</td><td data-l="v0.2">2대(손·기구), 하드웨어 트리거 또는 클랩 동기</td></tr>
+        <tr><th>무게</th><td data-l="v0.1">보드 10 g + 밴드, 팔뚝 거치</td><td data-l="v0.2">손등 25 g 이하 일체형</td></tr>
+        <tr><th>동기화</th><td data-l="v0.1">PC 단일 클록, p95 10 ms</td><td data-l="v0.2">기기 타임스탬프 + 영상 클랩 보정, ±5 ms</td></tr>
+        <tr><th>비용</th><td data-l="v0.1">4~5만 원</td><td data-l="v0.2">부품 20~40만 원 + 금형·가공 (추정)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="body">
+    <h3>엔지니어 인계 스펙</h3>
+    <p>v0.1 데이터를 들고 “이걸 이렇게 만들어 달라”고 넘길 때 필요한 최소 문서입니다. 이 표가 채워지면 외주 견적을 받을 수 있습니다.</p>
+  </div>
+  <div class="tw">
+    <table class="tbl">
+      <thead><tr><th style="width:100px">영역</th><th style="width:210px">요구사항</th><th>값·조건</th></tr></thead>
+      <tbody>
+        <tr><th>전기</th><td>샘플링</td><td>압력·IMU 100 Hz ±1%, 드롭 0.1% 이하</td></tr>
+        <tr><th></th><td>분해능</td><td>힘 0.05 N 이하 (0~20 N 구간), 각도 0.1°</td></tr>
+        <tr><th></th><td>무선 지연</td><td>센서→PC 50 ms 이하, 타임스탬프 1 ms 정밀도</td></tr>
+        <tr><th></th><td>배터리</td><td>연속 8시간, 충전 2시간, 사용 중 교체 가능</td></tr>
+        <tr><th>기계</th><td>무게·두께</td><td>손등 장착부 25 g 이하, 손끝 센서 1 mm 이하</td></tr>
+        <tr><th></th><td>고정</td><td>3D 프린팅 클립 + 벨크로, 30분 착용 시 미끄러짐 2 mm 이하</td></tr>
+        <tr><th></th><td>멸균</td><td>센서부 일회용 커버 또는 파우치, 커버 착용 후 감도 변화 10% 이하</td></tr>
+        <tr><th>소프트웨어</th><td>스키마</td><td>v0.1의 sensor.csv·meta.json 필드 유지, 버전 필드 추가</td></tr>
+        <tr><th></th><td>캘리브레이션</td><td>calibration.json 스키마 유지, 센서 교체 시 재보정 절차 문서화</td></tr>
+        <tr><th></th><td>동기화</td><td>기기 시각과 PC 시각의 오프셋을 세션마다 기록</td></tr>
+        <tr><th>품질·규제</th><td>기준</td><td>qc.py 동등 검사 통과, 라벨 기준 문서 포함</td></tr>
+        <tr><th></th><td>규제</td><td>환자 접촉 전 IRB·감염관리 검토. v0.2까지는 팬텀·지인 데이터만</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="body">
+    <h3>개발 순서와 게이트</h3>
+    <ol class="steps">
+      <li><span class="st">1월 · v0.1로 팬텀 데이터 100 에피소드</span><div class="sd">본인·동기 각 30~50개, 3조건. 목표는 “숙련도가 힘 곡선에서 갈린다”는 그래프 한 장입니다. 이 그래프가 다음 투자·협업의 근거가 됩니다.</div></li>
+      <li><span class="st">2월 · 의원 3곳 인터뷰</span><div class="sd">원장님께 v0.1 그래프를 보여 주고 (1) 이런 데이터를 교육에 쓸지 (2) 어느 손기술을 가장 알고 싶은지 (3) 데이터 재사용 조건을 묻습니다. 세 곳 중 두 곳이 “사겠다”고 답하면 v0.2로 갑니다.</div></li>
+      <li><span class="st">3~4월 · v0.2 무선·멸균 프로토타입</span><div class="sd">엔지니어 1명과 위 스펙으로 제작. 센서는 초박형 스트레인게이지 또는 로드셀로 바꿔 절대 N을 확보합니다. 무선 지연·배터리·멸균 커버 감도 변화 세 가지를 먼저 검증합니다.</div></li>
+      <li><span class="st">5월 · 파일럿 2곳</span><div class="sd">원장님 2명의 시술을 20 에피소드씩 기록. 이때부터 개인정보·촬영 동의·데이터 사용 범위 문서가 필요합니다.</div></li>
+    </ol>
+  </div>
+
+  <div class="note">
+    <span>v0.2에서 사면 안 되는 것</span>
+    <p>무선을 먼저 사지 않습니다. 케이블 불편은 v0.1 팬텀 실험에서 문제가 되지 않고, 무선은 배터리·지연·동기화를 한꺼번에 어렵게 만듭니다. 데이터의 가치가 확인된 뒤에 무선으로 갑니다. 손끝 센서를 상용 제품으로 사는 것도 같은 이유로 v0.3 이후입니다<sup><a class="ref" href="#r27">[27]</a></sup>.</p>
+  </div>
+</section>
+
+<!-- ================================================================== refs -->
+<section class="sec" id="refs">
+  <div class="sec-head"><span class="sec-no">Appendix A — References</span></div>
+  <h2>참고문헌</h2>
+  <p class="sec-sub">본문의 근거 번호입니다. 학술논문·제조사 문서·제품 스펙·공식 문서를 구분해 표시했습니다. 링크는 2026-12-05에 확인했습니다.</p>
+
+  <p class="grp">방향 A — 손끝·장갑 압력 센서</p>
+  <ol class="refs">
+    <li id="r1"><span class="rn">[1]</span> <span class="au">Interlink Electronics.</span> <span class="ti">FSR Integration Guide.</span> <span class="ve">제조사 기술문서.</span> <span class="tag">datasheet</span> <a href="https://static.cytron.io/download/usr_attachment/FSR%20Integration%20Guide.pdf" target="_blank" rel="noopener">PDF</a></li>
+    <li id="r2"><span class="rn">[2]</span> <span class="au">Paredes-Madrid, L.; Emmi, L.; Garcia, E.; Gonzalez de Santos, P.</span> <span class="ti">Detailed Study of Amplitude Nonlinearity in Piezoresistive Force Sensors.</span> <span class="ve">Sensors, 2011.</span> <span class="tag">paper</span> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3231496/" target="_blank" rel="noopener">PMC3231496</a></li>
+    <li id="r3"><span class="rn">[3]</span> <span class="au">Paredes-Madrid, L.; Matute, A.; Cruz-Pacheco, A.F.; Parra Vargas, C.A.; Gutiérrez Velásquez, E.I.</span> <span class="ti">Experimental characterization, modeling and compensation of hysteresis in force sensing resistors.</span> <span class="ve">DYNA 85(205), 2018.</span> <span class="tag">paper</span> <a href="https://doi.org/10.15446/dyna.v85n205.66432" target="_blank" rel="noopener">doi</a></li>
+    <li id="r4"><span class="rn">[4]</span> <span class="au">Schofield, J.S.; Evans, K.R.; Hebert, J.S.; Marasco, P.D.; Carey, J.P.</span> <span class="ti">The Effect of Biomechanical Variables on Force Sensitive Resistor Error: Implications for Calibration and Improved Accuracy.</span> <span class="ve">2016.</span> <span class="tag">paper</span> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5903557/" target="_blank" rel="noopener">PMC5903557</a></li>
+    <li id="r19"><span class="rn">[19]</span> <span class="au">Layard Horsfall, H.; Salvadores Fernandez, C.; Bagchi, B.; Datta, P.; Gupta, P. et al.</span> <span class="ti">A Sensorised Surgical Glove to Analyze Forces During Neurosurgery.</span> <span class="ve">2022.</span> <span class="tag">paper</span> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10508368/" target="_blank" rel="noopener">PMC10508368</a></li>
+    <li id="r20"><span class="rn">[20]</span> <span class="au">Saggio, G.; Quitadamo, L.R.; Riillo, F.; Di Lorenzo, N.; Gaspari, A.L.</span> <span class="ti">Sensory-Glove-Based Open Surgery Skill Evaluation.</span> <span class="ve">IEEE Transactions on Human-Machine Systems, 2018.</span> <span class="tag">paper</span> <a href="https://doi.org/10.1109/THMS.2017.2776603" target="_blank" rel="noopener">doi</a></li>
+    <li id="r22"><span class="rn">[22]</span> <span class="au">Saggio, G.; Lazzaro, A.; Sbernini, L.; Carrano, F.M.; Passi, D.; Corona, A. et al.</span> <span class="ti">Objective Surgical Skill Assessment: An Initial Experience by Means of a Sensory Glove Paving the Way to Open Surgery Simulation?</span> <span class="ve">Journal of Surgical Education, 2015.</span> <span class="tag">paper</span> <a href="https://doi.org/10.1016/j.jsurg.2015.04.023" target="_blank" rel="noopener">doi</a></li>
+    <li id="r27"><span class="rn">[27]</span> <span class="au">Ilic, A.; Schuchert, R.; Jiang, Y.; Holz, C.</span> <span class="ti">Tactus: Tactile &amp; Pose Sensing Glove for Natural Dexterity Data Collection.</span> <span class="ve">arXiv:2610.39076, 2026.</span> <span class="tag">preprint</span> <a href="https://arxiv.org/abs/2610.39076" target="_blank" rel="noopener">arXiv</a></li>
+  </ol>
+
+  <p class="grp">방향 B — 기구 직결 힘/토크</p>
+  <ol class="refs" start="9">
+    <li id="r5"><span class="rn">[5]</span> <span class="au">Puangmali, P.; Althoefer, K.; Seneviratne, L.D.; Murphy, D.; Dasgupta, P.</span> <span class="ti">State-of-the-Art in Force and Tactile Sensing for Minimally Invasive Surgery.</span> <span class="ve">IEEE Sensors Journal 8(4):371–380, 2008.</span> <span class="tag">review</span> <a href="https://doi.org/10.1109/JSEN.2008.917481" target="_blank" rel="noopener">doi</a></li>
+    <li id="r6"><span class="rn">[6]</span> <span class="au">Konstantinova, J.; Jiang, A.; Althoefer, K.; Dasgupta, P.; Nanayakkara, T.</span> <span class="ti">Implementation of Tactile Sensing for Palpation in Robot-Assisted Minimally Invasive Surgery: A Review.</span> <span class="ve">IEEE Sensors Journal, 2014.</span> <span class="tag">review</span> <a href="https://doi.org/10.1109/JSEN.2014.2325794" target="_blank" rel="noopener">doi</a></li>
+    <li id="r7"><span class="rn">[7]</span> <span class="au">Othman, W.; Lai, Z.-H.A.; Abril, C.; Barajas-Gamboa, J.S.; Corcelles, R.; Kroh, M.; Qasaimeh, M.A.</span> <span class="ti">Tactile Sensing for Minimally Invasive Surgery: Conventional Methods and Potential Emerging Tactile Technologies.</span> <span class="ve">Frontiers, 2022.</span> <span class="tag">review</span> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8777132/" target="_blank" rel="noopener">PMC8777132</a></li>
+    <li id="r21"><span class="rn">[21]</span> <span class="au">Mo, Z.; Xu, W.; Broderick, N.G.R.</span> <span class="ti">Capability Characterization via Ex-vivo Experiments of a Fiber Optical Tip Force Sensing Needle for Tissue Identification.</span> <span class="ve">IEEE Sensors Journal, 2017.</span> <span class="tag">paper</span> <a href="https://doi.org/10.1109/JSEN.2017.2778769" target="_blank" rel="noopener">doi</a></li>
+    <li id="r23"><span class="rn">[23]</span> <span class="au">ATI Industrial Automation.</span> <span class="ti">F/T Sensor: Nano17 — specifications (0.0125 N, 40 kHz, 17 mm, 9 g).</span> <span class="ve">제품 스펙.</span> <span class="tag">spec</span> <a href="https://www.ati-ia.com/products/ft/ft_models.aspx?id=Nano17" target="_blank" rel="noopener">ati-ia.com</a></li>
+  </ol>
+
+  <p class="grp">방향 C — 비전 기반 촉각</p>
+  <ol class="refs" start="14">
+    <li id="r8"><span class="rn">[8]</span> <span class="au">Yuan, W.; Dong, S.; Adelson, E.H.</span> <span class="ti">GelSight: High-Resolution Robot Tactile Sensors for Estimating Geometry and Force.</span> <span class="ve">Sensors 17(12):2762, 2017.</span> <span class="tag">paper</span> <a href="https://doi.org/10.3390/s17122762" target="_blank" rel="noopener">doi</a></li>
+    <li id="r9"><span class="rn">[9]</span> <span class="au">Dong, S.; Yuan, W.; Adelson, E.</span> <span class="ti">Improved GelSight Tactile Sensor for Measuring Geometry and Slip.</span> <span class="ve">arXiv:1708.00922, 2017.</span> <span class="tag">preprint</span> <a href="https://arxiv.org/abs/1708.00922" target="_blank" rel="noopener">arXiv</a></li>
+    <li id="r10"><span class="rn">[10]</span> <span class="au">Lambeta, M.; Chou, P.-W.; Tian, S.; Yang, B. et al.</span> <span class="ti">DIGIT: A Novel Design for a Low-Cost Compact High-Resolution Tactile Sensor with Application to In-Hand Manipulation.</span> <span class="ve">IEEE RA-L 5(3):3838–3845, 2020.</span> <span class="tag">paper</span> <a href="https://doi.org/10.1109/LRA.2020.2977257" target="_blank" rel="noopener">doi</a></li>
+    <li id="r11"><span class="rn">[11]</span> <span class="au">Ward-Cherrier, B.; Pestell, N.; Cramphorn, L.; Winstone, B.; Giannaccini, M.E.; Rossiter, J.; Lepora, N.F.</span> <span class="ti">The TacTip Family: Soft Optical Tactile Sensors with 3D-Printed Biomimetic Morphologies.</span> <span class="ve">Soft Robotics 5(2):216–227, 2018.</span> <span class="tag">paper</span> <a href="https://doi.org/10.1089/soro.2017.0052" target="_blank" rel="noopener">doi</a></li>
+  </ol>
+
+  <p class="grp">방향 D — 표준 포맷·동기화 파이프라인</p>
+  <ol class="refs" start="18">
+    <li id="r12"><span class="rn">[12]</span> <span class="au">Zhao, T.Z.; Kumar, V.; Levine, S.; Finn, C.</span> <span class="ti">Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware.</span> <span class="ve">RSS 2023.</span> <span class="tag">paper</span> <a href="https://doi.org/10.15607/RSS.2023.XIX.016" target="_blank" rel="noopener">doi</a></li>
+    <li id="r13"><span class="rn">[13]</span> <span class="au">Chi, C.; Xu, Z.; Pan, C.; Cousineau, E.; Burchfiel, B.; Feng, S.; Tedrake, R.; Song, S.</span> <span class="ti">Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots.</span> <span class="ve">RSS 2024.</span> <span class="tag">paper</span> <a href="https://doi.org/10.15607/RSS.2024.XX.045" target="_blank" rel="noopener">doi</a></li>
+    <li id="r14"><span class="rn">[14]</span> <span class="au">Cadene, R.; Alibert, S.; Capuano, F. et al.</span> <span class="ti">LeRobot: An Open-Source Library for End-to-End Robot Learning.</span> <span class="ve">ICLR 2026; arXiv:2602.22818.</span> <span class="tag">paper</span> <a href="https://arxiv.org/abs/2602.22818" target="_blank" rel="noopener">arXiv</a></li>
+    <li id="r15"><span class="rn">[15]</span> <span class="au">Hugging Face.</span> <span class="ti">LeRobotDataset v3.0 — Parquet + MP4 + metadata.</span> <span class="ve">공식 문서.</span> <span class="tag">docs</span> <a href="https://huggingface.co/docs/lerobot/lerobot-dataset-v3" target="_blank" rel="noopener">docs</a></li>
+    <li id="r16"><span class="rn">[16]</span> <span class="au">Open X-Embodiment Collaboration.</span> <span class="ti">Open X-Embodiment: Robotic Learning Datasets and RT-X Models.</span> <span class="ve">arXiv:2310.08864, 2023.</span> <span class="tag">paper</span> <a href="https://arxiv.org/abs/2310.08864" target="_blank" rel="noopener">arXiv</a></li>
+  </ol>
+
+  <p class="grp">임상 근거 — 술기 숙련도와 힘</p>
+  <ol class="refs" start="23">
+    <li id="r17"><span class="rn">[17]</span> <span class="au">Horeman, T.; Rodrigues, S.P.; Jansen, F.W.; Dankelman, J.; van den Dobbelsteen, J.J.</span> <span class="ti">Force measurement platform for training and assessment of laparoscopic skills.</span> <span class="ve">Surgical Endoscopy, 2010.</span> <span class="tag">paper</span> <a href="https://doi.org/10.1007/s00464-010-1096-9" target="_blank" rel="noopener">doi</a></li>
+    <li id="r18"><span class="rn">[18]</span> <span class="au">Horeman, T.; Rodrigues, S.P.; Jansen, F.W.; Dankelman, J.; van den Dobbelsteen, J.J.</span> <span class="ti">Force Parameters for Skills Assessment in Laparoscopy.</span> <span class="ve">IEEE Transactions on Haptics, 2011.</span> <span class="tag">paper</span> <a href="https://doi.org/10.1109/TOH.2011.60" target="_blank" rel="noopener">doi</a></li>
+    <li id="r28"><span class="rn">[28]</span> <span class="au">Wee, J.; Azzie, G.; Drake, J.M.; Gerstle, J.T.</span> <span class="ti">Proof of Concept Study: Investigating Force Metrics of an Intracorporeal Suturing Knot Task.</span> <span class="ve">Journal of Laparoendoscopic &amp; Advanced Surgical Techniques, 2018.</span> <span class="tag">paper</span> <a href="https://doi.org/10.1089/lap.2017.0293" target="_blank" rel="noopener">doi</a></li>
+    <li id="r24"><span class="rn">[24]</span> <span class="au">Pluda, S.; Salvagnini, C.; Fontana, A.; Marchetti, A.; Di Lucia, A.</span> <span class="ti">Investigation of Crosslinking Parameters and Characterization of Hyaluronic Acid Dermal Fillers: From Design to Product Performances.</span> <span class="ve">2023.</span> <span class="tag">paper</span> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10530960/" target="_blank" rel="noopener">PMC10530960</a></li>
+    <li id="r25"><span class="rn">[25]</span> <span class="au">Gou, S.; Porcello, A.; Allémann, E.; Salomon, D.; Micheels, P.</span> <span class="ti">Injectable Hyaluronan-Based Thermoresponsive Hydrogels for Dermatological Applications.</span> <span class="ve">2023.</span> <span class="tag">paper</span> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10302034/" target="_blank" rel="noopener">PMC10302034</a></li>
+    <li id="r26"><span class="rn">[26]</span> <span class="au">Frank, K.; Schenck, T.L.; Gavril, D.L.; Swift, A.; Liew, S.; Freytag, D.L. et al.</span> <span class="ti">Influence of Rheological Properties and Needle Size on Extrusion Forces of Hyaluronic Acid Based Soft Tissue Fillers.</span> <span class="ve">Journal of Drugs in Dermatology 20(5), 2021.</span> <span class="tag">paper</span> <a href="https://doi.org/10.36849/JDD.5237" target="_blank" rel="noopener">doi</a></li>
+  </ol>
+</section>
+
+<!-- ================================================================== appendix B -->
+<section class="sec" id="files">
+  <div class="sec-head"><span class="sec-no">Appendix B — Files</span></div>
+  <h2>파일과 명령 요약</h2>
+  <p class="sec-sub">이 매뉴얼에 들어 있는 코드는 저장소 <code>projects/med-physical-ai-demo/manual/code/</code>에 있습니다. 페이지에서 내려받거나 복사해 그대로 쓰면 됩니다.</p>
+
+  <div class="tw">
+    <table class="tbl">
+      <thead><tr><th style="width:250px">파일</th><th style="width:80px">줄 수</th><th>역할</th></tr></thead>
+      <tbody>
+        <tr><td><a href="code/tactile_logger_v0.1.1.ino" download><b>tactile_logger_v0.1.1.ino</b></a></td><td class="n">182</td><td>ESP32 펌웨어. 100 Hz 고정 주기, 8열 CSV, marker</td></tr>
+        <tr><td><a href="code/calibrate.py" download><b>calibrate.py</b></a></td><td class="n">319</td><td>저울 5점 → 멱함수 적합 → calibration.json</td></tr>
+        <tr><td><a href="code/collect.py" download><b>collect.py</b></a></td><td class="n">637</td><td>센서 + 웹캠 동시 수집, 단일 클록, 에피소드·Verifier</td></tr>
+        <tr><td><a href="code/qc.py" download><b>qc.py</b></a></td><td class="n">162</td><td>13항목 품질 검사, qc_report.json</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="code">
+    <div class="code-top"><span class="code-name">전체 명령</span><button class="copy" data-copy="allcmd" type="button">복사</button></div>
+    <pre id="allcmd"># 1. 설치
+pip install pyserial opencv-python numpy
+
+# 2. 캘리브레이션 (센서마다 한 번)
+python calibrate.py --port COM5 --out calibration.json
+
+# 3. 수집
+python collect.py --port COM5 --calib calibration.json \
+  --task phantom_injection --subject S01 --operator GY
+
+# 4. 품질 검사
+python qc.py data/session_20261205_101500
+
+# 연습 (장비 없이)
+python calibrate.py --demo --out calibration.json
+python collect.py --demo --no-preview --calib calibration.json --seconds 8
+python qc.py data/session_*</pre>
+  </div>
+</section>
+
+<footer class="foot">
+  <p>의료 촉각 데이터 v0.1 구현 매뉴얼 · 2026-12-05 · 내부 열람용(noindex, nofollow). 이 페이지는 어떤 공개 페이지에서도 링크하지 않습니다.</p>
+  <p>문헌 링크는 2026-12-05에 확인했고, 가격·재고는 주문 시점에 달라질 수 있습니다. 소프트웨어는 합성 데이터로 전 구간 실행 검증했으며, 실물 보드 조립과 펌웨어 컴파일은 Arduino IDE에서 마지막으로 확인해야 합니다.</p>
+</footer>
+
+</article>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- copy buttons ---------- */
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    ta.style.top = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  document.querySelectorAll("[data-copy]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var el = document.getElementById(btn.getAttribute("data-copy"));
+      if (!el) return;
+      var text = (el.textContent || "").replace(/^\n+|\n+$/g, "") + "\n";
+      var done = function () {
+        btn.textContent = "복사됨";
+        btn.classList.add("done");
+        window.setTimeout(function () {
+          btn.textContent = "복사";
+          btn.classList.remove("done");
+        }, 1600);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, function () {
+          fallbackCopy(text); done();
+        });
+      } else {
+        fallbackCopy(text); done();
+      }
+    });
+  });
+
+  /* ---------- active section in toc ---------- */
+  var links = Array.prototype.slice.call(document.querySelectorAll(".toc a"));
+  var map = {};
+  links.forEach(function (a) {
+    var id = (a.getAttribute("href") || "").replace("#", "");
+    if (id) map[id] = a;
+  });
+  var sections = Object.keys(map).map(function (id) {
+    return document.getElementById(id);
+  }).filter(Boolean);
+
+  if ("IntersectionObserver" in window && sections.length) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        links.forEach(function (a) { a.classList.remove("on"); });
+        var a = map[entry.target.id];
+        if (a) a.classList.add("on");
+      });
+    }, { rootMargin: "-15% 0px -70% 0px", threshold: 0 });
+    sections.forEach(function (s) { io.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
