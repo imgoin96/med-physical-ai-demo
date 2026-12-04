@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Founding Engineer / CTO — Medical Physical AI Data Infrastructure</title>
+<title>창업 기술 파트너(CTO) — 의료 피지컬 AI 데이터 인프라</title>
 <meta name="description" content="의료 현장의 조작 신호를 수집하고 표준화해 로봇 학습 데이터로 공급하는 B2B 데이터 인프라. 0→1을 함께 세울 기술 코파운더(CTO)를 찾습니다.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="dark">
@@ -24,7 +24,28 @@
 <meta name="twitter:description" content="임상 현장의 정밀한 술기 데이터를 로봇 학습용 표준 데이터셋으로 구축할 초기 기술 파트너를 찾고 있습니다.">
 <meta name="twitter:image" content="https://imgoin96.github.io/med-physical-ai-demo/join/og-image.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2308090a'/%3E%3Crect x='4.5' y='4.5' width='7' height='7' fill='none' stroke='%234dbfa6' stroke-width='1.2'/%3E%3C/svg%3E">
+<script>
+/* Resolve the display language before first paint: URL ?lang=ko|en first, then the saved choice. */
+(function () {
+  var lang = "ko";
+  try {
+    var p = new URLSearchParams(window.location.search).get("lang");
+    var s = null;
+    try { s = window.localStorage.getItem("mpai-lang"); } catch (e) {}
+    lang = (p === "en" || p === "ko") ? p : (s === "en" || s === "ko" ? s : "ko");
+  } catch (e) {}
+  document.documentElement.lang = lang;
+  document.documentElement.setAttribute("data-lang", lang);
+  if (lang === "en") {
+    document.documentElement.className += " i18n-pending";
+    window.setTimeout(function () { document.documentElement.classList.remove("i18n-pending"); }, 1500);
+  }
+})();
+</script>
 <style>
+/* ---------- language switching ---------- */
+html.i18n-pending body{opacity:0}
+
 /* ==========================================================================
    Founding Engineer page — flat slate, hairlines, mono labels.
    No gradients, no decorative bars, no card stacks.
@@ -125,8 +146,25 @@ svg{display:block}
 .site-nav a:hover{color:var(--text)}
 .site-nav a[aria-current="true"]{color:var(--text);border-bottom-color:var(--accent)}
 .head-cta{display:inline-flex;align-items:center;gap:7px}
+.head-right{display:flex;align-items:center;gap:10px;flex:none}
+.lang-switch{
+  display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:2px;
+  overflow:hidden;background:rgba(255,255,255,.02)
+}
+.lang-btn{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;line-height:1;
+  padding:7px 9px;color:var(--text-3);transition:color .18s ease,background .18s ease
+}
+.lang-btn+.lang-btn{border-left:1px solid var(--line)}
+.lang-btn:hover{color:var(--text)}
+.lang-btn[aria-pressed="true"]{color:var(--ink);background:var(--white)}
+.lang-btn:focus-visible{outline-offset:-3px}
 @media (max-width:900px){
   .site-nav{display:none}
+}
+@media (max-width:560px){
+  .head-cta{display:none}
+  .lang-btn{padding:8px 8px}
 }
 
 /* ---------- buttons ---------- */
@@ -492,23 +530,29 @@ h2{
 </style>
 </head>
 <body>
-<a class="skip" href="#main">본문으로 건너뛰기</a>
+<a class="skip" href="#main" data-en="Skip to content">본문으로 건너뛰기</a>
 
 <header class="site-head" id="site-head">
   <div class="wrap head-inner">
-    <a class="brand" href="#top" aria-label="페이지 처음으로">
+    <a class="brand" href="#top" aria-label="페이지 처음으로" data-en-aria="Back to top of page">
       <span class="brand-mark" aria-hidden="true"></span>
       <span class="brand-name">Medical Physical AI</span>
       <span class="brand-tag" aria-hidden="true">Founding Engineer</span>
     </a>
-    <nav class="site-nav" aria-label="섹션 이동">
+    <nav class="site-nav" aria-label="섹션 이동" data-en-aria="Sections">
       <a href="#why">Why Now</a>
       <a href="#founder">Founder</a>
       <a href="#sprint">Initial Sprint</a>
       <a href="#preview">Concept Demo</a>
       <a href="#contact">Contact</a>
     </nav>
-    <a class="btn btn-primary btn-sm head-cta" href="https://open.kakao.com/o/sskYeyxh" target="_blank" rel="noopener noreferrer">커피챗 신청 <span class="arw" aria-hidden="true">↗</span></a>
+    <div class="head-right">
+      <div class="lang-switch" role="group" aria-label="언어 선택" data-en-aria="Language">
+        <button type="button" class="lang-btn" data-set-lang="ko" aria-pressed="true" lang="ko">KR</button>
+        <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false" lang="en">EN</button>
+      </div>
+      <a class="btn btn-primary btn-sm head-cta" href="https://open.kakao.com/o/sskYeyxh" target="_blank" rel="noopener noreferrer" data-en-html="Coffee chat <span class=&quot;arw&quot; aria-hidden=&quot;true&quot;>↗</span>">커피챗 신청 <span class="arw" aria-hidden="true">↗</span></a>
+    </div>
   </div>
 </header>
 
@@ -527,41 +571,41 @@ h2{
             <span class="live"><span class="live-dot" aria-hidden="true"></span>Founding Engineer · CTO</span>
           </p>
 
-          <h1 id="hero-title">
+          <h1 id="hero-title" data-en-html="Every movement in a hospital,<br><span class=&quot;dim&quot;>captured as learnable data.</span>">
             병원 전체의 움직임을<br>
             <span class="dim">학습 가능한 데이터로.</span>
           </h1>
 
-          <p class="lead">
+          <p class="lead" data-en-html="A <strong>B2B data infrastructure for medical physical AI</strong>, started by a founder who works in clinical settings. We turn the work people do by hand, from data for surgical assist robots to treatment and support tasks across the hospital, into a form a machine can learn from. Small wearable sensors and video streams are captured on a single time axis and delivered as standard data a robot can actually train on.">
             의료 현장을 아는 창업자가 시작한 <strong>의료 피지컬 AI 데이터 B2B 인프라</strong>입니다.
             수술 보조 로봇에 쓰일 데이터부터 병원의 처치와 보조 업무까지 사람이 손으로 하는 일을
             학습 가능한 형태로 바꿉니다. 소형 웨어러블 센서와 영상 스트림을 한 시간축에 묶어
             로봇이 실제로 학습할 수 있는 표준 데이터로 공급합니다.
           </p>
 
-          <p class="kicker-line">이제 모형 위에서 첫 수집을 시작하는 단계입니다. 0→1을 함께 세우고 시장을 열어갈 기술 코파운더를 찾고 있습니다.</p>
+          <p class="kicker-line" data-en-html="We are at the first collection on training models. I am looking for a technical co-founder to build from zero and open the market with me.">이제 모형 위에서 첫 수집을 시작하는 단계입니다. 0→1을 함께 세우고 시장을 열어갈 기술 코파운더를 찾고 있습니다.</p>
 
           <div class="hero-actions">
-            <a class="btn btn-primary" href="https://open.kakao.com/o/sskYeyxh" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn-primary" href="https://open.kakao.com/o/sskYeyxh" target="_blank" rel="noopener noreferrer" data-en-html="Request a coffee chat on KakaoTalk <span class=&quot;arw&quot; aria-hidden=&quot;true&quot;>↗</span>">
               오픈카톡으로 커피챗 신청 <span class="arw" aria-hidden="true">↗</span>
             </a>
-            <a class="btn" href="../#viewer">
+            <a class="btn" href="../#viewer" data-en-html="Open the concept demo viewer <span class=&quot;arw&quot; aria-hidden=&quot;true&quot;>→</span>">
               참고용 데모 뷰어 보기 <span class="arw" aria-hidden="true">→</span>
             </a>
           </div>
         </div>
 
-        <aside class="spec reveal" aria-label="시스템 요약">
+        <aside class="spec reveal" aria-label="시스템 요약" data-en-aria="System summary">
           <div class="spec-head">
             <span>System summary</span>
             <span aria-hidden="true">v0.1</span>
           </div>
           <dl class="spec-list">
-            <div class="spec-row"><dt>Input</dt><dd>소형 웨어러블 센서 · 영상 스트림</dd></div>
-            <div class="spec-row"><dt>Sync</dt><dd>단일 시간축 수집 <span class="u">/ 하드웨어 트리거</span></dd></div>
-            <div class="spec-row"><dt>Format</dt><dd>LeRobot · HDF5 <span class="u">/ episode 단위</span></dd></div>
-            <div class="spec-row"><dt>Sim</dt><dd>Isaac Sim 재현 · 검증</dd></div>
-            <div class="spec-row"><dt>Model</dt><dd>B2B 데이터 인프라 <span class="u">/ 비독점 1→N</span></dd></div>
+            <div class="spec-row"><dt>Input</dt><dd data-en-html="Small wearable sensors · video streams">소형 웨어러블 센서 · 영상 스트림</dd></div>
+            <div class="spec-row"><dt>Sync</dt><dd data-en-html="Single time axis <span class=&quot;u&quot;>/ hardware trigger</span>">단일 시간축 수집 <span class="u">/ 하드웨어 트리거</span></dd></div>
+            <div class="spec-row"><dt>Format</dt><dd data-en-html="LeRobot · HDF5 <span class=&quot;u&quot;>/ per episode</span>">LeRobot · HDF5 <span class="u">/ episode 단위</span></dd></div>
+            <div class="spec-row"><dt>Sim</dt><dd data-en-html="Reproduced and verified in Isaac Sim">Isaac Sim 재현 · 검증</dd></div>
+            <div class="spec-row"><dt>Model</dt><dd data-en-html="B2B data infrastructure <span class=&quot;u&quot;>/ non-exclusive 1→N</span>">B2B 데이터 인프라 <span class="u">/ 비독점 1→N</span></dd></div>
             <div class="spec-row"><dt>Open</dt><dd>CTO · Founding Engineer</dd></div>
           </dl>
         </aside>
@@ -569,20 +613,20 @@ h2{
 
       <div class="stats reveal" role="list">
         <div class="stat" role="listitem">
-          <span class="stat-v">특허 등록 1 · 출원 1</span>
-          <span class="stat-k">맞춤형 통계 분석 시스템 <span class="nw">(2023.01 등록)</span><br>블록체인 기반 데이터 분석 시스템 <span class="nw">(출원)</span></span>
+          <span class="stat-v" data-en-html="1 patent granted · 1 filed">특허 등록 1 · 출원 1</span>
+          <span class="stat-k" data-en-html="Custom statistical analysis system <span class=&quot;nw&quot;>(registered Jan 2023)</span><br>Blockchain-based data analysis system <span class=&quot;nw&quot;>(filed)</span>">맞춤형 통계 분석 시스템 <span class="nw">(2023.01 등록)</span><br>블록체인 기반 데이터 분석 시스템 <span class="nw">(출원)</span></span>
         </div>
         <div class="stat" role="listitem">
-          <span class="stat-v">2,000만+</span>
-          <span class="stat-k">대학생 채널 누적 조회<br>(SNS 직접 운영)</span>
+          <span class="stat-v" data-en-html="20M+">2,000만+</span>
+          <span class="stat-k" data-en-html="Cumulative views on university-student channels<br>(SNS run in-house)">대학생 채널 누적 조회<br>(SNS 직접 운영)</span>
         </div>
         <div class="stat" role="listitem">
-          <span class="stat-v">수백 건</span>
-          <span class="stat-k">병·의원 B2B 캠페인<br>수주·운영</span>
+          <span class="stat-v" data-en-html="Hundreds">수백 건</span>
+          <span class="stat-k" data-en-html="B2B campaigns for clinics and hospitals<br>sold and delivered">병·의원 B2B 캠페인<br>수주·운영</span>
         </div>
         <div class="stat" role="listitem">
-          <span class="stat-v">운영 중</span>
-          <span class="stat-k">국시 술기 연습실 예약 시스템<br>직접 구축·배포</span>
+          <span class="stat-v" data-en-html="Live">운영 중</span>
+          <span class="stat-k" data-en-html="Skills practice room booking system for the Korean medical licensing exam<br>built and deployed in-house">국시 술기 연습실 예약 시스템<br>직접 구축·배포</span>
         </div>
       </div>
     </div>
@@ -593,23 +637,23 @@ h2{
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="sec-idx">01 / Why now</span>
-        <span class="sec-note">데이터가 먼저 쌓여야 로봇이 들어옵니다</span>
+        <span class="sec-note" data-en="Robots arrive only after the data is there">데이터가 먼저 쌓여야 로봇이 들어옵니다</span>
       </div>
 
       <div class="why-top reveal">
-        <h2 id="why-title">로봇은 병원 문턱까지 왔습니다.<br>아직 현장의 물리 데이터가 쌓이지 않았습니다.</h2>
+        <h2 id="why-title" data-en-html="Robots are at the hospital door.<br>Much of the physical data from the floor is not.">로봇은 병원 문턱까지 왔습니다.<br>아직 현장의 물리 데이터가 쌓이지 않았습니다.</h2>
       </div>
 
       <div class="why-grid">
         <div class="reveal">
-          <p class="sec-sub">
+          <p class="sec-sub" data-en-html="We structure the work people do by hand into standard data, from procedures practiced on training models to treatment and support tasks across the hospital. We start with the data a single surgical robot needs, and aim at the physical data of the whole hospital. The problem is that this signal is not recorded in documents or video, and when it is recorded it sits scattered <b>without a standard, so it never gets reused</b>.">
             진료·시술용 모형 위에서 하는 술기부터 병원의 처치·보조 업무까지 사람이 손으로 하는 일을
             표준 데이터로 구조화합니다. 수술실 로봇 하나에 들어갈 데이터에서 출발하지만 목표는 병원 전체의
             물리 데이터입니다. 문제는 이 신호가 문서에도 영상에도 남지 않고 남더라도
             <b>표준 없이 흩어져 다시 쓰이지 못한다는 점</b>입니다.
           </p>
-          <p class="pull">병목은 학습 데이터입니다.<br>세상에 아직 없는 데이터입니다.</p>
-          <p class="sec-sub" style="margin-top:18px">
+          <p class="pull" data-en-html="The bottleneck is training data.<br>Data that does not exist yet.">병목은 학습 데이터입니다.<br>세상에 아직 없는 데이터입니다.</p>
+          <p class="sec-sub" style="margin-top:18px" data-en-html="That is why the team holding the data takes this market, ahead of model performance. We are building the first collection pipeline now.">
             그래서 이 시장은 모델 성능보다 데이터를 먼저 쥔 팀이 가져갑니다.
             우리는 그 첫 수집 파이프라인을 지금 만들고 있습니다.
           </p>
@@ -620,22 +664,22 @@ h2{
             <div class="why-item">
               <span class="n">a.</span>
               <div>
-                <h3>하드웨어는 이미 상용화 단계</h3>
-                <p>로봇·의료기기 기업이 학습용 실데이터를 찾기 시작했습니다. 아직 공급하는 곳이 거의 없습니다.</p>
+                <h3 data-en="The hardware is already commercial">하드웨어는 이미 상용화 단계</h3>
+                <p data-en="Robot and medical device companies have started looking for real data to train on. Almost no one supplies it yet.">로봇·의료기기 기업이 학습용 실데이터를 찾기 시작했습니다. 아직 공급하는 곳이 거의 없습니다.</p>
               </div>
             </div>
             <div class="why-item">
               <span class="n">b.</span>
               <div>
-                <h3>표준은 아직 굳지 않음</h3>
-                <p>LeRobot·Isaac Sim 같은 오픈 표준이 자리를 잡아 작은 팀도 포맷을 맞춰 공급할 수 있습니다.</p>
+                <h3 data-en="The standard is not settled">표준은 아직 굳지 않음</h3>
+                <p data-en="Open standards such as LeRobot and Isaac Sim are in place, so a small team can supply data in the right format.">LeRobot·Isaac Sim 같은 오픈 표준이 자리를 잡아 작은 팀도 포맷을 맞춰 공급할 수 있습니다.</p>
               </div>
             </div>
             <div class="why-item">
               <span class="n">c.</span>
               <div>
-                <h3>검증은 모형에서 하고 확장은 병원에서</h3>
-                <p>환자가 직접 닿지 않는 모형 구간과 실제 진료 구간이 나뉘어 있습니다. 앞 구간에서 수집 규칙과 포맷을 먼저 세우고 뒤 구간에서 규모를 키웁니다.</p>
+                <h3 data-en="Verify on training models, scale in hospitals">검증은 모형에서 하고 확장은 병원에서</h3>
+                <p data-en="Training models are a stage where no patient is involved, and the clinical stage is separate. We set the collection rules and format in the first stage and scale in the second.">환자가 직접 닿지 않는 모형 구간과 실제 진료 구간이 나뉘어 있습니다. 앞 구간에서 수집 규칙과 포맷을 먼저 세우고 뒤 구간에서 규모를 키웁니다.</p>
               </div>
             </div>
           </div>
@@ -645,103 +689,103 @@ h2{
       <!-- demand -->
       <div class="demand reveal">
         <div class="demand-head">
-          <p class="demand-kicker"><b>Demand</b> <span class="sep">/</span> 누가 왜 사는가</p>
-          <h3>수요는 이미 세 곳에서 확인됩니다</h3>
+          <p class="demand-kicker" data-en-html="<b>Demand</b> <span class=&quot;sep&quot;>/</span> Who buys, and why"><b>Demand</b> <span class="sep">/</span> 누가 왜 사는가</p>
+          <h3 data-en="Demand shows up in three places already">수요는 이미 세 곳에서 확인됩니다</h3>
         </div>
         <div class="demand-grid">
           <article class="demand-item">
             <span class="demand-n">01</span>
-            <h4>로봇은 상용화 경쟁 중인데 배울 데이터가 없습니다</h4>
-            <p>
+            <h4 data-en="Robots are racing to market without data to learn from">로봇은 상용화 경쟁 중인데 배울 데이터가 없습니다</h4>
+            <p data-en="Humanoid robots, surgical assist robots and VLA (vision-language-action) models are already competing commercially. For these models to generalize in clinical settings they need recordings of work people actually do. Most public robot datasets were collected in labs or generated in simulation, so they do not carry real clinical conditions.">
               휴머노이드·수술 보조 로봇·VLA(시각·언어·행동) 모델은 이미 상용화 경쟁에
               들어갔습니다. 이 모델이 의료 현장에서 일반화되려면 사람이 직접 하는 작업을 기록한
               데이터가 필요합니다. 그런데 공개된 로봇 데이터셋은 대부분 연구실에서 모았거나
               시뮬레이션으로 만든 것이라 현장 조건을 담지 못합니다.
             </p>
             <dl class="demand-meta">
-              <div><dt>수요 주체</dt><dd>로봇 · VLA 모델 기업</dd></div>
-              <div><dt>병목</dt><dd>현장 일반화를 막는 실데이터 부재</dd></div>
+              <div><dt data-en="Who needs it">수요 주체</dt><dd data-en="Robot and VLA model companies">로봇 · VLA 모델 기업</dd></div>
+              <div><dt data-en="Bottleneck">병목</dt><dd data-en="No field data, so no clinical generalization">현장 일반화를 막는 실데이터 부재</dd></div>
             </dl>
           </article>
           <article class="demand-item">
             <span class="demand-n">02</span>
-            <h4>직접 모을 수 없으니 삽니다</h4>
-            <p>
+            <h4 data-en="They cannot collect it themselves, so they buy it">직접 모을 수 없으니 삽니다</h4>
+            <p data-en="Robot and medical device makers and AI model companies have neither access to hospital floors nor the labeling capacity to attach clinical context. They have to bring standardized field data in from outside, and almost no one supplies it. A dataset prepared once can be sold again to many buyers on a non-exclusive basis, which makes the supply side a 1→N business.">
               로봇·의료기기 제조사와 AI 모델 기업에는 병원 현장 접근권도 임상 맥락을 붙이는 라벨링
               역량도 없습니다. 표준화된 현장 데이터를 밖에서 들여와야 하는데 아직 공급하는 곳이
               거의 없습니다. 한 번 정리한 데이터셋은 여러 구매자에게 비독점으로 다시 팔리므로
               공급자 쪽은 1→N 구조가 됩니다.
             </p>
             <dl class="demand-meta">
-              <div><dt>구매 형태</dt><dd>비독점 라이선스</dd></div>
-              <div><dt>우리 자리</dt><dd>표준을 먼저 맞춘 공급자</dd></div>
+              <div><dt data-en="Purchase">구매 형태</dt><dd data-en="Non-exclusive license">비독점 라이선스</dd></div>
+              <div><dt data-en="Our position">우리 자리</dt><dd data-en="The supplier that sets the standard first">표준을 먼저 맞춘 공급자</dd></div>
             </dl>
           </article>
           <article class="demand-item">
             <span class="demand-n">03</span>
-            <h4>모형에서 먼저 시작하고 병원은 그다음입니다</h4>
-            <p>
+            <h4 data-en="Training models first, hospitals next">모형에서 먼저 시작하고 병원은 그다음입니다</h4>
+            <p data-en="On training models the same procedure can be recorded repeatedly without involving patients. Demand for data in skills training and validation comes first, and as the same collection pipeline extends to treatment and support tasks in hospitals, the buying scope grows from training and validation to the hospital ecosystem.">
               모형 위에서는 환자 부담 없이 같은 술기를 반복해서 기록할 수 있습니다. 술기 교육과
               검증에 쓰는 데이터 수요가 먼저 있고 같은 수집 파이프라인이 병원의 처치·보조 업무까지
               이어지면 구매 범위는 교육·검증에서 병원 생태계 전체로 커집니다.
             </p>
             <dl class="demand-meta">
-              <div><dt>단기</dt><dd>술기 교육 · 검증 수요</dd></div>
-              <div><dt>장기</dt><dd>병원 단위 데이터 인프라</dd></div>
+              <div><dt data-en="Near term">단기</dt><dd data-en="Skills training and validation">술기 교육 · 검증 수요</dd></div>
+              <div><dt data-en="Long term">장기</dt><dd data-en="Data infrastructure at hospital scale">병원 단위 데이터 인프라</dd></div>
             </dl>
           </article>
         </div>
-        <p class="demand-foot">시장 규모 추정치는 싣지 않았습니다. 확인 가능한 구매자와 구조만 적었습니다.</p>
+        <p class="demand-foot" data-en="No market size estimate is included. Only buyers we can identify, and the structure of the deal.">시장 규모 추정치는 싣지 않았습니다. 확인 가능한 구매자와 구조만 적었습니다.</p>
       </div>
 
       <!-- two-track -->
       <div class="tracks">
         <div class="track-col reveal">
           <p class="track-kicker"><b>Track A</b> <span class="sep">/</span> Non-clinical pilot</p>
-          <h3>모형 위에서 먼저 검증합니다</h3>
-          <p>
+          <h3 data-en="Validated on training models first">모형 위에서 먼저 검증합니다</h3>
+          <p data-en="Collection starts on training models for treatment and procedures. No patient is involved at this stage, so the capture rig and labeling rules can be refined without privacy or review burden. We are securing and coordinating faculty from several departments for the first model-based pilot.">
             진료·시술용 모형 위에서 수집을 시작합니다. 실제 환자가 닿지 않는 구간이라 개인정보나
             심의 부담 없이 수집기와 라벨 규칙을 먼저 다듬을 수 있습니다. 초기 모형 파일럿에 참여할
             복수 진료과 교수진을 현재 확보·조율 중입니다.
           </p>
           <dl class="track-rows">
-            <div class="track-row"><dt>수집</dt><dd>모형 위 술기 동작 · 영상 스트림</dd></div>
-            <div class="track-row"><dt>검증</dt><dd>복수 진료과 교수진 확보·조율 중</dd></div>
-            <div class="track-row"><dt>속도</dt><dd>몇 주 단위 파일럿</dd></div>
+            <div class="track-row"><dt data-en="Capture">수집</dt><dd data-en="Procedure motion and video on training models">모형 위 술기 동작 · 영상 스트림</dd></div>
+            <div class="track-row"><dt data-en="Validation">검증</dt><dd data-en="Faculty from several departments being secured">복수 진료과 교수진 확보·조율 중</dd></div>
+            <div class="track-row"><dt data-en="Pace">속도</dt><dd data-en="Pilots in weeks">몇 주 단위 파일럿</dd></div>
           </dl>
         </div>
 
         <div class="track-col reveal">
           <p class="track-kicker"><b>Track B</b> <span class="sep">/</span> Global scale</p>
-          <h3>병원 생태계 데이터로 확장합니다</h3>
-          <p>
+          <h3 data-en="Scaling into hospital ecosystem data">병원 생태계 데이터로 확장합니다</h3>
+          <p data-en="Manipulation data from treatment, support and procedures is accumulated with clinical labels and supplied non-exclusively to medical device and robot companies and research labs. The same dataset goes to many customers, which is the 1→N structure.">
             처치·보조·시술까지 병원 현장의 조작 데이터를 임상 라벨과 함께 축적해 의료기기·로봇 기업과
             연구실에 비독점으로 공급합니다. 같은 데이터셋이 여러 고객에게 가는 1→N 구조입니다.
           </p>
           <dl class="track-rows">
-            <div class="track-row"><dt>수집</dt><dd>현장 단계 · 결과 라벨</dd></div>
-            <div class="track-row"><dt>고객</dt><dd>로봇 · 의료기기 기업 · 연구실</dd></div>
-            <div class="track-row"><dt>구조</dt><dd>맞춤 납품 → 표준 데이터셋 재판매</dd></div>
+            <div class="track-row"><dt data-en="Capture">수집</dt><dd data-en="Field stage · outcome labels">현장 단계 · 결과 라벨</dd></div>
+            <div class="track-row"><dt data-en="Buyers">고객</dt><dd data-en="Robot and medical device companies · research labs">로봇 · 의료기기 기업 · 연구실</dd></div>
+            <div class="track-row"><dt data-en="Structure">구조</dt><dd data-en="Custom delivery → standard dataset resale">맞춤 납품 → 표준 데이터셋 재판매</dd></div>
           </dl>
         </div>
       </div>
 
-      <p class="tracks-foot reveal">
+      <p class="tracks-foot reveal" data-en-html="Both tracks use the <b>same collection pipeline</b>. Track A sets the collection rules and format, and Track B builds the moat.">
         두 트랙은 <b>같은 수집 파이프라인</b>을 씁니다. A가 수집 규칙과 포맷을 먼저 세우고 B가 해자를 만듭니다.
       </p>
 
       <!-- win-win -->
       <div class="together">
         <div class="demand-head reveal">
-          <p class="demand-kicker"><b>Together</b> <span class="sep">/</span> 함께 쌓는 구조</p>
-          <h3>모형에서 시작해 실제 술기까지 쌓은 기록은 협업하는 의료진에게도 남습니다</h3>
+          <p class="demand-kicker" data-en-html="<b>Together</b> <span class=&quot;sep&quot;>/</span> What accumulates together"><b>Together</b> <span class="sep">/</span> 함께 쌓는 구조</p>
+          <h3 data-en="Records built from training models through real procedures also stay with the clinicians we work with">모형에서 시작해 실제 술기까지 쌓은 기록은 협업하는 의료진에게도 남습니다</h3>
         </div>
 
         <div class="tracks" style="margin-top:0">
           <div class="track-col reveal">
-            <p class="track-kicker"><b>Faculty</b> <span class="sep">/</span> 연구 · 논문</p>
-            <h3>기록은 그대로 연구 자료가 됩니다</h3>
-            <p>
+            <p class="track-kicker" data-en-html="<b>Faculty</b> <span class=&quot;sep&quot;>/</span> Research · papers"><b>Faculty</b> <span class="sep">/</span> 연구 · 논문</p>
+            <h3 data-en="The records become research material as they are">기록은 그대로 연구 자료가 됩니다</h3>
+            <p data-en="Recording an experienced specialist and a less experienced operator under the same conditions shows, in numbers, where they differ and what to correct. Common patterns that repeat within different techniques can also be found. As records from training models move into real procedures, the sample for comparison grows. The data we organize goes back to collaborating faculty and clinicians as analysis and summary data they can use directly in papers and studies. Standardizing raw datasets for robot learning and supplying them commercially stays with the company.">
               숙련된 전문의와 경험이 적은 술기자의 동작을 같은 조건에서 기록해 비교하면 차이가 나는
               지점과 고칠 부분이 숫자로 드러납니다. 술기 방식이 달라도 그 안에서 반복되는 공통 패턴을
               찾을 수 있습니다. 모형에서 시작한 기록이 실제 술기로 넘어가면 비교할 표본도 늘어납니다.
@@ -749,24 +793,24 @@ h2{
               데이터로 드립니다. 로봇 학습용 원시 데이터셋의 표준화와 상업적 공급은 회사가 전담합니다.
             </p>
             <dl class="track-rows">
-              <div class="track-row"><dt>비교</dt><dd>숙련자 · 저연차 술기자</dd></div>
-              <div class="track-row"><dt>정리</dt><dd>차이 지점 · 공통 패턴</dd></div>
-              <div class="track-row"><dt>제공</dt><dd>논문 · 연구용 분석 데이터</dd></div>
+              <div class="track-row"><dt data-en="Compare">비교</dt><dd data-en="Specialist · early-career operator">숙련자 · 저연차 술기자</dd></div>
+              <div class="track-row"><dt data-en="Results">정리</dt><dd data-en="Points of difference · shared patterns">차이 지점 · 공통 패턴</dd></div>
+              <div class="track-row"><dt data-en="Provided">제공</dt><dd data-en="Analysis data for papers and studies">논문 · 연구용 분석 데이터</dd></div>
             </dl>
           </div>
 
           <div class="track-col reveal">
-            <p class="track-kicker"><b>Data</b> <span class="sep">/</span> 로봇 학습 표준</p>
-            <h3>같은 기록이 학습 데이터가 됩니다</h3>
-            <p>
+            <p class="track-kicker" data-en-html="<b>Data</b> <span class=&quot;sep&quot;>/</span> Robot learning standard"><b>Data</b> <span class="sep">/</span> 로봇 학습 표준</p>
+            <h3 data-en="The same records become training data">같은 기록이 학습 데이터가 됩니다</h3>
+            <p data-en="The collection rules and labels set on training models carry over to real procedure records. The more clinicians we work with, the more data accumulates. Records organized in the standard format are supplied non-exclusively to robot and medical device companies and research labs.">
               모형에서 세운 수집 규칙과 라벨은 실제 술기 기록에도 그대로 쓰입니다. 협업하는 의료진이
               늘수록 데이터도 같이 늘어납니다. 표준 포맷으로 정리한 기록은 로봇·의료기기 기업과
               연구실에 비독점으로 공급합니다.
             </p>
             <dl class="track-rows">
-              <div class="track-row"><dt>변환</dt><dd>LeRobot 에피소드 단위</dd></div>
-              <div class="track-row"><dt>라벨</dt><dd>술기 단계 · 결과</dd></div>
-              <div class="track-row"><dt>구조</dt><dd>비독점 1→N 공급</dd></div>
+              <div class="track-row"><dt data-en="Convert">변환</dt><dd data-en="LeRobot episode units">LeRobot 에피소드 단위</dd></div>
+              <div class="track-row"><dt data-en="Labels">라벨</dt><dd data-en="Procedure phase · outcome">술기 단계 · 결과</dd></div>
+              <div class="track-row"><dt data-en="Structure">구조</dt><dd data-en="Non-exclusive 1→N supply">비독점 1→N 공급</dd></div>
             </dl>
           </div>
         </div>
@@ -779,7 +823,7 @@ h2{
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="sec-idx">02 / Founder</span>
-        <span class="sec-note">이 판을 같이 열 사람</span>
+        <span class="sec-note" data-en="The person to open this with">이 판을 같이 열 사람</span>
       </div>
 
       <div class="f-card reveal">
@@ -788,15 +832,15 @@ h2{
         </figure>
         <div class="f-card-body">
           <h2 id="founder-title" class="f-name">김가연 <span class="en">Gayeon Kim</span></h2>
-          <p class="f-role"><span class="role-part">인제대학교 의과대학 본과 4학년</span><span class="dot">·</span><span class="role-part">2027년 1월 졸업 예정</span></p>
-          <p class="f-role">2027.02 의사 면허 취득 예정</p>
-          <p class="f-note" style="max-width:36em;color:var(--text)">
+          <p class="f-role" data-en-html="<span class=&quot;role-part&quot;>Fourth-year student, Inje University College of Medicine</span><span class=&quot;dot&quot;>·</span><span class=&quot;role-part&quot;>graduating January 2027</span>"><span class="role-part">인제대학교 의과대학 본과 4학년</span><span class="dot">·</span><span class="role-part">2027년 1월 졸업 예정</span></p>
+          <p class="f-role" data-en="Medical license expected February 2027">2027.02 의사 면허 취득 예정</p>
+          <p class="f-note" style="max-width:36em;color:var(--text)" data-en="Much of the world's knowledge has moved into AI, yet the precise procedure data from clinical settings is still not recorded anywhere. When the era of medical physical AI opens, this is the first thing it will need. I am convinced this data becomes basic hospital infrastructure. That is why I gave up the secure path to a specialist career and committed my life to this.">
             세상의 많은 지식이 AI로 옮겨갔지만 의료 현장의 정밀한 술기 데이터는 아직 기록으로 남아 있지 않습니다.
             의료 피지컬 AI 시대가 열릴 때 가장 먼저 필요한 것이 바로 이 데이터입니다.
             이 데이터가 앞으로 병원의 기본 인프라가 된다는 확신이 있습니다.
             그래서 안정적인 전문의의 길을 포기하고 이 일에 인생을 걸기로 했습니다.
           </p>
-          <p class="f-note" style="max-width:36em">
+          <p class="f-note" style="max-width:36em" data-en="The person who can explain the idea collects the data himself. Clinical access and system development sitting with one person is what sets this team's pace.">
             아이템을 직접 설명할 수 있는 사람이 데이터도 직접 모읍니다.
             임상 현장 접근과 시스템 개발을 한 사람이 쥐고 있는 것이 이 팀의 속도입니다.
           </p>
@@ -807,20 +851,20 @@ h2{
         <div class="reveal">
           <dl class="f-reasons" style="margin-top:0">
             <div class="f-reason">
-              <dt><span>01</span>현장 접근권</dt>
-              <dd>의료진과 의료 현장을 직접 만날 수 있는 창업자입니다. 모형 기반 수집부터 병원 현장까지 데이터를 모으는 일을 직접 열어갑니다.</dd>
+              <dt><span>01</span><span data-en="Access to the field">현장 접근권</span></dt>
+              <dd data-en="A founder who can meet clinicians and work inside clinical settings. From model-based collection to hospital floors, this work gets opened directly.">의료진과 의료 현장을 직접 만날 수 있는 창업자입니다. 모형 기반 수집부터 병원 현장까지 데이터를 모으는 일을 직접 열어갑니다.</dd>
             </div>
             <div class="f-reason">
-              <dt><span>02</span>만들 줄 아는 사람</dt>
-              <dd>시스템을 직접 만들어 배포했고 지금도 운영 중입니다. 스펙 회의가 바로 결정으로 끝납니다.</dd>
+              <dt><span>02</span><span data-en="Builds what is needed">만들 줄 아는 사람</span></dt>
+              <dd data-en="Systems I built and deployed are still in use today. Spec discussions end in decisions.">시스템을 직접 만들어 배포했고 지금도 운영 중입니다. 스펙 회의가 바로 결정으로 끝납니다.</dd>
             </div>
             <div class="f-reason">
-              <dt><span>03</span>시장을 열어본 사람</dt>
-              <dd>2,000만+ 뷰를 만든 SNS 운영과 병·의원 B2B 영업을 둘 다 해봤습니다. 기술을 시장에 닿게 하는 일을 아는 창업자입니다.</dd>
+              <dt><span>03</span><span data-en="Has opened a market">시장을 열어본 사람</span></dt>
+              <dd data-en="I have run SNS channels that reached 20M+ views and sold B2B to clinics and hospitals. This founder knows how to bring technology to a market.">2,000만+ 뷰를 만든 SNS 운영과 병·의원 B2B 영업을 둘 다 해봤습니다. 기술을 시장에 닿게 하는 일을 아는 창업자입니다.</dd>
             </div>
           </dl>
 
-          <p class="f-note" style="margin-top:20px;font-size:13.5px;color:var(--text-3)">
+          <p class="f-note" style="margin-top:20px;font-size:13.5px;color:var(--text-3)" data-en="Pilot testbed candidates for model-based collection are connected, along with clinician networks and physician-founder and early-stage investor networks. Faculty from several departments are being secured and coordinated for the first model-based pilot.">
             모형 기반 파일럿 테스트베드 후보와 의료진 네트워크 및 의사 창업가·초기 투자 네트워크가 연결되어 있습니다.
             초기 모형 파일럿에 참여할 교수진은 여러 진료과에서 확보·조율 중입니다.
           </p>
@@ -830,32 +874,32 @@ h2{
           <div class="track-line">
             <span class="y">2025–2026</span>
             <div>
-              <div class="t">디렉터홀딩스 네트워크 파트장</div>
-              <div class="d">지점 기획과 운영을 맡았고 AX(AI 전환·업무 자동화)를 주도했습니다.</div>
+              <div class="t" data-en="Director Holdings · Network Part Lead">디렉터홀딩스 네트워크 파트장</div>
+              <div class="d" data-en="Ran branch planning and operations and led AX (AI transformation and workflow automation).">지점 기획과 운영을 맡았고 AX(AI 전환·업무 자동화)를 주도했습니다.</div>
             </div>
           </div>
           <div class="track-line">
-            <span class="y">2026–현재</span>
+            <span class="y" data-en="2026–present">2026–현재</span>
             <div>
-              <div class="t">국시 술기 연습실 예약 시스템</div>
-              <div class="d">기획하고 개발해 배포했고 지금도 운영 중입니다. 쓰는 사람이 있는 시스템은 끝까지 붙잡습니다.</div>
+              <div class="t" data-en="Skills practice room booking system for the Korean medical licensing exam">국시 술기 연습실 예약 시스템</div>
+              <div class="d" data-en="Planned, built and deployed it; it is still in use. A system with real users gets carried to the end.">기획하고 개발해 배포했고 지금도 운영 중입니다. 쓰는 사람이 있는 시스템은 끝까지 붙잡습니다.</div>
             </div>
           </div>
           <div class="track-line">
             <span class="y">2024–2025</span>
             <div>
-              <div class="t">유니브립(Univlip) · PM · B2B 세일즈</div>
-              <div class="d">대학생 SNS 채널을 직접 운영해 누적 2,000만 뷰를 만들었습니다. 안과를 비롯한 병·의원을 직접 뛰며 수백 건 규모 마케팅 캠페인을 수주하고 운영했습니다.</div>
+              <div class="t" data-en="Univlip · PM · B2B sales">유니브립(Univlip) · PM · B2B 세일즈</div>
+              <div class="d" data-en="Ran university-student SNS channels and reached 20M+ cumulative views. Sold and ran hundreds of marketing campaigns, visiting clinics and hospitals including ophthalmology practices.">대학생 SNS 채널을 직접 운영해 누적 2,000만 뷰를 만들었습니다. 안과를 비롯한 병·의원을 직접 뛰며 수백 건 규모 마케팅 캠페인을 수주하고 운영했습니다.</div>
             </div>
           </div>
           <div class="track-line">
             <span class="y">2021–2022</span>
             <div>
-              <div class="t">차라투(Zarathu) · 개발자</div>
-              <div class="d">의료 데이터와 의학통계 분석 소프트웨어를 직접 개발해 운영했습니다. 그때 만든 시스템으로 특허 2건을 냈습니다.</div>
+              <div class="t" data-en="Zarathu · Developer">차라투(Zarathu) · 개발자</div>
+              <div class="d" data-en="Built and ran medical data and medical statistics analysis software. Two patents came out of the systems built there.">의료 데이터와 의학통계 분석 소프트웨어를 직접 개발해 운영했습니다. 그때 만든 시스템으로 특허 2건을 냈습니다.</div>
               <ul class="pat-list">
-                <li><span class="pk">등록</span>「맞춤형 통계 분석 서비스를 제공하는 시스템 및 시스템의 동작 방법」<span class="pd">2023.01.05 등록 · 공동발명자</span></li>
-                <li><span class="pk">출원</span>「블록체인에 기초하여 데이터의 분석 서비스를 제공하는 시스템 및 시스템의 동작 방법」</li>
+                <li data-en-html="<span class=&quot;pk&quot;>Granted</span>System and method for providing customized statistical analysis services<span class=&quot;pd&quot;>Registered 5 Jan 2023 · co-inventor</span>"><span class="pk">등록</span>「맞춤형 통계 분석 서비스를 제공하는 시스템 및 시스템의 동작 방법」<span class="pd">2023.01.05 등록 · 공동발명자</span></li>
+                <li data-en-html="<span class=&quot;pk&quot;>Filed</span>System and method for providing data analysis services based on blockchain<span class=&quot;pd&quot;>Filed</span>"><span class="pk">출원</span>「블록체인에 기초하여 데이터의 분석 서비스를 제공하는 시스템 및 시스템의 동작 방법」</li>
               </ul>
             </div>
           </div>
@@ -869,12 +913,12 @@ h2{
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="sec-idx">03 / Initial sprint</span>
-        <span class="sec-note">같이 만들며 시작하는 것</span>
+        <span class="sec-note" data-en="What we build in the first weeks">같이 만들며 시작하는 것</span>
       </div>
 
       <div class="reveal">
-        <h2 id="sprint-title">첫 3~4주에 같이 만들어볼 세 가지</h2>
-        <p class="sec-sub">
+        <h2 id="sprint-title" data-en="Three things we build together in the first 3–4 weeks">첫 3~4주에 같이 만들어볼 세 가지</h2>
+        <p class="sec-sub" data-en="Hardware v0.1 is specified down to the parts list. The first 3–4 weeks layer the software pipeline on top of it. When the three tasks are done, there is a demo you can hold and a first dataset.">
           하드웨어 v0.1은 부품 단위까지 정리해 두었습니다. 첫 3~4주는 그 위에 소프트웨어 파이프라인을
           함께 얹는 시간입니다. 세 가지가 끝나면 손에 잡히는 데모와 첫 데이터셋이 남습니다.
         </p>
@@ -884,41 +928,41 @@ h2{
         <article class="task">
           <div class="task-no">Task <b>01</b></div>
           <div>
-            <h3>소형 웨어러블 센서 · 영상 스트림 실시간 동기화 수집 프로토타입 (v0.1)</h3>
-            <p>
+            <h3 data-en="A real-time synchronized capture prototype for small wearable sensors and video streams (v0.1)">소형 웨어러블 센서 · 영상 스트림 실시간 동기화 수집 프로토타입 (v0.1)</h3>
+            <p data-en="Sensors and cameras share one time axis so recording holds up in the field without dropping frames. The devices are already chosen; the goal is capture that works on the first try.">
               센서와 카메라를 같은 시간축에 묶어 현장에서 끊기지 않고 기록되는 수집기를 만듭니다.
               장비는 이미 선정해 두었고 목표는 "한 번에 붙는 수집"입니다.
             </p>
-            <p class="task-out"><i>→</i>수집기 v0.1 · 동기화 로그 · 재현 가능한 세팅</p>
+            <p class="task-out" data-en-html="<i>→</i>Capture rig v0.1 · sync logs · reproducible setup"><i>→</i>수집기 v0.1 · 동기화 로그 · 재현 가능한 세팅</p>
           </div>
         </article>
 
         <article class="task">
           <div class="task-no">Task <b>02</b></div>
           <div>
-            <h3>수집된 조작 데이터를 로봇 학습용 표준 포맷으로 변환</h3>
-            <p>
+            <h3 data-en="Converting captured manipulation data into a standard format for robot learning">수집된 조작 데이터를 로봇 학습용 표준 포맷으로 변환</h3>
+            <p data-en="Records are converted into episodes of a standard dataset such as LeRobot, with phase labels, outcome labels and capture metadata attached. These labeling rules are the core asset.">
               기록을 LeRobot 같은 표준 데이터셋의 에피소드 단위로 변환하고 단계 라벨·결과 라벨·수집
               메타데이터를 함께 붙입니다. 이 라벨링 규칙이 자산의 핵심입니다.
             </p>
-            <p class="task-out"><i>→</i>변환 파이프라인 · 표준 데이터셋 · 라벨 스키마</p>
+            <p class="task-out" data-en-html="<i>→</i>Conversion pipeline · standard dataset · label schema"><i>→</i>변환 파이프라인 · 표준 데이터셋 · 라벨 스키마</p>
           </div>
         </article>
 
         <article class="task">
           <div class="task-no">Task <b>03</b></div>
           <div>
-            <h3>구축한 데이터셋을 시뮬레이터에 연동해 재현·검증 데모 완성</h3>
-            <p>
+            <h3 data-en="Replaying the dataset in a simulator to complete a verified demo">구축한 데이터셋을 시뮬레이터에 연동해 재현·검증 데모 완성</h3>
+            <p data-en="The same episodes run again in a simulation environment such as Isaac Sim to check they are ready for robot training. That completes the demo for partners.">
               같은 에피소드를 Isaac Sim 등 시뮬레이션 환경에서 다시 돌려 로봇 학습에 바로 쓰이는
               형태인지 검증합니다. 여기까지 오면 파트너에게 보여줄 데모가 완성됩니다.
             </p>
-            <p class="task-out"><i>→</i>재현 데모 · 벤치마크 결과</p>
+            <p class="task-out" data-en-html="<i>→</i>Replay demo · benchmark results"><i>→</i>재현 데모 · 벤치마크 결과</p>
           </div>
         </article>
       </div>
 
-      <div class="tags reveal" aria-label="기술 키워드">
+      <div class="tags reveal" aria-label="기술 키워드" data-en-aria="Technical keywords">
         <span class="tag">Sensor Fusion</span>
         <span class="tag">Time-Sync</span>
         <span class="tag">LeRobot</span>
@@ -926,7 +970,7 @@ h2{
         <span class="tag">B2B Data Infra</span>
       </div>
 
-      <p class="tracks-foot reveal" style="margin-top:clamp(22px,3vw,30px)">
+      <p class="tracks-foot reveal" style="margin-top:clamp(22px,3vw,30px)" data-en-html="I cover the medical domain and clinical access. I am looking for someone with one axis already solid among <span style=&quot;white-space:nowrap&quot;>robotics, embedded and ML</span>, and I want to keep going together after the 3–4 weeks. If the sprint feels right for both of us, it continues as <b style=&quot;white-space:nowrap&quot;>CTO and co-founder</b>.">
         의료 도메인과 현장 접근은 제가 채웁니다. <span style="white-space:nowrap">로보틱스·임베디드·ML</span> 가운데 한 축이 이미 단단한 분과
         3~4주 뒤에도 계속 같이 가고 싶습니다. 스프린트에서 서로 맞는다고 느끼면 그때 <b style="white-space:nowrap">CTO·공동창업</b>으로
         이어가면 됩니다.
@@ -939,19 +983,19 @@ h2{
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="sec-idx">04 / Concept preview</span>
-        <span class="sec-note">구상 중인 데이터 흐름 예시</span>
+        <span class="sec-note" data-en="An example of the data flow we are designing">구상 중인 데이터 흐름 예시</span>
       </div>
 
       <div class="preview reveal">
         <div class="preview-body">
           <div>
-            <h2 id="preview-title">구상 중인 수집 흐름을 시뮬레이션으로 먼저 그려봤습니다.</h2>
-            <p>
+            <h2 id="preview-title" data-en="We drew the planned capture flow as a simulation first.">구상 중인 수집 흐름을 시뮬레이션으로 먼저 그려봤습니다.</h2>
+            <p data-en="The sensor hardware and data pipeline are still to be designed and built together. This simulation-based reference demo shows what we want to capture and how we plan to tie it together.">
               실제 센서 하드웨어와 데이터 파이프라인은 앞으로 함께 설계하고 만들어가야 할 영역입니다.
               어떤 데이터를 어떻게 묶으려는지 먼저 보여드리려고 시뮬레이션 기반 참고 데모를 만들어 두었습니다.
             </p>
           </div>
-          <a class="btn btn-primary" href="../#viewer">참고용 데모 뷰어 보기 <span class="arw" aria-hidden="true">↗</span></a>
+          <a class="btn btn-primary" href="../#viewer" data-en-html="Open the concept demo viewer <span class=&quot;arw&quot; aria-hidden=&quot;true&quot;>↗</span>">참고용 데모 뷰어 보기 <span class="arw" aria-hidden="true">↗</span></a>
         </div>
         <div class="preview-foot">
           <span><span class="ok">●</span> Interactive viewer · 3 scenarios · CSV export</span>
@@ -966,25 +1010,25 @@ h2{
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="sec-idx">05 / Roadmap</span>
-        <span class="sec-note">첫 스프린트부터 상반기까지</span>
+        <span class="sec-note" data-en="From the first sprint through H1">첫 스프린트부터 상반기까지</span>
       </div>
-      <div class="reveal"><h2 id="roadmap-title">첫 3~4주가 끝나면 시장에 바로 보여줄 것이 남습니다.</h2></div>
+      <div class="reveal"><h2 id="roadmap-title" data-en="When the first 3–4 weeks end, there is something to show the market.">첫 3~4주가 끝나면 시장에 바로 보여줄 것이 남습니다.</h2></div>
 
       <div class="road">
         <div class="road-step reveal">
           <span class="w">2027.01</span>
-          <h3>커피챗 &amp; 3~4주 공동 프로토타입 스프린트</h3>
-          <p>대화로 역할과 지분을 맞추고 첫 스프린트에 바로 들어갑니다. 서류보다 코드가 먼저입니다.</p>
+          <h3 data-en="Coffee chat and a 3–4 week joint prototype sprint">커피챗 &amp; 3~4주 공동 프로토타입 스프린트</h3>
+          <p data-en="We align on roles and equity in conversation and go straight into the first sprint. Code comes before paperwork.">대화로 역할과 지분을 맞추고 첫 스프린트에 바로 들어갑니다. 서류보다 코드가 먼저입니다.</p>
         </div>
         <div class="road-step reveal">
           <span class="w">2027 Q1</span>
-          <h3>v0.1 &amp; 시뮬레이션 데모</h3>
-          <p>수집기 v0.1·표준 포맷 변환·Isaac Sim 재현까지 마칩니다. 파트너에게 보여줄 데모와 첫 데이터셋이 남습니다.</p>
+          <h3 data-en="v0.1 and simulation demo">v0.1 &amp; 시뮬레이션 데모</h3>
+          <p data-en="Finishing capture rig v0.1, standard-format conversion and Isaac Sim replay. What remains is a demo for partners and the first dataset.">수집기 v0.1·표준 포맷 변환·Isaac Sim 재현까지 마칩니다. 파트너에게 보여줄 데모와 첫 데이터셋이 남습니다.</p>
         </div>
         <div class="road-step reveal">
           <span class="w">2027 Q1–Q2</span>
-          <h3>모형 기반 파일럿 · 첫 데이터셋 · 후속 마일스톤</h3>
-          <p>모형 기반 파일럿에서 수집 규칙과 라벨 체계를 확정하고 병원 현장 파일럿과 첫 B2B 계약으로 넘어갑니다. 이어서 TIPS·NVIDIA Inception 같은 후속 R&D·글로벌 프로그램에 도전합니다.</p>
+          <h3 data-en="Model-based pilot, first dataset, next milestones">모형 기반 파일럿 · 첫 데이터셋 · 후속 마일스톤</h3>
+          <p data-en="The model-based pilot fixes the collection rules and label system, then moves to a hospital pilot and the first B2B contract. After that come R&amp;D and global programs such as TIPS and NVIDIA Inception.">모형 기반 파일럿에서 수집 규칙과 라벨 체계를 확정하고 병원 현장 파일럿과 첫 B2B 계약으로 넘어갑니다. 이어서 TIPS·NVIDIA Inception 같은 후속 R&D·글로벌 프로그램에 도전합니다.</p>
         </div>
       </div>
     </div>
@@ -994,21 +1038,21 @@ h2{
   <section class="contact" id="contact" aria-labelledby="contact-title">
     <div class="wrap contact-grid">
       <div class="reveal">
-        <h2 id="contact-title">커피 한 잔<br>30분이면 충분합니다.</h2>
-        <p>
+        <h2 id="contact-title" data-en-html="A cup of coffee.<br>30 minutes is enough.">커피 한 잔<br>30분이면 충분합니다.</h2>
+        <p data-en="If you would like to talk, reach me on KakaoTalk Open Chat below.">
           이야기 나눠보고 싶으시면 아래 오픈카톡으로 연락 주세요.
         </p>
       </div>
 
       <div class="contact-actions reveal">
-        <a class="btn btn-primary" href="https://open.kakao.com/o/sskYeyxh" target="_blank" rel="noopener noreferrer">
+        <a class="btn btn-primary" href="https://open.kakao.com/o/sskYeyxh" target="_blank" rel="noopener noreferrer" data-en-html="Request a coffee chat on KakaoTalk <span class=&quot;arw&quot; aria-hidden=&quot;true&quot;>↗</span>">
           오픈카톡으로 커피챗 신청 <span class="arw" aria-hidden="true">↗</span>
         </a>
       </div>
     </div>
 
     <div class="wrap">
-      <p class="contact-note reveal" style="margin-top:clamp(36px,5vw,52px)">
+      <p class="contact-note reveal" style="margin-top:clamp(36px,5vw,52px)" data-en="This page is shared only with people who receive the link. It is not indexed by search engines.">
         이 페이지는 링크를 받은 분에게만 공유됩니다. 검색에는 노출되지 않습니다.
       </p>
     </div>
@@ -1018,7 +1062,7 @@ h2{
 <footer class="site-foot">
   <div class="wrap foot-inner">
     <p class="mono">© 2026 Gayeon Kim · Seoul, KR</p>
-    <p class="foot-note">데모 데이터는 비식별 합성 샘플이며 실제 환자 데이터가 아닙니다. 기술 수치는 v0.1 파일럿 설계 기준입니다.</p>
+    <p class="foot-note" data-en="Demo data is de-identified synthetic sample data, not real patient data. Technical figures follow the v0.1 pilot design.">데모 데이터는 비식별 합성 샘플이며 실제 환자 데이터가 아닙니다. 기술 수치는 v0.1 파일럿 설계 기준입니다.</p>
   </div>
 </footer>
 
@@ -1077,6 +1121,103 @@ h2{
     }, { rootMargin: "-45% 0px -50% 0px" });
     targets.forEach(function (t) { spy.observe(t.el); });
   }
+
+  /* ---------- language ---------- */
+  var LANG_KEY = "mpai-lang";
+  var META_COPY = {
+    ko: {
+      title: "창업 기술 파트너(CTO) — 의료 피지컬 AI 데이터 인프라",
+      desc: "의료 현장의 조작 신호를 수집하고 표준화해 로봇 학습 데이터로 공급하는 B2B 데이터 인프라. 0→1을 함께 세울 기술 코파운더(CTO)를 찾습니다.",
+      ogDesc: "임상 현장의 정밀한 술기 데이터를 로봇 학습용 표준 데이터셋으로 구축할 초기 기술 파트너를 찾고 있습니다.",
+      locale: "ko_KR"
+    },
+    en: {
+      title: "Founding Engineer / CTO — Medical Physical AI Data Infrastructure",
+      desc: "B2B data infrastructure that captures manipulation signals in clinical settings, standardizes them and supplies them as robot-learning data. Looking for a technical co-founder (CTO) to build from zero.",
+      ogDesc: "Building standardized precision-procedure data from clinical settings for robot learning. Looking for an early technical partner.",
+      locale: "en_US"
+    }
+  };
+
+  var transEls = Array.prototype.slice.call(document.querySelectorAll("[data-en], [data-en-html]"));
+  var snapshots = transEls.map(function (el) {
+    return {
+      html: el.innerHTML,
+      aria: el.getAttribute("aria-label"),
+      alt: el.getAttribute("alt")
+    };
+  });
+
+  function setMeta(selector, value) {
+    var el = document.querySelector(selector);
+    if (el) el.setAttribute("content", value);
+  }
+
+  function applyMeta(lang) {
+    var m = META_COPY[lang] || META_COPY.ko;
+    document.title = m.title;
+    setMeta('meta[name="description"]', m.desc);
+    setMeta('meta[property="og:title"]', m.title);
+    setMeta('meta[property="og:description"]', m.ogDesc);
+    setMeta('meta[property="og:locale"]', m.locale);
+    setMeta('meta[name="twitter:title"]', m.title);
+    setMeta('meta[name="twitter:description"]', m.ogDesc);
+  }
+
+  function applyLang(lang) {
+    var ko = lang !== "en";
+    transEls.forEach(function (el, i) {
+      var snap = snapshots[i];
+      if (ko) {
+        if (el.innerHTML !== snap.html) el.innerHTML = snap.html;
+        if (snap.aria !== null) el.setAttribute("aria-label", snap.aria);
+        if (snap.alt !== null) el.setAttribute("alt", snap.alt);
+      } else {
+        var html = el.getAttribute("data-en-html");
+        el.innerHTML = html !== null ? html : el.getAttribute("data-en");
+        var aria = el.getAttribute("data-en-aria");
+        if (aria !== null) el.setAttribute("aria-label", aria);
+        var alt = el.getAttribute("data-en-alt");
+        if (alt !== null) el.setAttribute("alt", alt);
+      }
+    });
+    applyMeta(ko ? "ko" : "en");
+    document.documentElement.lang = ko ? "ko" : "en";
+    document.documentElement.setAttribute("data-lang", ko ? "ko" : "en");
+  }
+
+  var langButtons = Array.prototype.slice.call(document.querySelectorAll("[data-set-lang]"));
+
+  function markLangButtons(lang) {
+    langButtons.forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-set-lang") === lang ? "true" : "false");
+    });
+  }
+
+  var currentLang = document.documentElement.getAttribute("data-lang") === "en" ? "en" : "ko";
+  applyLang(currentLang);
+  markLangButtons(currentLang);
+  document.documentElement.classList.remove("i18n-pending");
+
+  langButtons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var lang = b.getAttribute("data-set-lang");
+      if (lang !== "en" && lang !== "ko") return;
+      if (lang === currentLang) return;
+      currentLang = lang;
+      applyLang(lang);
+      markLangButtons(lang);
+      try { window.localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+      if (window.history && window.history.replaceState) {
+        try {
+          var url = new URL(window.location.href);
+          if (lang === "en") url.searchParams.set("lang", "en");
+          else url.searchParams.delete("lang");
+          window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+        } catch (e) {}
+      }
+    });
+  });
 })();
 </script>
 </body>
