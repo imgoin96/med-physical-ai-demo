@@ -135,6 +135,7 @@ h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:
 
 .pull{margin:40px 0 0;padding:4px 0 4px 22px;border-left:2px solid var(--accent);max-width:30em}
 h1 .nw{white-space:nowrap}
+.nb{white-space:nowrap}
 .pull q{quotes:none;display:block;text-wrap:balance;font-size:clamp(1.3rem,2.2vw,1.72rem);line-height:1.55;letter-spacing:-.026em;color:var(--ink);font-weight:600}
 .pull q::before,.pull q::after{content:""}
 .pull .who{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-4);margin-top:14px}
@@ -221,6 +222,11 @@ h1 .nw{white-space:nowrap}
 .foot-in{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
 .foot p{font-size:11.5px;line-height:1.75;color:var(--ink-4);max-width:64ch}
 .foot-mono{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-4);white-space:nowrap}
+
+@media (min-width:1600px){
+  :root{--wrap:1340px;--pad:48px}
+  .main{grid-template-columns:236px minmax(0,1fr);gap:70px}
+}
 
 /* ---------- responsive ---------- */
 
@@ -333,7 +339,7 @@ h1 .nw{white-space:nowrap}
     <p class="lede">한국에서 하드웨어와 팬텀 모형, 임상 수집을 모두 해결해 오겠습니다. 메이요 클리닉과는 <strong>‘시술 AI를 병원에 들일 때 무엇으로 검증할 것인가’</strong>의 국제 기준과 논문을 함께 쓰고 싶습니다.</p>
     <p class="lede-2">이 문서는 제안의 근거, 지금 손에 있는 것, 역할 분담, 그리고 오늘 여쭐 세 가지 질문만 담았습니다. 확인된 사실과 준비 중인 항목은 구분해 적었습니다.</p>
     <dl class="meta">
-      <div><dt>상대</dt><dd><b>Chung Il Wi, M.D.</b><br>Mayo Clinic 소아청소년과 부교수<br>Children’s AI Program Scientific Director<br>AI Validation &amp; Stewardship Program Co-Director</dd></div>
+      <div><dt>상대</dt><dd><b>Chung Il Wi, M.D.</b><br>Mayo Clinic 소아청소년과 부교수<br>Children’s AI Program Scientific Director<br>AI Validation &amp; Stewardship Program <span class="nb">Co-Director</span></dd></div>
       <div><dt>연결</dt><dd>이종수 학장님–전영준 교수님 소개<br>전영준 교수님 연구실 부소장<br><span class="dim">2026-12-04 메일로 연결</span></dd></div>
       <div><dt>문서</dt><dd>6절 · 화면 공유 기준 12분<br>질문 3개는 마지막 절</dd></div>
       <div><dt>표기 원칙</dt><dd>확인된 사실과 준비 중인 항목을 구분<br>수치는 출처를 함께 표기</dd></div>
