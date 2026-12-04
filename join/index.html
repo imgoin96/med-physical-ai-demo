@@ -828,7 +828,7 @@ h2{
 
       <div class="f-card reveal">
         <figure class="f-photo">
-          <img src="founder.jpg" alt="김가연 — 인제대학교 의과대학 본과 4학년" width="1004" height="2048" loading="lazy" decoding="async">
+          <img src="founder.jpg" alt="김가연 — 인제대학교 의과대학 본과 4학년" data-en-alt="Gayeon Kim, fourth-year student at Inje University College of Medicine" width="1004" height="2048" loading="lazy" decoding="async">
         </figure>
         <div class="f-card-body">
           <h2 id="founder-title" class="f-name">김가연 <span class="en">Gayeon Kim</span></h2>
@@ -899,7 +899,7 @@ h2{
               <div class="d" data-en="Built and ran medical data and medical statistics analysis software. Two patents came out of the systems built there.">의료 데이터와 의학통계 분석 소프트웨어를 직접 개발해 운영했습니다. 그때 만든 시스템으로 특허 2건을 냈습니다.</div>
               <ul class="pat-list">
                 <li data-en-html="<span class=&quot;pk&quot;>Granted</span>System and method for providing customized statistical analysis services<span class=&quot;pd&quot;>Registered 5 Jan 2023 · co-inventor</span>"><span class="pk">등록</span>「맞춤형 통계 분석 서비스를 제공하는 시스템 및 시스템의 동작 방법」<span class="pd">2023.01.05 등록 · 공동발명자</span></li>
-                <li data-en-html="<span class=&quot;pk&quot;>Filed</span>System and method for providing data analysis services based on blockchain<span class=&quot;pd&quot;>Filed</span>"><span class="pk">출원</span>「블록체인에 기초하여 데이터의 분석 서비스를 제공하는 시스템 및 시스템의 동작 방법」</li>
+                <li data-en-html="<span class=&quot;pk&quot;>Filed</span>System and method for providing data analysis services based on blockchain"><span class="pk">출원</span>「블록체인에 기초하여 데이터의 분석 서비스를 제공하는 시스템 및 시스템의 동작 방법」</li>
               </ul>
             </div>
           </div>
@@ -1139,7 +1139,7 @@ h2{
     }
   };
 
-  var transEls = Array.prototype.slice.call(document.querySelectorAll("[data-en], [data-en-html]"));
+  var transEls = Array.prototype.slice.call(document.querySelectorAll("[data-en], [data-en-html], [data-en-aria], [data-en-alt]"));
   var snapshots = transEls.map(function (el) {
     return {
       html: el.innerHTML,
@@ -1168,13 +1168,15 @@ h2{
     var ko = lang !== "en";
     transEls.forEach(function (el, i) {
       var snap = snapshots[i];
+      var enHtml = el.getAttribute("data-en-html");
+      var enText = el.getAttribute("data-en");
+      var hasText = enHtml !== null || enText !== null;
       if (ko) {
-        if (el.innerHTML !== snap.html) el.innerHTML = snap.html;
+        if (hasText && el.innerHTML !== snap.html) el.innerHTML = snap.html;
         if (snap.aria !== null) el.setAttribute("aria-label", snap.aria);
         if (snap.alt !== null) el.setAttribute("alt", snap.alt);
       } else {
-        var html = el.getAttribute("data-en-html");
-        el.innerHTML = html !== null ? html : el.getAttribute("data-en");
+        if (hasText) el.innerHTML = enHtml !== null ? enHtml : enText;
         var aria = el.getAttribute("data-en-aria");
         if (aria !== null) el.setAttribute("aria-label", aria);
         var alt = el.getAttribute("data-en-alt");
