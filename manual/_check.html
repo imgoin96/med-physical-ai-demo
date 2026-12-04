@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>viewport check</title>
+<style>
+  html,body{margin:0;padding:0;background:#dcdcd8;font:12px/1.5 ui-monospace,monospace}
+  #wrap{width:100%;overflow:auto}
+  iframe{display:block;border:0;background:#fff}
+</style>
+</head>
+<body>
+<div id="wrap"><iframe id="f" src="index.html?check=1" width="1440" height="900"></iframe></div>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var w = parseInt(q.get("w") || "1440", 10);
+  var h = parseInt(q.get("h") || "900", 10);
+  var y = parseInt(q.get("y") || "0", 10);
+  var f = document.getElementById("f");
+  f.style.width = w + "px";
+  f.style.height = h + "px";
+  f.addEventListener("load", function () {
+    try { f.contentWindow.scrollTo(0, y); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>
