@@ -180,6 +180,23 @@ table.stack td::before{display:none}
 .pros li{font-size:13px;line-height:1.7;color:var(--ink-2);padding:3px 0 3px 13px;position:relative}
 .pros li::before{content:"·";position:absolute;left:2px;color:var(--ink-4)}
 
+/* ---------- direction tabs (section 01) ---------- */
+.dirtabs-cap{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--ink-4);margin:44px 0 10px}
+.dirtabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.dirtab{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 9px;min-width:0;appearance:none;-webkit-appearance:none;background:transparent;border:0;border-right:1px solid var(--line-2);border-radius:0;font-family:inherit;text-align:left;cursor:pointer;color:var(--ink-3);padding:13px 14px 12px 0;transition:color .15s,box-shadow .15s}
+.dirtab:last-child{border-right:0}
+.dirtab .tk{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--ink-4);white-space:nowrap;transition:color .15s}
+.dirtab .tl{font-size:13px;line-height:1.45;letter-spacing:-.01em;color:var(--ink-2);transition:color .15s}
+.dirtab:hover .tl{color:var(--ink)}
+.dirtab[aria-selected="true"]{box-shadow:inset 0 -2px 0 var(--accent)}
+.dirtab[aria-selected="true"] .tk{color:var(--accent)}
+.dirtab[aria-selected="true"] .tl{color:var(--ink);font-weight:600}
+.dirpanel{padding:26px 0 2px}
+.dirpanel[hidden]{display:none}
+.dirpanel.active{display:block}
+.dir-h{margin:0 0 12px;font-size:16.5px;line-height:1.5}
+.dir-h .dir-k{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--accent);margin-right:10px;white-space:nowrap}
+
 /* ---------- steps ---------- */
 .steps{counter-reset:s;margin-top:20px;max-width:74ch}
 .steps > li{counter-increment:s;position:relative;padding:16px 0 16px 42px;border-top:1px solid var(--line-2)}
@@ -283,6 +300,15 @@ figcaption{font-size:12px;line-height:1.65;color:var(--ink-3);margin-top:12px;pa
   .kv dt{padding-top:0}
   .code pre{font-size:11px;padding:14px 12px 18px}
   .figure{padding:12px 12px 6px}
+  /* direction tabs: 2 x 2 */
+  .dirtabs{grid-template-columns:1fr 1fr}
+  .dirtab{display:block;padding:11px 12px 11px 0}
+  .dirtab .tk{display:block;margin-bottom:3px}
+  .dirtab .tl{display:block;font-size:12.5px;line-height:1.4}
+  .dirtab:nth-child(2n){border-right:0;padding-left:14px}
+  .dirtab:nth-child(-n+2){border-bottom:1px solid var(--line-2)}
+  .dir-h{font-size:15.5px}
+  .dir-h .dir-k{display:block;margin:0 0 5px}
   .steps > li{padding-left:34px}
   .steps > li::before{width:20px}
   .refs > li{padding-left:32px}
@@ -317,8 +343,11 @@ figcaption{font-size:12px;line-height:1.65;color:var(--ink-3);margin-top:12px;pa
   .code-top{border-bottom:1px solid #ccc}
   .code-name{color:#555}
   a{color:inherit}
+  .dirtabs,.dirtabs-cap{display:none}
+  .dirpanel,.dirpanel[hidden]{display:block!important;break-inside:auto}
 }
 </style>
+<noscript><style>.dirtabs,.dirtabs-cap{display:none}.dirpanel,.dirpanel[hidden]{display:block!important}</style></noscript>
 </head>
 <body>
 
@@ -425,8 +454,23 @@ figcaption{font-size:12px;line-height:1.65;color:var(--ink-3);margin-top:12px;pa
     </table>
   </div>
 
-  <h3 style="margin-top:44px">방향 A — 손끝·장갑 부착형 박막 압력 센서 + IMU</h3>
-  <div class="dir" style="border-top:0;padding-top:0">
+  <p class="dirtabs-cap">방향별 상세 — 버튼을 누르면 그 방향의 설명으로 바뀝니다</p>
+  <div class="dirtabs" role="tablist" aria-label="수집 방향 A B C D 상세">
+    <button class="dirtab" type="button" role="tab" id="dirtab-a" aria-selected="true" aria-controls="dir-a" data-dir="A" tabindex="0">
+      <span class="tk">방향 A</span><span class="tl">손끝 FSR+IMU</span>
+    </button>
+    <button class="dirtab" type="button" role="tab" id="dirtab-b" aria-selected="false" aria-controls="dir-b" data-dir="B" tabindex="-1">
+      <span class="tk">방향 B</span><span class="tl">6축 F/T·로드셀</span>
+    </button>
+    <button class="dirtab" type="button" role="tab" id="dirtab-c" aria-selected="false" aria-controls="dir-c" data-dir="C" tabindex="-1">
+      <span class="tk">방향 C</span><span class="tl">GelSight·DIGIT</span>
+    </button>
+    <button class="dirtab" type="button" role="tab" id="dirtab-d" aria-selected="false" aria-controls="dir-d" data-dir="D" tabindex="-1">
+      <span class="tk">방향 D</span><span class="tl">멀티캠·LeRobot</span>
+    </button>
+  </div>
+  <div class="dirpanel active" id="dir-a" role="tabpanel" aria-labelledby="dirtab-a" data-dir="A" tabindex="0">
+    <h3 class="dir-h"><span class="dir-k">방향 A</span>손끝·장갑 부착형 박막 압력 센서 + IMU</h3>
     <p class="one">엄지·검지 손끝에 0.53 mm 필름 압력센서(FSR402)를 붙이고 손등에 6축 IMU(MPU6050)를 고정합니다. 시술 기구는 그대로 두고 사람 손만 측정합니다.</p>
     <div class="facts">
       <div><dt>비용</dt><dd><b>4~5만 원</b></dd></div>
@@ -459,8 +503,8 @@ figcaption{font-size:12px;line-height:1.65;color:var(--ink-3);margin-top:12px;pa
     </div>
   </div>
 
-  <h3>방향 B — 기구 직결형 6축 힘/토크 또는 로드셀 + IMU 클립</h3>
-  <div class="dir" style="border-top:0;padding-top:0">
+  <div class="dirpanel" id="dir-b" role="tabpanel" aria-labelledby="dirtab-b" data-dir="B" tabindex="0" hidden>
+    <h3 class="dir-h"><span class="dir-k">방향 B</span>기구 직결형 6축 힘/토크 또는 로드셀 + IMU 클립</h3>
     <p class="one">핸드피스·주사기 축에 소형 6축 F/T 센서나 로드셀을 넣고 IMU를 함께 붙입니다. 기구와 조직 사이에 실제로 걸리는 힘과 토크를 직접 잽니다.</p>
     <div class="facts">
       <div><dt>비용</dt><dd>6축은 <b>견적 필요</b>, DIY 로드셀은 2만 원 이하</dd></div>
@@ -497,8 +541,8 @@ figcaption{font-size:12px;line-height:1.65;color:var(--ink-3);margin-top:12px;pa
     </div>
   </div>
 
-  <h3>방향 C — 비전 기반 고해상도 촉각 센서 (GelSight·DIGIT·TacTip)</h3>
-  <div class="dir" style="border-top:0;padding-top:0">
+  <div class="dirpanel" id="dir-c" role="tabpanel" aria-labelledby="dirtab-c" data-dir="C" tabindex="0" hidden>
+    <h3 class="dir-h"><span class="dir-k">방향 C</span>비전 기반 고해상도 촉각 센서 (GelSight·DIGIT·TacTip)</h3>
     <p class="one">엘라스토머 젤 표면의 변형을 안쪽 카메라로 찍어 접촉 형상·힘·미끄럼을 추정합니다. 센서 표면 자체가 접촉면이 됩니다.</p>
     <div class="facts">
       <div><dt>비용</dt><dd>부품 원가 <b>$15</b>(DIGIT, 1000개 배치) + 가공·카메라</dd></div>
@@ -531,8 +575,8 @@ figcaption{font-size:12px;line-height:1.65;color:var(--ink-3);margin-top:12px;pa
     </div>
   </div>
 
-  <h3>방향 D — 멀티카메라 비전 + 동기화 파이프라인</h3>
-  <div class="dir" style="border-top:0;padding-top:0">
+  <div class="dirpanel" id="dir-d" role="tabpanel" aria-labelledby="dirtab-d" data-dir="D" tabindex="0" hidden>
+    <h3 class="dir-h"><span class="dir-k">방향 D</span>멀티카메라 비전 + 동기화 파이프라인</h3>
     <p class="one">2~4대의 카메라로 손과 기구를 찍고, 힘·IMU 신호와 한 클록으로 묶어 로봇 학습 표준 형식(LeRobot·ALOHA·UMI 계열)으로 저장합니다.</p>
     <div class="facts">
       <div><dt>비용</dt><dd><b>5~15만 원</b> (웹캠 + PC)</dd></div>
@@ -2826,6 +2870,84 @@ python qc.py data/session_*</pre>
       }
     });
   });
+
+  /* ---------- direction tabs (section 01) ---------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".dirtab"));
+  var panels = Array.prototype.slice.call(document.querySelectorAll(".dirpanel"));
+
+  function dirFromUrl() {
+    var q = null, m;
+    try {
+      q = new URLSearchParams(window.location.search).get("dir");
+    } catch (e) {
+      m = /[?&]dir=([A-Da-d])/.exec(window.location.search);
+      q = m ? m[1] : null;
+    }
+    if (q && /^[A-Da-d]$/.test(q)) return q.toUpperCase();
+    m = /^#(?:dir|tab|dirtab|panel)[-_]?([A-Da-d])$/.exec(window.location.hash || "");
+    return m ? m[1].toUpperCase() : null;
+  }
+
+  function syncUrl(dir) {
+    if (!window.history || !window.history.replaceState) return;
+    try {
+      var u = new URL(window.location.href);
+      u.searchParams.set("dir", dir);
+      var href = u.pathname + u.search;
+      if (!/^#(?:dir|tab|dirtab|panel)[-_]?[A-Da-d]$/.test(u.hash)) href += u.hash;
+      window.history.replaceState(null, "", href);
+    } catch (e) {}
+  }
+
+  function selectDir(dir, updateUrl) {
+    if (!tabs.length) return;
+    dir = String(dir || "A").toUpperCase();
+    var known = tabs.some(function (t) { return t.getAttribute("data-dir") === dir; });
+    if (!known) dir = "A";
+    tabs.forEach(function (t) {
+      var on = t.getAttribute("data-dir") === dir;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+    });
+    panels.forEach(function (p) {
+      var on = p.getAttribute("data-dir") === dir;
+      p.classList.toggle("active", on);
+      if (on) p.removeAttribute("hidden"); else p.setAttribute("hidden", "");
+    });
+    if (updateUrl) syncUrl(dir);
+  }
+
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () {
+      selectDir(t.getAttribute("data-dir"), true);
+    });
+    t.addEventListener("keydown", function (e) {
+      var n = null;
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") n = (i + 1) % tabs.length;
+      else if (e.key === "ArrowLeft" || e.key === "ArrowUp") n = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === "Home") n = 0;
+      else if (e.key === "End") n = tabs.length - 1;
+      if (n === null) return;
+      e.preventDefault();
+      tabs[n].focus();
+      selectDir(tabs[n].getAttribute("data-dir"), true);
+    });
+  });
+
+  if (tabs.length) {
+    var wanted = dirFromUrl();
+    selectDir(wanted || "A", false);
+    if (wanted) {
+      var bar = document.querySelector(".dirtabs");
+      if (bar) window.setTimeout(function () {
+        bar.scrollIntoView({ block: "center", behavior: "auto" });
+      }, 0);
+    }
+    window.addEventListener("hashchange", function () {
+      var h = dirFromUrl();
+      if (h) selectDir(h, false);
+    });
+  }
 
   /* ---------- active section in toc ---------- */
   var links = Array.prototype.slice.call(document.querySelectorAll(".toc a"));
