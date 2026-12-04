@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>의료 피지컬 AI의 임상 검증과 한국–메이요 공동연구 제안</title>
+<meta name="description" content="Mayo Clinic Chung Il Wi, M.D. 미팅 브리프. 의료 피지컬 AI 검증의 필요성, 현재 파이프라인, 역할 분담, 협업 3단계, 오늘의 질문 세 가지.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fcfcfa">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23fcfcfa'/%3E%3Cpath d='M3 12.5h10M3 8h6M3 3.5h10' stroke='%230d6b5d' stroke-width='1.1'/%3E%3C/svg%3E">
+<style>
+/* ==========================================================================
+   Mayo Clinic meeting brief — editorial. Hairlines, whitespace, typography.
+   No gradients, no rounded cards, no decorative bars, no dot grids.
+   ========================================================================== */
+
+:root{
+  --paper:#fcfcfa;
+  --paper-2:#f6f6f1;
+  --ink:#1b1e21;
+  --ink-2:#41474d;
+  --ink-3:#6c737a;
+  --ink-4:#8d949a;
+  --line:#dfe0d9;
+  --line-2:#e9e9e3;
+  --line-3:#f0f0eb;
+  --accent:#0d6b5d;
+  --accent-2:#0a554a;
+  --warn:#8a5a12;
+
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+
+  --wrap:1220px;
+  --pad:40px;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:17px;line-height:1.78;letter-spacing:-.004em;
+  word-break:keep-all;overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+::selection{background:rgba(13,107,93,.14)}
+h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-.022em;line-height:1.28}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+ol,ul,dl,dd,dt,figure,figcaption{margin:0;padding:0}
+li{list-style:none}
+strong{font-weight:600;color:var(--ink)}
+em{font-style:normal;color:var(--ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+img,svg{max-width:100%}
+svg{display:block}
+
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;border:1px solid var(--line);padding:10px 14px;font-size:13px;z-index:80}
+.skip:focus{left:12px;top:12px}
+
+/* ---------- top bar ---------- */
+
+.bar{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px}
+.bar-id{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-id b{color:var(--ink);font-weight:500}
+.bar-right{display:flex;align-items:center;gap:14px;flex:0 0 auto}
+.bar-ver{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--ink-4);white-space:nowrap}
+.bar-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--warn);border:1px solid rgba(138,90,18,.28);padding:3px 7px;white-space:nowrap}
+
+/* ---------- hero ---------- */
+
+.hero{padding:64px 0 44px}
+.kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin-bottom:24px}
+h1{font-size:clamp(2.05rem,4.1vw,3.15rem);line-height:1.16;letter-spacing:-.034em;margin-bottom:24px;max-width:26ch}
+h1 .sub{display:block;color:var(--ink-2);font-size:.48em;letter-spacing:-.018em;margin-top:14px;font-weight:500;line-height:1.5}
+.lede{font-size:17.5px;line-height:1.84;color:var(--ink-2);max-width:64ch}
+.lede strong{color:var(--ink)}
+.lede-2{font-size:15px;line-height:1.8;color:var(--ink-3);max-width:62ch;margin-top:16px}
+
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:40px;border-top:1px solid var(--line)}
+.meta div{padding:16px 20px 2px 0;border-right:1px solid var(--line-2);min-width:0}
+.meta div:last-child{border-right:0}
+.meta dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-4);margin-bottom:7px}
+.meta dd{font-size:12.5px;line-height:1.6;color:var(--ink-2)}
+.meta dd b{color:var(--ink);font-weight:500}
+
+/* ---------- layout ---------- */
+
+.main{display:grid;grid-template-columns:212px minmax(0,1fr);gap:62px;align-items:start;border-top:1px solid var(--line)}
+.article{min-width:0;padding-bottom:20px}
+
+/* ---------- left contents ---------- */
+
+.toc{padding:42px 0 0;position:sticky;top:56px}
+.toc-h{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-4);margin-bottom:14px}
+.toc li{border-top:1px solid var(--line-3)}
+.toc li:first-child{border-top:1px solid var(--line)}
+.toc a{display:flex;gap:10px;padding:10px 0;font-size:12.5px;line-height:1.5;color:var(--ink-3);transition:color .15s}
+.toc a:hover{color:var(--ink)}
+.toc a .n{font-family:var(--mono);font-size:10px;color:var(--ink-4);padding-top:2px;flex:0 0 auto;font-variant-numeric:tabular-nums}
+.toc a.on{color:var(--accent)}
+.toc a.on .n{color:var(--accent)}
+.toc-f{padding:16px 0 0;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;line-height:1.7;color:var(--ink-4)}
+
+/* ---------- sections ---------- */
+
+.sec{padding:60px 0 8px;border-top:1px solid var(--line);margin-top:52px}
+.sec:first-of-type{border-top:0;margin-top:38px;padding-top:38px}
+.sec-no{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--accent);display:block;margin-bottom:12px}
+h2{font-size:clamp(1.55rem,2.6vw,2.1rem);line-height:1.32;letter-spacing:-.028em;max-width:28ch;margin-bottom:18px}
+.sec-sub{font-size:16px;line-height:1.85;color:var(--ink-2);max-width:70ch;margin-bottom:38px}
+h3{font-size:17px;line-height:1.5;margin:0 0 8px}
+h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:36px 0 12px}
+.body p{font-size:16px;line-height:1.86;color:var(--ink-2);max-width:70ch}
+.body p + p{margin-top:13px}
+
+/* ---------- signal log ---------- */
+
+.log{border-top:1px solid var(--line);margin:0 0 6px}
+.log > div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:26px;padding:17px 0;border-bottom:1px solid var(--line-2)}
+.log dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--accent);padding-top:4px;font-variant-numeric:tabular-nums}
+.log dd{min-width:0;font-size:15px;line-height:1.75;color:var(--ink-2)}
+.log dd b{display:block;font-size:15.5px;color:var(--ink);font-weight:600;margin-bottom:2px}
+
+/* ---------- pull ---------- */
+
+.pull{margin:40px 0 0;padding:4px 0 4px 22px;border-left:2px solid var(--accent);max-width:30em}
+h1 .nw{white-space:nowrap}
+.pull q{quotes:none;display:block;text-wrap:balance;font-size:clamp(1.3rem,2.2vw,1.72rem);line-height:1.55;letter-spacing:-.026em;color:var(--ink);font-weight:600}
+.pull q::before,.pull q::after{content:""}
+.pull .who{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-4);margin-top:14px}
+
+/* ---------- vision blocks ---------- */
+
+.claim{border-top:1px solid var(--line);padding:30px 0 26px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:22px}
+.claim:first-of-type{margin-top:12px}
+.claim-n{font-family:var(--mono);font-size:14px;letter-spacing:.04em;color:var(--accent);padding-top:4px}
+.claim-body{min-width:0}
+.claim h3{font-size:19px;line-height:1.45;letter-spacing:-.026em;margin-bottom:14px;max-width:34ch}
+.claim p{font-size:15.5px;line-height:1.86;color:var(--ink-2);max-width:68ch}
+.claim p + p{margin-top:12px}
+.claim .ev{font-family:var(--mono);font-size:9.5px;letter-spacing:.03em;line-height:1.75;color:var(--ink-4);margin-top:14px;max-width:70ch}
+
+/* ---------- closing statement ---------- */
+
+.statement{border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:24px 0 22px;margin-top:36px;max-width:74ch}
+.statement p{font-size:16.5px;line-height:1.8;color:var(--ink)}
+.statement p + p{margin-top:10px;font-size:14.5px;color:var(--ink-3)}
+
+/* ---------- tables ---------- */
+
+.tbl{width:100%;border-collapse:collapse;margin-top:12px;table-layout:fixed}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:14px 18px 15px 0;border-bottom:1px solid var(--line-2)}
+.tbl thead th{font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-4);border-bottom:1px solid var(--line);padding-top:0;padding-bottom:10px;font-weight:400}
+.tbl tbody th{font-weight:500;font-size:14px;color:var(--ink);line-height:1.6}
+.tbl td{font-size:14px;line-height:1.7;color:var(--ink-2)}
+.tbl td em{font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;color:var(--accent);display:block;margin-top:5px;line-height:1.6}
+.tbl .dim{color:var(--ink-3)}
+.tbl col.c1{width:132px}
+.tbl col.c2{width:30%}
+
+/* ---------- verifier stack ---------- */
+
+.stack{border-top:1px solid var(--line);margin-top:14px}
+.stack > div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;padding:18px 0;border-bottom:1px solid var(--line-2);position:relative}
+.stack .k{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);padding-top:4px;line-height:1.6}
+.stack .v{min-width:0}
+.stack .v b{display:block;font-size:15px;line-height:1.6;color:var(--ink);font-weight:600}
+.stack .v span{display:block;font-family:var(--mono);font-size:10.5px;line-height:1.7;color:var(--ink-3);margin-top:4px}
+.stack .arrow{grid-column:1 / -1;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--ink-2);margin:0;padding:8px 0 8px 174px}
+
+/* ---------- benefits ---------- */
+
+.benefit{border-top:1px solid var(--line);padding:26px 0 24px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:20px}
+.benefit-n{font-family:var(--mono);font-size:15px;color:var(--accent-2);padding-top:2px;line-height:1.4}
+.benefit h3{font-size:18px;line-height:1.45;margin-bottom:12px;max-width:30ch;letter-spacing:-.024em}
+.benefit p{font-size:15.5px;line-height:1.86;color:var(--ink-2);max-width:68ch}
+.benefit p + p{margin-top:11px}
+.benefit .tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;color:var(--ink-4);display:block;margin-top:13px}
+
+/* ---------- not-asking ---------- */
+
+.na{border-top:1px solid var(--line);margin-top:14px;padding-top:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+.na > div{min-width:0}
+.na dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-4);margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--line-2)}
+.na dd{font-size:14px;line-height:1.72;color:var(--ink-2)}
+.na dd b{display:block;color:var(--ink);font-weight:600;margin-bottom:4px;font-size:14.5px}
+
+/* ---------- phases ---------- */
+
+.phase{border-top:1px solid var(--line);padding:26px 0 22px}
+.phase-top{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.phase-id{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;color:var(--accent)}
+.phase-when{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--ink-4)}
+.phase-name{font-size:15.5px;color:var(--ink);font-weight:600}
+.phase ul{border-top:1px solid var(--line-3);margin-top:2px}
+.phase li{position:relative;padding:9px 0 9px 18px;font-size:14.5px;line-height:1.75;color:var(--ink-2);border-bottom:1px solid var(--line-3)}
+.phase li:last-child{border-bottom:0}
+.phase li::before{content:"";position:absolute;left:0;top:1.03em;width:6px;height:1px;background:var(--ink-4)}
+.phase li b{color:var(--ink);font-weight:600}
+
+/* ---------- questions ---------- */
+
+.q{border-top:1px solid var(--line);padding:26px 0 24px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:20px}
+.q-n{font-family:var(--mono);font-size:min(1.9rem,4vw);line-height:1;color:var(--accent);letter-spacing:-.03em;padding-top:2px;font-variant-numeric:tabular-nums}
+.q p{font-size:clamp(1.02rem,1.5vw,1.18rem);line-height:1.7;color:var(--ink);max-width:54ch;letter-spacing:-.016em}
+.q .hint{font-size:13px;line-height:1.75;color:var(--ink-3);margin-top:10px;max-width:60ch;letter-spacing:0}
+
+/* ---------- footer ---------- */
+
+.foot{padding:30px 0 60px;border-top:1px solid var(--line);margin-top:30px}
+.foot-in{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.foot p{font-size:11.5px;line-height:1.75;color:var(--ink-4);max-width:64ch}
+.foot-mono{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-4);white-space:nowrap}
+
+/* ---------- responsive ---------- */
+
+@media (max-width:1080px){
+  .main{grid-template-columns:180px minmax(0,1fr);gap:40px}
+  .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .meta div{padding:15px 18px 12px 0;border-bottom:1px solid var(--line-2)}
+  .meta div:nth-child(2n){border-right:0}
+  .na{grid-template-columns:1fr;gap:26px}
+}
+
+@media (max-width:900px){
+  :root{--pad:22px}
+  .main{grid-template-columns:1fr;gap:0}
+  .toc{position:static;padding:30px 0 34px;border-bottom:1px solid var(--line)}
+  .toc ol{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}
+  .toc li:nth-child(2){border-top:1px solid var(--line)}
+  .toc a{padding:9px 0;font-size:12px}
+  .toc-f{display:none}
+  .sec:first-of-type{margin-top:0;padding-top:34px}
+}
+
+@media (max-width:680px){
+  :root{--pad:18px}
+  body{font-size:16px;line-height:1.72}
+  .hero{padding:52px 0 42px}
+  h1{font-size:clamp(1.78rem,7.2vw,2.3rem);letter-spacing:-.03em;max-width:none}
+  h1 .sub{font-size:.5em;margin-top:12px}
+  .lede{font-size:16px;line-height:1.8}
+  .lede-2{font-size:14.5px}
+  .meta{grid-template-columns:1fr;margin-top:34px}
+  .meta div{border-right:0;padding:13px 0 12px}
+  .meta div:last-child{border-bottom:0}
+  .bar-ver{display:none}
+  .bar-sub{display:none}
+  .bar-id{font-size:9px;letter-spacing:.08em}
+  .toc ol{grid-template-columns:1fr}
+  .toc li:nth-child(2){border-top:1px solid var(--line-3)}
+  .toc a{padding:11px 0}
+  .sec{padding:44px 0 6px;margin-top:40px}
+  h2{font-size:clamp(1.42rem,6.2vw,1.75rem);max-width:none}
+  .sec-sub{font-size:15px;margin-bottom:30px}
+  .log > div{grid-template-columns:1fr;gap:2px;padding:15px 0}
+  .log dt{padding-top:0}
+  .pull{padding-left:16px;margin-top:32px}
+  .pull q{font-size:1.24rem}
+  .claim{grid-template-columns:1fr;gap:6px;padding:24px 0 22px}
+  .claim-n{padding-top:0}
+  .claim h3{font-size:17.5px;max-width:none}
+  .claim p{font-size:15px}
+  .statement p{font-size:15.5px}
+  .tbl,.tbl tbody,.tbl tr,.tbl th,.tbl td{display:block;width:100%}
+  .tbl colgroup,.tbl thead{display:none}
+  .tbl tbody tr{padding:15px 0;border-bottom:1px solid var(--line-2)}
+  .tbl tbody th{border-bottom:0;padding:0 0 7px}
+  .tbl tbody td{border-bottom:0;padding:2px 0 4px;font-size:14px}
+  .tbl tbody td::before{content:attr(data-col);display:block;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-4);margin-bottom:2px}
+  .stack > div{grid-template-columns:1fr;gap:4px;padding:15px 0}
+  .stack .arrow{padding-left:0;margin:-2px 0 -2px}
+  .stack .k{padding-top:0}
+  .benefit{grid-template-columns:1fr;gap:6px;padding:22px 0 20px}
+  .benefit h3{font-size:17px}
+  .benefit p{font-size:15px}
+  .phase-top{gap:6px 12px}
+  .q{grid-template-columns:38px minmax(0,1fr);gap:14px;padding:22px 0 20px}
+  .q p{font-size:1.02rem}
+  .foot{padding:30px 0 50px}
+}
+
+/* ---------- print ---------- */
+
+@media print{
+  :root{--wrap:100%;--pad:0}
+  @page{margin:16mm 15mm}
+  html{scroll-behavior:auto}
+  body{background:#fff;font-size:10pt;line-height:1.62;color:#111}
+  .bar,.toc,.skip{display:none}
+  .hero{padding:0 0 10mm;border-bottom:1px solid #c8ccd0}
+  h1{font-size:23pt;margin-bottom:5mm;max-width:none}
+  .lede{font-size:10.5pt}
+  .meta{margin-top:7mm}
+  .main{display:block;border-top:0}
+  .sec{padding:7mm 0 4mm;margin-top:6mm}
+  .sec:first-of-type{margin-top:0;padding-top:0;border-top:0}
+  h2{font-size:15pt;max-width:none}
+  .claim,.benefit,.q,.phase,.log > div,.stack > div,.tbl tr{break-inside:avoid}
+  .pull{break-inside:avoid}
+  .foot{padding:6mm 0 0}
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<div class="bar">
+  <div class="wrap bar-in">
+    <span class="bar-id"><b>Medical Physical AI</b><span class="bar-sub"> / Mayo Clinic Meeting Brief</span></span>
+    <span class="bar-right">
+      <span class="bar-ver">2026-12-05</span>
+      <span class="bar-tag">Private · Noindex</span>
+    </span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Meeting brief · 화면 공유용 · 12분</p>
+    <h1>의료 피지컬 AI의 <span class="nw">임상 검증</span><span class="nw">(Clinical Validation)</span>과 <span class="nw">한국–메이요</span> 공동연구 제안<span class="sub">인제의대 본과 4학년 김가연 · Chung Il Wi, M.D. 미팅 브리프</span></h1>
+    <p class="lede">한국에서 하드웨어와 팬텀 모형, 임상 수집을 모두 해결해 오겠습니다. 메이요 클리닉과는 <strong>‘시술 AI를 병원에 들일 때 무엇으로 검증할 것인가’</strong>의 국제 기준과 논문을 함께 쓰고 싶습니다.</p>
+    <p class="lede-2">이 문서는 제안의 근거, 지금 손에 있는 것, 역할 분담, 그리고 오늘 여쭐 세 가지 질문만 담았습니다. 확인된 사실과 준비 중인 항목은 구분해 적었습니다.</p>
+    <dl class="meta">
+      <div><dt>상대</dt><dd><b>Chung Il Wi, M.D.</b><br>Mayo Clinic 소아청소년과 부교수<br>Children’s AI Program Scientific Director<br>AI Validation &amp; Stewardship Program Co-Director</dd></div>
+      <div><dt>연결</dt><dd>이종수 학장님–전영준 교수님 소개<br>전영준 교수님 연구실 부소장<br><span class="dim">2026-12-04 메일로 연결</span></dd></div>
+      <div><dt>문서</dt><dd>6절 · 화면 공유 기준 12분<br>질문 3개는 마지막 절</dd></div>
+      <div><dt>표기 원칙</dt><dd>확인된 사실과 준비 중인 항목을 구분<br>수치는 출처를 함께 표기</dd></div>
+    </dl>
+  </div>
+</header>
+
+<div class="wrap main" id="main">
+
+<nav class="toc" aria-label="문서 목차">
+  <p class="toc-h">Contents</p>
+  <ol>
+    <li><a href="#s01"><span class="n">01</span><span>왜 지금, 왜 검증인가</span></a></li>
+    <li><a href="#s02"><span class="n">02</span><span>이미 만들고 있는 것</span></a></li>
+    <li><a href="#s03"><span class="n">03</span><span>왜 메이요·위정일 교수님인가</span></a></li>
+    <li><a href="#s04"><span class="n">04</span><span>역할 분담</span></a></li>
+    <li><a href="#s05"><span class="n">05</span><span>협업 3단계</span></a></li>
+    <li><a href="#s06"><span class="n">06</span><span>오늘의 질문 세 가지</span></a></li>
+  </ol>
+  <p class="toc-f">인제의대 · 김가연<br>2026-12-05</p>
+</nav>
+
+<article class="article">
+
+<!-- ============================ 01 ============================ -->
+<section class="sec" id="s01">
+  <span class="sec-no">01</span>
+  <h2>왜 지금, 왜 의료 피지컬 AI의 검증인가</h2>
+  <p class="sec-sub">진단을 돕는 소프트웨어가 늘어날수록, 실제 치료 수요는 손이 필요한 시술로 모입니다. 그 병목을 다루는 기술이 병원 문을 통과하려면 아직 존재하지 않는 검증 기준이 먼저 필요합니다. 이 절은 그 판단을 네 개의 시장 신호와 세 가지 논리로 정리했습니다.</p>
+
+  <h4>병원 문 앞까지 온 것</h4>
+  <dl class="log">
+    <div>
+      <dt>2026-12-03</dt>
+      <dd><b>a16z, “Infinite Hands: Healthcare’s Robotics Moment”</b>2025년 로보틱스·피지컬 AI 스타트업에 약 280억 달러가 들어갔고, 이는 전년의 두 배입니다. 그중 의료·헬스케어 로보틱스는 7%로, 휴머노이드에 간 60억 달러의 3분의 1에도 미치지 못합니다. 저자들은 투자가 적은 까닭을 진입 장벽이 높은 데서 찾습니다.</dd>
+    </div>
+    <div>
+      <dt>2026</dt>
+      <dd><b>첫 자동 채혈 로봇 허가</b>채혈사 1명이 로봇 3대를 감독하는 방식으로 FDA 허가를 받았습니다. 채혈은 손끝 감각과 압력 조절이 성패를 가르는 대표적인 술기입니다.</dd>
+    </div>
+    <div>
+      <dt>2026</dt>
+      <dd><b>정형외과 수술실</b>미국 무릎 치환 수술 6건 중 1건은 로봇이 수술대에 들어갑니다. 절삭 각도를 로봇 팔이 유지하는 방식이고, 이미 표준 술식의 일부가 되었습니다.</dd>
+    </div>
+    <div>
+      <dt>2026</dt>
+      <dd><b>로봇 초음파</b>Vital Robotics, Faction 같은 회사가 초음파사 대신 로봇 팔이 심초음파를 잡는 제품을 상용화 단계로 밀고 있습니다. 프로브를 피부에 대는 힘과 각도가 영상 품질을 결정합니다.</dd>
+    </div>
+  </dl>
+
+  <div class="pull">
+    <q>수술 영상만으로는 그 시술이 잘됐는지 알 수 없다.</q>
+    <span class="who">a16z, Infinite Hands (2026-12-03)</span>
+  </div>
+
+  <div class="body" style="margin-top:26px">
+    <p>저자들은 영상에 수술 전 계획, 술자 주석, 기구 움직임, 수개월 뒤 추적 결과가 함께 붙어야 모델이 ‘계획대로 끝난 시술’과 ‘술자의 순간 판단으로 살린 시술’을 구분할 수 있다고 씁니다. 제가 Verifier라고 부르는 구조가 정확히 이 지점입니다. 영상과 힘, 그리고 임상 결과 판정이 같은 시간축에 있어야 한다는 뜻입니다.</p>
+  </div>
+
+  <h4>세 가지 판단</h4>
+
+  <div class="claim">
+    <span class="claim-n">Ⅰ</span>
+    <div class="claim-body">
+      <h3>텍스트 AI 다음 10년의 무대는 물리 세계이고, 그 정점은 의료 현장입니다.</h3>
+      <p>EHR 요약, 영상 판독, 진단 보조는 이미 병원 업무에 들어와 있고 검증 프레임워크도 빠르게 쌓이는 중입니다. 진단이 빨라지면 치료 수요가 늘고, 그 수요는 결국 사람의 손이 닿아야 하는 시술로 모입니다. 인력난과 지역 간 격차가 실제로 발생하는 지점도 여기입니다. 지방 병원에 영상 판독 AI를 넣는 일은 가능하지만, 그 병원에 없는 술자의 손을 대신할 방법은 아직 없습니다.</p>
+      <p>a16z도 이 글의 첫 문장을 “AI는 의료 지식을 민주화했지만, 병원에는 여전히 손이라는 물리적 병목이 남아 있다”로 시작합니다. 2025~2026년에 로봇 하드웨어와 범용 조작 모델(VLA)이 동시에 빠르게 성숙했고, 앞으로 5~10년 안에 병원에 들어올 가장 큰 기술 변화는 의사의 손을 보조하거나 재현하는 물리적 AI라고 봅니다.</p>
+      <span class="ev">근거 — a16z(2026-12-03) · 미국 무릎 치환 6건 중 1건 로봇 · 첫 자동 채혈 로봇 허가</span>
+    </div>
+  </div>
+
+  <div class="claim">
+    <span class="claim-n">Ⅱ</span>
+    <div class="claim-body">
+      <h3>하드웨어는 범용화됩니다. 남는 것은 촉각 데이터와 임상 안전 검증 기준입니다.</h3>
+      <p>로봇 팔과 힘 센서 가격은 내려가고 있고, 범용 조작 모델은 오픈소스로 풀리고 있습니다. 하드웨어를 만드는 일은 더 이상 몇몇 회사의 전유물이 아닙니다. 반면 로봇이 실제 조직을 다룰 때 필요한 지식은 다른 종류입니다. 얼마나 눌러야 안전한지, 조직 경계를 손끝으로 어떻게 구분하는지, 어떤 힘의 궤적이 합병증으로 이어지는지는 어느 데이터베이스에도 체계적으로 정리되어 있지 않습니다.</p>
+      <p>이 지식은 기구 끝단의 힘과 영상을 같은 시계로 기록하고, 전문의의 성공·실패 판정을 붙여야만 만들어집니다. 그래서 로봇을 잘 만든 회사도 병원 문턱에서 멈추는 지점은 대개 “이 로봇이 안전하다는 것을 무엇으로 보이는가”입니다. 그 기준과 데이터를 먼저 갖는 쪽이 다음 10년의 인프라를 갖게 됩니다.</p>
+      <span class="ev">근거 — a16z의 데이터·규제 해자 논의 · §02의 수집 구조</span>
+    </div>
+  </div>
+
+  <div class="claim">
+    <span class="claim-n">Ⅲ</span>
+    <div class="claim-body">
+      <h3>그 기준을 함께 세울 자리는 메이요 클리닉의 검증 프로그램입니다.</h3>
+      <p>메이요 클리닉의 AI Validation and Stewardship Program(AVSP)은 배포된 AI의 성능을 계속 감시하고, 편향을 줄이고, 임상·사업 가치가 유지되는지를 평가하는 파이프라인을 설계해 왔습니다(AMIA 2026 발표). 지금까지 다뤄 온 대상은 EHR, 자연어 처리, 예측 모델 같은 소프트웨어 AI입니다.</p>
+      <p>시술 동작과 힘, 촉각을 다루는 피지컬 AI는 이 프레임워크 안에 아직 축이 없습니다. 여기에 첫 데이터와 첫 루브릭을 가져오는 파트너가 된다면, 메이요는 다음 10년의 검증 표준에서 가장 앞선 사례를 갖게 됩니다. 저는 그 자리를 함께 열고 싶습니다.</p>
+      <span class="ev">근거 — AVSP, AMIA 2026 “Designing a Post-Deployment AI Evaluation Pipeline: A Health System Approach”</span>
+    </div>
+  </div>
+
+  <div class="statement">
+    <p>시장은 이미 움직이고 있고, 하드웨어는 빠르게 평준화되며, 검증 기준은 아직 비어 있습니다. 이 셋이 겹치는 자리에서 한국이 데이터를 만들고 메이요가 기준을 세우는 역할 분담이 가능하다고 봅니다.</p>
+    <p>제가 하려는 일은 그 분업의 첫 6개월을 준비하는 것입니다.</p>
+  </div>
+</section>
+
+<!-- ============================ 02 ============================ -->
+<section class="sec" id="s02">
+  <span class="sec-no">02</span>
+  <h2>이미 만들고 있는 것</h2>
+  <p class="sec-sub">말씀드린 구조를 팬텀 수준에서 먼저 만들고 있습니다. 아래는 현재 사양과 상태를 구분해 적은 것입니다. 지금 손에 있는 것만 보여드리겠습니다.</p>
+
+  <h4>데이터 파이프라인 v0.1</h4>
+  <table class="tbl">
+    <colgroup><col class="c1"><col><col class="c2"></colgroup>
+    <thead>
+      <tr><th scope="col">채널</th><th scope="col">사양</th><th scope="col">현재 상태</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">손끝 압력</th>
+        <td data-col="사양">FSR 3~5접점 · 100 Hz · 기구 손잡이 장착</td>
+        <td class="dim" data-col="현재 상태">수집기 실행 확인<br>실물 조립 검증 중</td>
+      </tr>
+      <tr>
+        <th scope="row">손목 자세</th>
+        <td data-col="사양">6축 IMU · 100 Hz · 각도·각속도</td>
+        <td class="dim" data-col="현재 상태">수집기 실행 확인<br>실물 조립 검증 중</td>
+      </tr>
+      <tr>
+        <th scope="row">영상</th>
+        <td data-col="사양">30 fps · 기구 시점 + 시술부 시점</td>
+        <td class="dim" data-col="현재 상태">웹캠 30 fps 수집 확인</td>
+      </tr>
+      <tr>
+        <th scope="row">시간 동기화</th>
+        <td data-col="사양">단일 클록 타임스탬프로 세 채널 정렬</td>
+        <td class="dim" data-col="현재 상태">합성 데이터 기준 동작<br>설계 목표 p95 10 ms, 실물 실측 예정</td>
+      </tr>
+      <tr>
+        <th scope="row">저장 포맷</th>
+        <td data-col="사양">로봇 학습 표준(LeRobot 계열) 정렬, 변환 스크립트</td>
+        <td class="dim" data-col="현재 상태">포맷 설계 완료<br>1월 구현</td>
+      </tr>
+      <tr>
+        <th scope="row">구성 비용</th>
+        <td data-col="사양">센서·보드·장착 부품 3만~6만 원</td>
+        <td class="dim" data-col="현재 상태">실구매 기준</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4>Verifier — 성공과 실패를 판정하는 두 번째 층</h4>
+  <div class="stack">
+    <div>
+      <span class="k">Layer 1</span>
+      <div class="v"><b>원천 물리 데이터</b><span>기구 끝단 힘·토크 · 손목 자세 · 영상 · 시술 로그</span></div>
+    </div>
+    <div class="arrow">↓ 같은 클록으로 정렬</div>
+    <div>
+      <span class="k">Layer 2</span>
+      <div class="v"><b>임상 판정</b><span>전문의 루브릭 · 성공/실패 · 합병증 · 재시술 · 소요 시간</span></div>
+    </div>
+    <div class="arrow">↓ 판정 라벨을 붙여 저장</div>
+    <div>
+      <span class="k">Output</span>
+      <div class="v"><b>학습과 검증에 같이 쓰는 데이터셋</b><span>로봇 학습용 포맷 + 병원 검증용 라벨을 한 구조에서</span></div>
+    </div>
+  </div>
+
+  <div class="body" style="margin-top:24px">
+    <p>로봇 회사는 1층만 있어도 학습은 할 수 있습니다. 그러나 병원은 2층 없이는 도입을 승인하기 어렵습니다. 두 층을 같은 시간축에 묶는 것이 제가 만들고 있는 데이터 인프라입니다.</p>
+  </div>
+
+  <h4>현장 추진 현황</h4>
+  <dl class="log">
+    <div>
+      <dt>2026-12-07</dt>
+      <dd><b>삼성전자 로보틱스 AI 그룹 엔지니어 미팅</b>모형 데모 사양과 센서 구성에 대한 조언을 받을 예정입니다. 상대가 먼저 연락해 잡힌 자리입니다.</dd>
+    </div>
+    <div>
+      <dt>2026-12</dt>
+      <dd><b>인제의대·백병원 교수진 자문 네트워크</b>복수 진료과에 협력 가능성을 타진하고 있습니다. 임상 루브릭을 함께 검토할 전문의를 확보하는 단계입니다.</dd>
+    </div>
+    <div>
+      <dt>2027 상반기</dt>
+      <dd><b>인제–치바대 교류 세미나</b>일본 루트의 첫 접점으로 준비하고 있습니다. 현장 데모와 데이터 공유가 목표입니다.</dd>
+    </div>
+    <div>
+      <dt>2027-01</dt>
+      <dd><b>의사국시 종료 직후 풀타임 전환</b>1월 중순부터 수집과 개발에 전일제로 들어갑니다. 2월 파일럿 데이터, 3월 이후 검증 라운드가 가능한 일정입니다.</dd>
+    </div>
+  </dl>
+</section>
+
+<!-- ============================ 03 ============================ -->
+<section class="sec" id="s03">
+  <span class="sec-no">03</span>
+  <h2>왜 메이요 클리닉 · 위정일 교수님인가</h2>
+  <p class="sec-sub">교수님께 요청드리는 것은 검증 기준 설계에 대한 자문과 공동 집필입니다. 환자 데이터도, 미국 IRB도, 개발비도 요청하지 않습니다. 그 조건에서 교수님 연구실에 남는 것을 세 가지로 정리했습니다.</p>
+
+  <div class="benefit">
+    <span class="benefit-n">①</span>
+    <div>
+      <h3>차세대 의료 AI 검증 표준의 첫 사례</h3>
+      <p>AVSP가 소프트웨어 AI를 넘어 시술·촉각 AI까지 다루는 첫 사례가 됩니다. 배포 후 평가 파이프라인에 물리 데이터 축을 붙이는 작업은 아직 어느 병원도 하지 않았습니다. 이 사례는 이후 메이요가 시술 로봇을 도입할 때 쓰이는 내부 기준이 되고, 대외적으로는 이 분야의 기준 문서가 됩니다.</p>
+      <p>논문 한 편보다 오래 남는 것은 방법론입니다. 검증 항목, 표본 설계, 판정 기준, 교차 검증 절차를 메이요 이름으로 먼저 정리해 두는 것이 이 제안의 핵심입니다.</p>
+      <span class="tag">교수님께 남는 것 — 검증 프레임워크의 새 축과 그 첫 저자 자리</span>
+    </div>
+  </div>
+
+  <div class="benefit">
+    <span class="benefit-n">②</span>
+    <div>
+      <h3>데이터·IRB 부담 없이 시작</h3>
+      <p>한국 팀이 팬텀 모형과 국내 비식별 데이터를 직접 수집합니다. 교수님은 검증 기준 설계와 다기관 교차 검증(Cross-site Validation) 자문에 집중하십니다. 첫 6개월에 미국 쪽 IRB 심의가 필요한 항목은 없습니다.</p>
+      <p>자문은 월 1회 30분 온라인으로 시작합니다. 교수님 연구실의 인력이나 예산을 쓰지 않습니다.</p>
+      <span class="tag">교수님께 남는 것 — 부담 없는 국제 협력 실적</span>
+    </div>
+  </div>
+
+  <div class="benefit">
+    <span class="benefit-n">③</span>
+    <div>
+      <h3>2027년 상반기 안에 나올 수 있는 공동 논문</h3>
+      <p>“팬텀 기반 시술 촉각·동작 데이터셋과 임상 Verifier 검증”은 데이터 50~100건으로 파일럿 논문이 가능한 주제입니다. 방법론이 명확하고, 새 IRB가 필요 없고, 결과가 예상과 달라도 데이터셋·프로토콜 논문으로 성립합니다. 리스크가 낮은 주제입니다.</p>
+      <p>2월 초 전영준 교수님이 복귀하시면 세 분 공저로 정리하는 그림을 그리고 있습니다.</p>
+      <span class="tag">교수님께 남는 것 — 1년 안에 확실히 남는 학술 성과</span>
+    </div>
+  </div>
+
+  <h4>요청하지 않는 것</h4>
+  <dl class="na">
+    <div>
+      <dt>데이터</dt>
+      <dd><b>환자 데이터 반출 없음</b>메이요 환자 기록을 쓰지 않습니다. 한국에서 비식별·동의 완료 데이터와 팬텀 데이터만 만듭니다.</dd>
+    </div>
+    <div>
+      <dt>심의</dt>
+      <dd><b>미국 IRB 신규 심의 없음</b>첫 단계는 팬텀과 국내 심의 범위 안에서 진행합니다. 필요해지는 시점에 교수님과 함께 판단합니다.</dd>
+    </div>
+    <div>
+      <dt>비용</dt>
+      <dd><b>개발비·인건비 요청 없음</b>하드웨어, 수집, 인건비는 한국 측이 부담합니다. 교수님께는 시간만 요청드립니다.</dd>
+    </div>
+  </dl>
+
+  <div class="body" style="margin-top:28px">
+    <p>논문의 저자와 데이터 권리는 파일럿 전에 문서로 정리하겠습니다. 원시 시계열과 상업적 권리는 한국 법인에, 요약·분석 결과와 방법론은 공동으로 두는 두 줄짜리 합의를 먼저 제안드립니다. 시작 전에 경계를 분명히 해 두는 편이 서로 편합니다.</p>
+  </div>
+</section>
+
+<!-- ============================ 04 ============================ -->
+<section class="sec" id="s04">
+  <span class="sec-no">04</span>
+  <h2>역할 분담</h2>
+  <p class="sec-sub">한국 팀이 물리 데이터를 만들고, 메이요가 그 데이터를 판정하는 기준을 세웁니다. 교수님이 직접 하실 일은 표 오른쪽에만 있습니다.</p>
+
+  <table class="tbl">
+    <colgroup><col class="c1"><col><col class="c2"></colgroup>
+    <thead>
+      <tr><th scope="col">항목</th><th scope="col">한국 팀 — 김가연 / 인제대 · 엔지니어링</th><th scope="col">메이요 — 위정일 교수님 / 연구실</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">하드웨어·센서</th>
+        <td data-col="한국 팀">기구 장착형 압력·IMU 모듈 설계와 조립</td>
+        <td class="dim" data-col="메이요">측정 항목과 주기 사양 검토</td>
+      </tr>
+      <tr>
+        <th scope="row">팬텀·모형</th>
+        <td data-col="한국 팀">술기별 팬텀 제작, 시나리오 설계</td>
+        <td class="dim" data-col="메이요">임상적으로 유효한 시나리오 선정 자문</td>
+      </tr>
+      <tr>
+        <th scope="row">데이터 수집</th>
+        <td data-col="한국 팀">한국 내 수집 운영, 품질 관리, 50~100건 확보</td>
+        <td class="dim" data-col="메이요">표본 규모·층화 기준 자문</td>
+      </tr>
+      <tr>
+        <th scope="row">IRB·동의</th>
+        <td data-col="한국 팀">국내 심의·동의 절차 수행</td>
+        <td class="dim" data-col="메이요">필요 시 자문 (미국 심의 없음)</td>
+      </tr>
+      <tr>
+        <th scope="row">파이프라인</th>
+        <td data-col="한국 팀">동기화, 포맷 변환, 저장, 로봇 학습 표준 정렬</td>
+        <td class="dim" data-col="메이요">산출물 검수</td>
+      </tr>
+      <tr>
+        <th scope="row">Verifier·루브릭</th>
+        <td data-col="한국 팀">루브릭 초안 작성, 전문의 인터뷰</td>
+        <td class="dim" data-col="메이요">루브릭 설계와 타당성 검토</td>
+      </tr>
+      <tr>
+        <th scope="row">Stewardship</th>
+        <td data-col="한국 팀">데이터 거버넌스 초안</td>
+        <td class="dim" data-col="메이요">AVSP 프레임워크 적용, 평가 설계</td>
+      </tr>
+      <tr>
+        <th scope="row">논문</th>
+        <td data-col="한국 팀">초고, 데이터, 분석</td>
+        <td class="dim" data-col="메이요">교신저자, 국제 검증</td>
+      </tr>
+      <tr>
+        <th scope="row">비용</th>
+        <td data-col="한국 팀">하드웨어·수집·인건비 전부</td>
+        <td class="dim" data-col="메이요">없음</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============================ 05 ============================ -->
+<section class="sec" id="s05">
+  <span class="sec-no">05</span>
+  <h2>협업 3단계</h2>
+  <p class="sec-sub">처음부터 큰 과제를 요청하지 않습니다. 30분 자문으로 시작해 데이터가 쌓이면 논문으로, 검증이 쌓이면 다기관으로 넓히는 순서입니다.</p>
+
+  <div class="phase">
+    <div class="phase-top">
+      <span class="phase-id">Phase 1</span>
+      <span class="phase-when">2026.12 – 2027.01</span>
+      <span class="phase-name">가벼운 시작</span>
+    </div>
+    <ul>
+      <li><b>월 1회 30분 온라인 자문.</b> 화상으로 방향만 확인합니다.</li>
+      <li><b>팬텀 파일럿 데이터 스펙과 Verifier 항목</b>에 대한 1차 피드백.</li>
+      <li>비용과 IRB 부담은 0. 서면 합의는 한 장으로 시작합니다.</li>
+    </ul>
+  </div>
+
+  <div class="phase">
+    <div class="phase-top">
+      <span class="phase-id">Phase 2</span>
+      <span class="phase-when">2027.02 – 04</span>
+      <span class="phase-name">공동 논문과 검증</span>
+    </div>
+    <ul>
+      <li><b>전영준 교수님 2월 초 복귀 후 합류.</b> 세 분 공저 구도로 정리합니다.</li>
+      <li><b>한국 팬텀·초기 데이터 50~100건</b>에 메이요 검증 기준을 적용합니다.</li>
+      <li>파일럿 논문 작성과 투고. 데이터셋·프로토콜 논문으로도 성립합니다.</li>
+    </ul>
+  </div>
+
+  <div class="phase">
+    <div class="phase-top">
+      <span class="phase-id">Phase 3</span>
+      <span class="phase-when">2027.05 –</span>
+      <span class="phase-name">글로벌 확장</span>
+    </div>
+    <ul>
+      <li><b>인제–치바 세미나</b>에서 공동 결과를 공유하고 일본 데이터를 붙입니다.</li>
+      <li><b>백병원–메이요 다기관 검증 트랙</b>으로 확장합니다.</li>
+      <li>미국 다기관 교차 검증 설계와 국제 표준 문서화.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================ 06 ============================ -->
+<section class="sec" id="s06">
+  <span class="sec-no">06</span>
+  <h2>오늘 여쭐 세 가지</h2>
+  <p class="sec-sub">오늘 결정을 부탁드리려는 자리가 아닙니다. 방향이 맞는지, 다음 30분을 열어도 되는지만 여쭙고 싶습니다.</p>
+
+  <div class="q">
+    <span class="q-n">01</span>
+    <div>
+      <p>AVSP 관점에서 외부에서 만든 물리·시술 AI 데이터를 검토할 때, 가장 먼저 요구하시는 검증 기준은 무엇입니까?</p>
+      <p class="hint">데이터 형식, 표본 설계, 판정 기준, 재현성 중 어디에서 막히는지가 궁금합니다.</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="q-n">02</span>
+    <div>
+      <p>내년 1~2월 한국 팬텀 데이터 50건을 모을 때, 어떤 라벨(Verifier)을 함께 기록해 두면 공동 논문과 검증으로 바로 이어질까요?</p>
+      <p class="hint">지금 찍어 두지 않으면 나중에 다시 모아야 하는 항목이 있다면 그것부터 알고 싶습니다.</p>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="q-n">03</span>
+    <div>
+      <p>2월 초 전영준 교수님 복귀 전까지, 월 1회 30분 자문 미팅으로 시작해도 괜찮으실까요?</p>
+      <p class="hint">첫 자문은 12월 넷째 주나 1월 첫째 주 중 편하신 때로 맞추겠습니다.</p>
+    </div>
+  </div>
+
+  <div class="statement" style="margin-top:34px;border-bottom:0">
+    <p>세 가지 중 하나만 답을 주셔도 다음 단계를 정할 수 있습니다. 나머지는 제가 준비해 다시 여쭙겠습니다.</p>
+    <p>시간 내주셔서 감사합니다.</p>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="foot-in">
+    <p>김가연 · 인제대학교 의과대학 본과 4학년 · 2026-12-05 작성<br>내부 미팅용 브리핑입니다. 검색 비공개(noindex)로 두었고, 외부에 공유하지 않습니다.</p>
+    <span class="foot-mono">Medical Physical AI / Mayo Brief</span>
+  </div>
+</footer>
+
+</article>
+</div>
+
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll(".toc a"));
+  var map = {};
+  links.forEach(function (a) {
+    var id = (a.getAttribute("href") || "").replace("#", "");
+    if (id) map[id] = a;
+  });
+  var sections = Object.keys(map).map(function (id) {
+    return document.getElementById(id);
+  }).filter(Boolean);
+
+  if ("IntersectionObserver" in window && sections.length) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        links.forEach(function (a) { a.classList.remove("on"); });
+        var a = map[entry.target.id];
+        if (a) a.classList.add("on");
+      });
+    }, { rootMargin: "-12% 0px -72% 0px", threshold: 0 });
+    sections.forEach(function (s) { io.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
