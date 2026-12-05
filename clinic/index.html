@@ -304,6 +304,7 @@ h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:
   .tbl tbody tr{padding:14px 0;border-bottom:1px solid var(--line-2)}
   .tbl tbody th{border-bottom:0;padding:0 0 7px}
   .tbl tbody td{border-bottom:0;padding:2px 0 4px;font-size:14px}
+  .tbl-1 tbody td::before{display:none}
   .tbl tbody td::before{content:attr(data-col);display:block;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-4);margin-bottom:2px}
   .zeros{grid-template-columns:1fr}
   .zeros > div{border-right:0;border-bottom:1px solid var(--line-2);padding:18px 0}
@@ -616,7 +617,7 @@ h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:
     </div>
   </div>
 
-  <table class="tbl" style="margin-top:22px">
+  <table class="tbl tbl-1" style="margin-top:22px">
     <colgroup><col class="c1"><col></colgroup>
     <thead>
       <tr><th scope="col">항목</th><th scope="col">내용</th></tr>
