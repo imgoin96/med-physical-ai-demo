@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>대표원장님의 시술 기준을 병원의 교육 자산으로 · 4주 파일럿 제안</title>
+<meta name="description" content="대표원장님의 시술 손감각을 기록해 병원의 교육 자료로 남기는 4주 파일럿 제안. 환자 비접촉, 시술 시간 변화 없이 30~50건으로 진행합니다.">
+<meta property="og:title" content="대표원장님의 시술 기준을 병원의 교육 자산으로">
+<meta property="og:description" content="환자 비접촉 · 시술 시간 변화 없이 30~50건으로 완성하는 술기 표준화 4주 파일럿">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fcfcfa">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23fcfcfa'/%3E%3Cpath d='M3 12.5h10M3 8h6M3 3.5h10' stroke='%230d6b5d' stroke-width='1.1'/%3E%3C/svg%3E">
+<style>
+/* ==========================================================================
+   Clinic pilot proposal — editorial. Hairlines, whitespace, typography.
+   No gradients, no rounded cards, no decorative bars, no dot grids.
+   ========================================================================== */
+
+:root{
+  --paper:#fcfcfa;
+  --paper-2:#f6f6f1;
+  --ink:#1b1e21;
+  --ink-2:#41474d;
+  --ink-3:#6c737a;
+  --ink-4:#8d949a;
+  --line:#dfe0d9;
+  --line-2:#e9e9e3;
+  --line-3:#f0f0eb;
+  --accent:#0d6b5d;
+  --accent-2:#0a554a;
+
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+
+  --wrap:1180px;
+  --pad:40px;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:17px;line-height:1.78;letter-spacing:-.004em;
+  word-break:keep-all;overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+::selection{background:rgba(13,107,93,.14)}
+h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-.022em;line-height:1.28}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+ol,ul,dl,dd,dt,figure,figcaption{margin:0;padding:0}
+li{list-style:none}
+strong{font-weight:600;color:var(--ink)}
+em{font-style:normal;color:var(--ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+img,svg{max-width:100%}
+svg{display:block}
+
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;border:1px solid var(--line);padding:10px 14px;font-size:13px;z-index:80}
+.skip:focus{left:12px;top:12px}
+
+/* ---------- top bar ---------- */
+
+.bar{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px}
+.bar-id{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-id b{color:var(--ink);font-weight:500}
+.bar-right{display:flex;align-items:center;gap:14px;flex:0 0 auto}
+.bar-ver{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--ink-4);white-space:nowrap}
+.bar-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);border:1px solid var(--line);padding:3px 7px;white-space:nowrap}
+
+/* ---------- hero ---------- */
+
+.hero{padding:62px 0 42px}
+.kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin-bottom:24px}
+h1{font-size:clamp(2rem,4vw,3.05rem);line-height:1.18;letter-spacing:-.034em;margin-bottom:22px;max-width:24ch}
+h1 .sub{display:block;color:var(--ink-2);font-size:.44em;letter-spacing:-.016em;margin-top:16px;font-weight:500;line-height:1.55}
+.lede{font-size:17.5px;line-height:1.86;color:var(--ink-2);max-width:62ch}
+.lede strong{color:var(--ink)}
+.lede-2{font-size:14.5px;line-height:1.8;color:var(--ink-3);max-width:60ch;margin-top:16px}
+
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:38px;border-top:1px solid var(--line)}
+.meta div{padding:16px 20px 2px 0;border-right:1px solid var(--line-2);min-width:0}
+.meta div:last-child{border-right:0}
+.meta dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-4);margin-bottom:7px}
+.meta dd{font-size:12.5px;line-height:1.6;color:var(--ink-2)}
+.meta dd b{color:var(--ink);font-weight:500}
+
+/* ---------- layout ---------- */
+
+.main{display:grid;grid-template-columns:206px minmax(0,1fr);gap:58px;align-items:start;border-top:1px solid var(--line)}
+.article{min-width:0;padding-bottom:20px}
+
+/* ---------- left contents ---------- */
+
+.toc{padding:42px 0 0;position:sticky;top:56px}
+.toc-h{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-4);margin-bottom:14px}
+.toc li{border-top:1px solid var(--line-3)}
+.toc li:first-child{border-top:1px solid var(--line)}
+.toc a{display:flex;gap:10px;padding:10px 0;font-size:12.5px;line-height:1.5;color:var(--ink-3);transition:color .15s}
+.toc a:hover{color:var(--ink)}
+.toc a .n{font-family:var(--mono);font-size:10px;color:var(--ink-4);padding-top:2px;flex:0 0 auto;font-variant-numeric:tabular-nums}
+.toc a.on{color:var(--accent)}
+.toc a.on .n{color:var(--accent)}
+.toc-f{padding:16px 0 0;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;line-height:1.7;color:var(--ink-4)}
+
+/* ---------- sections ---------- */
+
+.sec{padding:58px 0 8px;border-top:1px solid var(--line);margin-top:50px}
+.sec:first-of-type{border-top:0;margin-top:38px;padding-top:36px}
+.sec-no{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--accent);display:block;margin-bottom:12px}
+h2{font-size:clamp(1.5rem,2.5vw,2.02rem);line-height:1.34;letter-spacing:-.028em;max-width:26ch;margin-bottom:16px}
+.sec-sub{font-size:16px;line-height:1.86;color:var(--ink-2);max-width:68ch;margin-bottom:36px}
+h3{font-size:17px;line-height:1.5;margin:0 0 8px}
+h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:38px 0 12px}
+.body p{font-size:16px;line-height:1.88;color:var(--ink-2);max-width:68ch}
+.body p + p{margin-top:13px}
+.body .note{font-size:13.5px;line-height:1.8;color:var(--ink-4);max-width:68ch;margin-top:18px;padding-top:14px;border-top:1px solid var(--line-2)}
+
+/* ---------- signal log ---------- */
+
+.log{border-top:1px solid var(--line);margin:0 0 6px}
+.log > div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:26px;padding:19px 0 20px;border-bottom:1px solid var(--line-2)}
+.log dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.03em;color:var(--accent);padding-top:4px;font-variant-numeric:tabular-nums;line-height:1.6}
+.log dd{min-width:0;font-size:15px;line-height:1.8;color:var(--ink-2)}
+.log dd b{display:block;font-size:15.5px;color:var(--ink);font-weight:600;margin-bottom:3px}
+.log dd .read{display:block;margin-top:8px;font-size:14.5px;line-height:1.78;color:var(--ink-2)}
+.log dd .read i{font-style:normal;color:var(--ink-3);font-size:13.5px;margin-right:5px}
+.log dd .ev{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.02em;line-height:1.7;color:var(--ink-4);margin-top:9px}
+
+/* ---------- pull ---------- */
+
+.pull{margin:36px 0 0;padding:4px 0 4px 20px;border-left:2px solid var(--accent);max-width:32em}
+.pull q{quotes:none;display:block;text-wrap:balance;font-size:clamp(1.22rem,2vw,1.5rem);line-height:1.6;letter-spacing:-.024em;color:var(--ink);font-weight:600}
+.pull q::before,.pull q::after{content:""}
+
+/* ---------- figure ---------- */
+
+.fig{margin:6px 0 0;padding:22px 20px 18px;border:1px solid var(--line);background:#fff}
+.fig svg{width:100%;height:auto}
+.legend{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-top:14px;font-size:11px;letter-spacing:.02em;color:var(--ink-3);line-height:1.6}
+.legend span{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.legend i{display:inline-block;width:20px;height:0;border-top:2px solid var(--accent)}
+.legend i.b{border-top:1.5px dashed var(--ink-4)}
+.legend .note{color:var(--ink-4);white-space:normal}
+.fig-cap{margin-top:12px;font-size:12.5px;line-height:1.7;color:var(--ink-3);max-width:64ch}
+
+/* ---------- benefits ---------- */
+
+.benefit{border-top:1px solid var(--line);padding:26px 0 24px;display:grid;grid-template-columns:42px minmax(0,1fr);gap:20px}
+.benefit-n{font-family:var(--mono);font-size:15px;color:var(--accent);padding-top:2px;line-height:1.4}
+.benefit h3{font-size:18px;line-height:1.45;margin-bottom:12px;max-width:32ch;letter-spacing:-.024em}
+.benefit p{font-size:15.5px;line-height:1.88;color:var(--ink-2);max-width:66ch}
+.benefit p + p{margin-top:11px}
+
+/* ---------- tables ---------- */
+
+.tbl{width:100%;border-collapse:collapse;margin-top:12px;table-layout:fixed}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:14px 18px 15px 0;border-bottom:1px solid var(--line-2)}
+.tbl thead th{font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-4);border-bottom:1px solid var(--line);padding-top:0;padding-bottom:10px;font-weight:400}
+.tbl tbody th{font-weight:500;font-size:14px;color:var(--ink);line-height:1.6}
+.tbl td{font-size:14px;line-height:1.72;color:var(--ink-2)}
+.tbl .dim{color:var(--ink-3)}
+.tbl col.c1{width:132px}
+.tbl col.c2{width:22%}
+.tbl-note{font-size:12.5px;line-height:1.7;color:var(--ink-4);margin-top:12px;max-width:66ch}
+
+/* ---------- steps ---------- */
+
+.phase{border-top:1px solid var(--line);padding:24px 0 22px}
+.phase-top{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.phase-id{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;color:var(--accent)}
+.phase-when{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--ink-4)}
+.phase-name{font-size:15.5px;color:var(--ink);font-weight:600}
+.phase ul{border-top:1px solid var(--line-3);margin-top:2px}
+.phase li{position:relative;padding:9px 0 9px 17px;font-size:14.5px;line-height:1.8;color:var(--ink-2);border-bottom:1px solid var(--line-3)}
+.phase li:last-child{border-bottom:0}
+.phase li::before{content:"";position:absolute;left:0;top:1.05em;width:6px;height:1px;background:var(--ink-4)}
+.phase li b{color:var(--ink);font-weight:600}
+
+/* ---------- zeros ---------- */
+
+.zeros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:12px}
+.zeros > div{padding:22px 22px 22px 0;border-right:1px solid var(--line-2);min-width:0}
+.zeros > div:last-child{border-right:0;padding-right:0}
+.zeros .n{font-family:var(--mono);font-size:clamp(1.8rem,3.6vw,2.4rem);color:var(--accent);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.zeros .k{display:block;font-size:13.5px;color:var(--ink);margin-top:10px;font-weight:600}
+.zeros .d{display:block;font-size:12.5px;color:var(--ink-3);line-height:1.65;margin-top:5px}
+
+/* ---------- deliverables ---------- */
+
+.deliver{border-top:1px solid var(--line);padding:22px 0 22px;display:grid;grid-template-columns:46px minmax(0,1fr);gap:18px}
+.deliver-n{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--accent);padding-top:6px}
+.deliver h3{font-size:17.5px;line-height:1.45;margin-bottom:7px;letter-spacing:-.022em;max-width:34ch}
+.deliver p{font-size:14.8px;line-height:1.82;color:var(--ink-2);max-width:64ch}
+
+/* ---------- next steps ---------- */
+
+.next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;border-top:1px solid var(--line);padding-top:20px;margin-top:14px}
+.next > div{min-width:0}
+.next .n{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--accent);display:block;margin-bottom:8px}
+.next b{display:block;font-size:14.5px;color:var(--ink);font-weight:600;margin-bottom:5px;line-height:1.55}
+.next p{font-size:13.5px;line-height:1.72;color:var(--ink-3)}
+
+/* ---------- faq ---------- */
+
+.faq{border-top:1px solid var(--line)}
+.faq > div{padding:17px 0 18px;border-bottom:1px solid var(--line-2)}
+.faq dt{font-size:15.5px;font-weight:600;color:var(--ink);margin-bottom:7px;line-height:1.6}
+.faq dd{font-size:14.8px;line-height:1.82;color:var(--ink-2);max-width:66ch}
+
+/* ---------- cta ---------- */
+
+.cta{margin-top:34px;border-top:1px solid var(--ink);padding:26px 0 0;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.cta-txt{max-width:44ch}
+.cta-txt b{display:block;font-size:16.5px;color:var(--ink);font-weight:600;margin-bottom:6px;letter-spacing:-.02em}
+.cta-txt p{font-size:13.5px;line-height:1.7;color:var(--ink-3)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#fff;font-size:14.5px;font-weight:600;padding:13px 20px;border:1px solid var(--accent);white-space:nowrap;transition:background .15s}
+.btn:hover{background:var(--accent-2)}
+.btn .arw{font-size:13px;opacity:.85}
+
+/* ---------- footer ---------- */
+
+.foot{padding:30px 0 60px;border-top:1px solid var(--line);margin-top:34px}
+.foot-in{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.foot p{font-size:11.5px;line-height:1.75;color:var(--ink-4);max-width:66ch}
+.foot-mono{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-4);white-space:nowrap}
+
+@media (min-width:1600px){
+  :root{--wrap:1280px;--pad:48px}
+  .main{grid-template-columns:228px minmax(0,1fr);gap:66px}
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width:1080px){
+  .main{grid-template-columns:176px minmax(0,1fr);gap:40px}
+  .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .meta div{padding:15px 18px 12px 0;border-bottom:1px solid var(--line-2)}
+  .meta div:nth-child(2n){border-right:0}
+}
+
+@media (max-width:900px){
+  :root{--pad:22px}
+  .main{grid-template-columns:1fr;gap:0}
+  .toc{position:static;padding:28px 0 32px;border-bottom:1px solid var(--line)}
+  .toc ol{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}
+  .toc li:nth-child(2){border-top:1px solid var(--line)}
+  .toc a{padding:9px 0;font-size:12px}
+  .toc-f{display:none}
+  .sec:first-of-type{margin-top:0;padding-top:32px}
+  .next{grid-template-columns:1fr;gap:20px}
+}
+
+@media (max-width:680px){
+  :root{--pad:18px}
+  body{font-size:16px;line-height:1.74}
+  .hero{padding:50px 0 40px}
+  h1{font-size:clamp(1.72rem,7vw,2.2rem);letter-spacing:-.03em;max-width:none}
+  h1 .sub{font-size:.46em;margin-top:13px}
+  .lede{font-size:16px;line-height:1.82}
+  .lede-2{font-size:14px}
+  .meta{grid-template-columns:1fr;margin-top:32px}
+  .meta div{border-right:0;padding:13px 0 12px}
+  .meta div:last-child{border-bottom:0}
+  .bar-ver{display:none}
+  .bar-sub{display:none}
+  .bar-id{font-size:9px;letter-spacing:.08em}
+  .toc ol{grid-template-columns:1fr}
+  .toc li:nth-child(2){border-top:1px solid var(--line-3)}
+  .toc a{padding:11px 0}
+  .sec{padding:42px 0 6px;margin-top:38px}
+  h2{font-size:clamp(1.4rem,6vw,1.7rem);max-width:none}
+  .sec-sub{font-size:15px;margin-bottom:28px}
+  .log > div{grid-template-columns:1fr;gap:2px;padding:16px 0}
+  .log dt{padding-top:0}
+  .log dd{font-size:14.5px}
+  .log dd .read{font-size:14px}
+  .pull{padding-left:16px;margin-top:30px}
+  .pull q{font-size:1.16rem}
+  .fig{padding:14px 12px 12px}
+  .legend{font-size:10.5px;gap:14px}
+  .benefit{grid-template-columns:1fr;gap:6px;padding:22px 0 20px}
+  .benefit h3{font-size:17px}
+  .benefit p{font-size:15px}
+  .tbl,.tbl tbody,.tbl tr,.tbl th,.tbl td{display:block;width:100%}
+  .tbl colgroup,.tbl thead{display:none}
+  .tbl tbody tr{padding:14px 0;border-bottom:1px solid var(--line-2)}
+  .tbl tbody th{border-bottom:0;padding:0 0 7px}
+  .tbl tbody td{border-bottom:0;padding:2px 0 4px;font-size:14px}
+  .tbl tbody td::before{content:attr(data-col);display:block;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-4);margin-bottom:2px}
+  .zeros{grid-template-columns:1fr}
+  .zeros > div{border-right:0;border-bottom:1px solid var(--line-2);padding:18px 0}
+  .zeros > div:last-child{border-bottom:0}
+  .zeros .n{font-size:2rem}
+  .phase-top{gap:6px 12px}
+  .phase li{font-size:14px}
+  .deliver{grid-template-columns:1fr;gap:6px;padding:20px 0}
+  .deliver-n{padding-top:0}
+  .deliver h3{font-size:16.5px}
+  .cta{flex-direction:column;align-items:flex-start;gap:18px}
+  .btn{width:100%;justify-content:center}
+  .foot{padding:28px 0 48px}
+}
+
+/* ---------- print ---------- */
+
+@media print{
+  :root{--wrap:100%;--pad:0}
+  @page{margin:16mm 15mm}
+  html{scroll-behavior:auto}
+  body{background:#fff;font-size:10pt;line-height:1.6;color:#111}
+  .bar,.toc,.skip,.cta .btn{display:none}
+  .hero{padding:0 0 9mm;border-bottom:1px solid #c8ccd0}
+  h1{font-size:22pt;margin-bottom:5mm;max-width:none}
+  .lede{font-size:10.5pt}
+  .meta{margin-top:6mm}
+  .main{display:block;border-top:0}
+  .sec{padding:7mm 0 3mm;margin-top:6mm}
+  .sec:first-of-type{margin-top:0;padding-top:0;border-top:0}
+  h2{font-size:14.5pt;max-width:none}
+  h2,h3,h4{break-after:avoid}
+  .log > div,.phase,.zeros,.fig,.tbl tr,.deliver,.faq > div{break-inside:avoid}
+  .next{grid-template-columns:repeat(3,1fr)}
+  .foot{padding:6mm 0 0}
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<div class="bar">
+  <div class="wrap bar-in">
+    <span class="bar-id"><b>Medical Physical AI</b><span class="bar-sub"> / 미용의원 파일럿 제안</span></span>
+    <span class="bar-right">
+      <span class="bar-ver">2026-12-05</span>
+      <span class="bar-tag">Private · Noindex</span>
+    </span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">대표원장님께 드리는 제안 · 6분</p>
+    <h1>대표원장님의 시술 기준을<br>병원의 교육 자산으로<span class="sub">환자 비접촉 · 시술 시간 변화 없이 30~50건으로 완성하는 술기 표준화 4주 파일럿</span></h1>
+    <p class="lede">대표원장님이 시술하실 때 기구에 걸리는 힘과 각도, 속도를 기록합니다. 그 값으로 새로 합류하신 원장님이 <strong>같은 기준에서 출발할 수 있는 자료</strong>를 만듭니다. 파일럿 비용은 없고, 시술 방식과 시간은 그대로입니다.</p>
+    <p class="lede-2">지난번에 말씀드린 파일럿을 한 장으로 정리했습니다. 근거가 되는 기업 자료에는 확인 날짜를 붙였고, 측정값의 해석은 사실과 구분해 적었습니다.</p>
+    <dl class="meta">
+      <div><dt>대상</dt><dd><b>대표원장님 1인</b><br>신규 원장님 1~2인</dd></div>
+      <div><dt>범위</dt><dd>시술 1종<br>실제 시술 30~50건</dd></div>
+      <div><dt>기간</dt><dd>병원 진행 4주<br>리포트 작성 2주</dd></div>
+      <div><dt>비용</dt><dd><b>파일럿 무상</b><br>장비·센서 저희 준비</dd></div>
+    </dl>
+  </div>
+</header>
+
+<div class="wrap main" id="main">
+
+<nav class="toc" aria-label="문서 목차">
+  <p class="toc-h">Contents</p>
+  <ol>
+    <li><a href="#s01"><span class="n">01</span><span>왜 지금 손감각 표준화인가</span></a></li>
+    <li><a href="#s02"><span class="n">02</span><span>병원 안에서 달라지는 것</span></a></li>
+    <li><a href="#s03"><span class="n">03</span><span>4주 파일럿과 병원 부담</span></a></li>
+    <li><a href="#s04"><span class="n">04</span><span>받으시는 자료와 다음 단계</span></a></li>
+    <li><a href="#s05"><span class="n">05</span><span>미리 답해 두는 질문</span></a></li>
+  </ol>
+  <p class="toc-f">인제의대 · 김가연<br>2026-12-05</p>
+</nav>
+
+<article class="article">
+
+<!-- ============================ 01 ============================ -->
+<section class="sec" id="s01">
+  <span class="sec-no">01</span>
+  <h2>왜 지금 손감각 표준화인가</h2>
+  <p class="sec-sub">미용의료기기 회사들이 지난 1년 사이 공개한 자료를 확인했습니다. 다섯 곳 모두 화면과 에너지 전달을 더 정밀하게 다루는 쪽으로 움직이고 있습니다. 그 자료들에서 아직 숫자로 남지 않는 항목이 하나 있습니다. 기구를 쥔 손이 만드는 힘과 각도입니다.</p>
+
+  <h4>최근 1년, 기업들이 공개한 방향</h4>
+  <dl class="log">
+    <div>
+      <dt>2026-08-20</dt>
+      <dd>
+        <b>멀츠 에스테틱스 · 울쎄라피 프라임</b>
+        DeepSEE 탐촉자로 피부 1.5mm·3mm·4.5mm 층을 실시간 영상으로 보면서 시술합니다. See·Plan·Treat(S.P.T.) 프로토콜은 환자별 조직 깊이를 확인하고 계획과 전달 내역을 기록하는 방식입니다. 8월 20일 공개된 PRIME VizApp은 이 트레이닝 프로그램의 코스 자료를 오프라인에서 볼 수 있게 만든 교육 앱입니다.
+        <span class="read"><i>제가 읽은 지점</i>접촉이 충분한지는 화면에 어두운 세로 줄이 보이는지로 판단합니다. 술자가 가한 압력의 크기와 같은 자리에 머문 시간은 수치로 남지 않습니다.</span>
+        <span class="ev">출처 — Merz Aesthetics, Ultherapy PRIME Instructions for Use(DeepSEE) · ultherapy.com(깊이별 탐촉자·S.P.T.) · Google Play, PRIME VizApp 출시 2026-08-20</span>
+      </dd>
+    </div>
+    <div>
+      <dt>2026-03-18</dt>
+      <dd>
+        <b>제이시스메디칼 · 자동시술추천 프로젝트</b>
+        혁신개발팀 손영현 연구원이 채용 인터뷰에서 의료 데이터와 AI로 의료진의 시술 방향 판단을 돕는 알고리즘을 개발한다고 밝혔습니다. 진행 중인 자동시술추천 프로젝트에서는 팀원들이 만든 알고리즘 모듈을 하나로 연결했습니다. 같은 회사 덴서티 알파팁은 펄스마다 피부 임피던스를 실시간으로 보정합니다.
+        <span class="read"><i>제가 읽은 지점</i>장비 안에서 에너지 전달을 맞추는 정밀도는 이미 펄스 단위까지 와 있습니다. 시술 방향을 판단하는 입력값은 영상과 설정값, 임피던스입니다.</span>
+        <span class="ev">출처 — 제이시스메디칼 채용 홈페이지 직무 인터뷰(career.jeisys.com/itv12, 2026-03-18) · 의학신문 2025-10-30</span>
+      </dd>
+    </div>
+    <div>
+      <dt>2025-12-08</dt>
+      <dd>
+        <b>비올메디칼 · 시술 로그 기반 AI</b>
+        이은천 대표가 인터뷰에서 시술 로그를 분석해 에너지 세팅을 추천하고 사후 반응을 모니터링하는 AI 기능을 도입하고 있다고 말했습니다. AI가 의사를 대체하는 것이 아니라 시술의 안전성과 일관성을 높이는 보조 지능이라는 설명입니다.
+        <span class="read"><i>제가 읽은 지점</i>로그에 쌓이는 값은 장비 설정과 사용 이력입니다. 시술하는 동안 손이 만든 힘은 그 로그에 들어가지 않습니다.</span>
+        <span class="ev">출처 — DBR(동아비즈니스리뷰) 2025-12-08 인터뷰</span>
+      </dd>
+    </div>
+    <div>
+      <dt>2026-11-30</dt>
+      <dd>
+        <b>원텍 · 접촉 판독과 AI 공동 R&amp;D</b>
+        올리지오는 피부 저항과 접촉, 온도 변화를 실시간으로 읽어 출력을 조절한다고 회사가 밝혔습니다. 11월 30일에는 미국 리플렉션 AI에 70억 원 투자를 추진하며 자사 의료기기에 적용할 AI 기술의 공동 R&amp;D 기회를 모색한다고 알렸습니다.
+        <span class="read"><i>제가 읽은 지점</i>접촉을 읽는 센서는 이미 장비 안에 있습니다. 그 센서가 읽는 값은 피부 쪽 상태이고, 술자가 손으로 가한 힘은 다른 층입니다.</span>
+        <span class="ev">출처 — 원텍 보도자료 2026-11-25 · 전자신문·뉴시스·한국경제 2026-11-30</span>
+      </dd>
+    </div>
+    <div>
+      <dt>2026-02-10</dt>
+      <dd>
+        <b>클래시스 · 차세대 AI 제어</b>
+        조직 반응과 온도 변화, 출력 안정성을 더 정밀하게 관리하는 차세대 AI 제어 기술을 연구하고 있다고 밝혔습니다. 같은 달 인터뷰에서는 색소 장비 리팟에 AI가 병변을 자동 인식해 조사하는 VSLS 기술이 적용돼 있다고 설명했습니다.
+        <span class="read"><i>제가 읽은 지점</i>관리 대상은 조직 반응과 출력입니다. 병변 인식처럼 화면에서 판단할 수 있는 일은 AI가 맡고 있습니다.</span>
+        <span class="ev">출처 — 서울경제·전자신문 2026-02-10 · 메디칼타임즈 2026-02-26</span>
+      </dd>
+    </div>
+  </dl>
+
+  <div class="pull">
+    <q>장비는 출력과 화면을 남깁니다. 손이 만든 힘과 성공의 기준은 아직 병원에 숫자로 남지 않습니다.</q>
+  </div>
+
+  <h4>다섯 곳을 읽고 남은 한 칸</h4>
+  <div class="body" style="margin-top:14px">
+    <p>다섯 회사의 방향은 같습니다. 출력과 화면, 에너지 전달의 재현성을 높이는 일입니다. 그 자료들에서 아직 수치로 남지 않은 항목이 있습니다. 술자가 기구를 쥐고 가한 힘의 크기, 기구의 기울기, 부위를 넘어가는 속도, 같은 자리에 머문 시간, 그리고 이 시술이 잘 됐다고 판정하는 기준입니다.</p>
+    <p>이 값은 장비 회사가 만들 수 없습니다. 실제 시술이 이루어지는 병원에서만 기록됩니다. 먼저 기록한 병원은 자기 병원의 시술 기준을 숫자로 갖게 됩니다.</p>
+    <p class="note">앞의 다섯 건은 공개 자료로 확인한 사실이고, 날짜는 기사 게시일이나 앱 공개일 기준입니다. 마지막 두 문단과 각 항목의 ‘제가 읽은 지점’은 제 해석입니다. 파일럿에서 확인하려는 것은 이 값이 원장 간 차이를 실제로 보여주는지입니다.</p>
+  </div>
+</section>
+
+<!-- ============================ 02 ============================ -->
+<section class="sec" id="s02">
+  <span class="sec-no">02</span>
+  <h2>병원 안에서 달라지는 것</h2>
+  <p class="sec-sub">파일럿에서 만드는 자료는 세 자리에 쓰입니다. 신규 원장님 교육, 대표원장님께 예약이 모이는 구조, 원내 술기 기준 정리입니다. 아래 도식은 비교 자료가 어떤 모습인지 보여드리기 위한 개념 도식입니다.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 520 300" role="img" aria-labelledby="figT figD">
+      <title id="figT">대표원장님과 신규 원장님의 접촉 압력 비교 개념 도식</title>
+      <desc id="figD">대표원장님의 접촉 압력은 기준 범위 안에서 고르게 유지되고, 신규 원장님의 압력은 시술 중반에 기준보다 낮아졌다가 후반에 높아지는 모습을 나타낸 개념 도식입니다. 실제 측정값이 아닙니다.</desc>
+
+      <!-- 기준 범위 -->
+      <rect x="46" y="96" width="458" height="52" fill="#0d6b5d" opacity="0.07"/>
+      <line x1="46" y1="96" x2="504" y2="96" stroke="#0d6b5d" stroke-width="1" stroke-dasharray="3 4" opacity="0.45"/>
+      <line x1="46" y1="148" x2="504" y2="148" stroke="#0d6b5d" stroke-width="1" stroke-dasharray="3 4" opacity="0.45"/>
+      <text x="500" y="88" text-anchor="end" font-size="13" fill="#0d6b5d" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif">대표원장님 기준 범위</text>
+
+      <!-- 축 -->
+      <line x1="46" y1="238" x2="504" y2="238" stroke="#dfe0d9" stroke-width="1"/>
+      <text x="46" y="34" font-size="13" fill="#8d949a" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif">접촉 압력</text>
+
+      <!-- 대표원장 -->
+      <path d="M46 124 C 84 118, 116 130, 152 126 S 216 132, 252 124 S 316 130, 352 122 S 424 128, 460 124 S 490 126, 504 126"
+            fill="none" stroke="#0d6b5d" stroke-width="2" stroke-linecap="round"/>
+      <!-- 신규 원장 -->
+      <path d="M46 136 C 82 152, 112 168, 150 178 S 212 186, 250 178 S 318 158, 356 134 S 424 108, 462 100 S 490 98, 504 98"
+            fill="none" stroke="#8d949a" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round"/>
+
+      <!-- 주석 -->
+      <line x1="182" y1="182" x2="182" y2="206" stroke="#c9cac4" stroke-width="1"/>
+      <line x1="182" y1="206" x2="140" y2="206" stroke="#c9cac4" stroke-width="1"/>
+      <text x="140" y="226" font-size="12.5" fill="#6c737a" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif">기준보다 낮게 유지된 구간</text>
+
+      <line x1="462" y1="100" x2="462" y2="74" stroke="#c9cac4" stroke-width="1"/>
+      <text x="458" y="66" text-anchor="end" font-size="12.5" fill="#6c737a" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif">뒤로 갈수록 높아짐</text>
+
+      <!-- x축 라벨 -->
+      <g font-size="12.5" fill="#8d949a" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif">
+        <text x="46" y="260">볼 안쪽</text>
+        <text x="176" y="260" text-anchor="middle">볼 바깥</text>
+        <text x="326" y="260" text-anchor="middle">턱선</text>
+        <text x="504" y="260" text-anchor="end">목</text>
+      </g>
+      <g stroke="#e9e9e3" stroke-width="1">
+        <line x1="46" y1="238" x2="46" y2="244"/>
+        <line x1="176" y1="238" x2="176" y2="244"/>
+        <line x1="326" y1="238" x2="326" y2="244"/>
+        <line x1="504" y1="238" x2="504" y2="244"/>
+      </g>
+    </svg>
+    <div class="legend">
+      <span><i></i>대표원장님</span>
+      <span><i class="b"></i>신규 원장님</span>
+      <span class="note">개념 도식이며 실제 측정값이 아닙니다. 파일럿에서는 같은 방식을 실제 기록으로 비교한 표를 드립니다.</span>
+    </div>
+    <figcaption class="fig-cap">압력 외에도 기구 기울기, 이동 속도, 구간별 리듬을 같은 방식으로 겹쳐 봅니다. 리포트에는 성함 대신 구분 기호를 쓰고, 원내에서만 확인하십니다.</figcaption>
+  </figure>
+
+  <div class="benefit" style="margin-top:34px">
+    <span class="benefit-n">Ⅰ</span>
+    <div>
+      <h3>새로 오신 원장님이 기준에 도달하는 시간</h3>
+      <p>지금 교육은 옆에서 시술을 보여드리고 설명하는 방식입니다. 비교 자료가 있으면 어느 부위, 어느 구간에서 차이가 나는지 먼저 짚을 수 있습니다. 반복해서 설명하시던 시간이 확인하는 시간으로 바뀝니다.</p>
+      <p>온보딩 기간이 얼마나 줄어드는지는 파일럿에서 참여 원장님의 시술 기록을 같은 기준으로 비교해 보여드립니다.</p>
+    </div>
+  </div>
+
+  <div class="benefit">
+    <span class="benefit-n">Ⅱ</span>
+    <div>
+      <h3>대표원장님께 모이는 예약</h3>
+      <p>결과 편차가 큰 항목일수록 예약은 대표원장님께 모입니다. 편차를 줄이는 첫 단계는 기준을 숫자로 아는 일입니다. 기준이 있으면 병원 전체가 같은 수준으로 시술할 수 있는 범위가 넓어집니다.</p>
+      <p>이 효과의 크기는 어떤 시술을 파일럿 대상으로 정하느냐에 따라 달라집니다. 건수가 많고 원장 간 차이가 큰 항목이 먼저입니다.</p>
+    </div>
+  </div>
+
+  <div class="benefit">
+    <span class="benefit-n">Ⅲ</span>
+    <div>
+      <h3>병원에 남는 교육 자산</h3>
+      <p>리포트와 가이드는 원내 교육 자료로 쓰십니다. 원장님이 늘어나도 같은 출발선에서 시작할 수 있고, 기준을 다시 설명하는 일이 줄어듭니다.</p>
+      <p>자료는 병원에 남습니다. 시술 방식과 판단은 그대로 병원의 것이고, 저희가 보유하는 것은 센서와 분석 기술입니다.</p>
+    </div>
+  </div>
+
+  <h4>파일럿에서 비교하는 항목</h4>
+  <table class="tbl">
+    <colgroup><col class="c1"><col class="c2"><col></colgroup>
+    <thead>
+      <tr><th scope="col">항목</th><th scope="col">단위</th><th scope="col">비교 방식</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">부위별 접촉 압력</th><td data-col="단위">N (뉴턴)</td><td data-col="비교 방식">부위마다 기준 범위를 정하고 신규 원장님 값과의 차이를 표시합니다</td></tr>
+      <tr><th scope="row">기구 기울기</th><td data-col="단위">도 (°)</td><td data-col="비교 방식">부위별 평균 각도와 시술 중 흔들림을 함께 봅니다</td></tr>
+      <tr><th scope="row">이동 속도</th><td data-col="단위">mm/s</td><td data-col="비교 방식">한 구간을 넘어가는 속도를 비교합니다</td></tr>
+      <tr><th scope="row">머문 시간과 리듬</th><td data-col="단위">초</td><td data-col="비교 방식">같은 자리에 에너지를 전달한 시간과 반복 간격을 봅니다</td></tr>
+      <tr><th scope="row">시술 순서</th><td data-col="단위">순서</td><td data-col="비교 방식">부위를 도는 순서와 반복 횟수를 비교합니다</td></tr>
+    </tbody>
+  </table>
+  <p class="tbl-note">측정 항목과 단위는 사용하는 기구와 정하신 시술에 맞춰 준비 단계에서 확정합니다. 위 표는 리프팅 시술을 기준으로 예를 든 것입니다.</p>
+</section>
+
+<!-- ============================ 03 ============================ -->
+<section class="sec" id="s03">
+  <span class="sec-no">03</span>
+  <h2>4주 파일럿과 병원 부담</h2>
+  <p class="sec-sub">병원에서 진행하는 기간은 4주입니다. 준비 1주, 실제 시술 기록 3주입니다. 이후 2주 동안 리포트를 만들어 전달드립니다. 기간과 건수는 병원 일정에 맞춰 조정합니다.</p>
+
+  <div class="phase">
+    <div class="phase-top">
+      <span class="phase-id">Step 1</span>
+      <span class="phase-when">1주</span>
+      <span class="phase-name">준비</span>
+    </div>
+    <ul>
+      <li><b>시술 1종을 정합니다.</b> 건수가 많고 원장 간 편차가 큰 항목이 적합합니다. 리프팅, 필러, 스킨부스터 중에서 고르시면 됩니다.</li>
+      <li><b>쓰시는 핸드피스에 20g 이하 모듈을 붙입니다.</b> 원장님이 직접 잡아보시고 불편한 점을 그 자리에서 조정합니다.</li>
+      <li><b>부착과 분리는 저희가 합니다.</b> 시술 전 확인에 5분이 걸립니다.</li>
+    </ul>
+  </div>
+
+  <div class="phase">
+    <div class="phase-top">
+      <span class="phase-id">Step 2</span>
+      <span class="phase-when">3주</span>
+      <span class="phase-name">기록</span>
+    </div>
+    <ul>
+      <li><b>실제 시술 30~50건에서 기록합니다.</b> 힘, 기울기, 이동 속도, 구간별 리듬을 남깁니다.</li>
+      <li><b>시술 중에 조작하실 것은 없습니다.</b> 평소처럼 시술하시면 됩니다.</li>
+      <li><b>기본은 영상 없이 신호만 기록합니다.</b> 환자분 피부에 닿는 센서는 없습니다.</li>
+    </ul>
+  </div>
+
+  <div class="phase">
+    <div class="phase-top">
+      <span class="phase-id">Step 3</span>
+      <span class="phase-when">2주</span>
+      <span class="phase-name">리포트</span>
+    </div>
+    <ul>
+      <li><b>대표원장님 시술 기준 리포트를 만듭니다.</b> 부위별 압력 범위, 기울기, 이동 속도, 구간별 리듬을 정리합니다.</li>
+      <li><b>신규 원장님 시술과 비교한 표를 만듭니다.</b> 어느 구간에서 차이가 나는지 표시합니다.</li>
+      <li><b>리포트를 가지고 한 번 검토합니다.</b> 원장님 의견을 반영해 원내 가이드 초안을 마무리합니다.</li>
+    </ul>
+  </div>
+
+  <h4>병원에 드리는 부담</h4>
+  <div class="zeros">
+    <div>
+      <span class="n">0원</span>
+      <span class="k">파일럿 비용</span>
+      <span class="d">30~50건 무상. 센서와 기록 장치는 저희가 준비합니다.</span>
+    </div>
+    <div>
+      <span class="n">0분</span>
+      <span class="k">시술 중 추가 시간</span>
+      <span class="d">모듈 확인 5분은 시술 전에 따로 합니다.</span>
+    </div>
+    <div>
+      <span class="n">0건</span>
+      <span class="k">환자 개인정보</span>
+      <span class="d">차트를 열람하지 않고 얼굴도 촬영하지 않습니다.</span>
+    </div>
+  </div>
+
+  <table class="tbl" style="margin-top:22px">
+    <colgroup><col class="c1"><col></colgroup>
+    <thead>
+      <tr><th scope="col">항목</th><th scope="col">내용</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">비용</th><td data-col="내용">파일럿 30~50건은 무상입니다. 도입 여부와 조건은 결과 자료를 보신 뒤에 정하시고, 정식 조건은 별도로 협의합니다.</td></tr>
+      <tr><th scope="row">시술 시간</th><td data-col="내용">변화 없음. 시술 중 조작은 없고, 준비 확인에 5분이 걸립니다.</td></tr>
+      <tr><th scope="row">환자 접촉</th><td data-col="내용">없음. 센서는 기구에만 붙이고 환자분 피부에 닿지 않습니다.</td></tr>
+      <tr><th scope="row">환자 정보</th><td data-col="내용">수집하지 않습니다. 진료기록과 차트를 열람하지 않고, 기본은 영상 없이 센서 신호만 기록합니다.</td></tr>
+      <tr><th scope="row">장비와 인력</th><td data-col="내용">요청하지 않습니다. 센서, 기록 장치, 팬텀은 저희가 준비합니다.</td></tr>
+      <tr><th scope="row">공개 범위</th><td data-col="내용">원장님 성함과 병원명은 대외 자료에 쓰지 않습니다. 원외로 반출하지 않는 조건으로도 진행할 수 있습니다.</td></tr>
+      <tr><th scope="row">중단</th><td data-col="내용">언제든 중단하실 수 있습니다. 중단하시면 수집한 자료를 파기합니다.</td></tr>
+      <tr><th scope="row">원장님이 하실 일</th><td data-col="내용">시술 전 모듈 확인 5분, 리포트 검토 때 의견 주시는 것. 이 둘입니다.</td></tr>
+    </tbody>
+  </table>
+  <p class="tbl-note">파일럿 기간과 건수는 병원 사정에 맞춰 줄이거나 늘릴 수 있습니다. 휴진일이나 진료 종료 후 30분만 내주시면 진행 방법을 먼저 설명드립니다.</p>
+</section>
+
+<!-- ============================ 04 ============================ -->
+<section class="sec" id="s04">
+  <span class="sec-no">04</span>
+  <h2>파일럿 뒤에 받으시는 자료</h2>
+  <p class="sec-sub">리포트는 원내 교육 자료로 쓰십니다. 도입 여부는 자료를 보신 뒤에 정하시면 되고, 그때까지 어떤 의무도 생기지 않습니다.</p>
+
+  <div class="deliver">
+    <span class="deliver-n">01</span>
+    <div>
+      <h3>대표원장님 술기 기준 요약 리포트</h3>
+      <p>부위별 압력 범위, 기구 기울기, 이동 속도, 구간별 리듬을 표와 문장으로 정리합니다. 원장님이 평소 시술하시는 방식을 숫자로 옮긴 자료입니다.</p>
+    </div>
+  </div>
+  <div class="deliver">
+    <span class="deliver-n">02</span>
+    <div>
+      <h3>의료진별 편차 비교표</h3>
+      <p>신규 원장님의 시술 기록을 같은 기준으로 겹쳐 봅니다. 어느 부위, 어느 구간에서 차이가 나는지 한눈에 보이도록 표시합니다.</p>
+    </div>
+  </div>
+  <div class="deliver">
+    <span class="deliver-n">03</span>
+    <div>
+      <h3>원내 교육용 가이드 초안</h3>
+      <p>새로 합류하신 원장님이 처음 시술할 때 참고할 자료입니다. 원장님 검토를 거쳐 병원 양식으로 다듬으실 수 있습니다.</p>
+    </div>
+  </div>
+  <div class="deliver">
+    <span class="deliver-n">04</span>
+    <div>
+      <h3>협력 의향서(LOI) 초안</h3>
+      <p>법적 구속력이 없는 한 장 문서입니다. 다음 단계로 갈지 정하실 때 쓰시면 되고, 서명하지 않으셔도 파일럿 결과는 그대로 드립니다.</p>
+    </div>
+  </div>
+
+  <h4>다음 단계</h4>
+  <div class="next">
+    <div>
+      <span class="n">01</span>
+      <b>방문 설명 20분</b>
+      <p>편하신 요일로 찾아뵙고, 장비 실물이나 사진을 보여드립니다.</p>
+    </div>
+    <div>
+      <span class="n">02</span>
+      <b>시술과 참여 원장님 확정</b>
+      <p>시술 1종과 참여하실 원장님을 정하시면 준비에 1주가 걸립니다.</p>
+    </div>
+    <div>
+      <span class="n">03</span>
+      <b>기록 시작</b>
+      <p>기록 3주가 끝나고 2주 뒤에 리포트를 가지고 다시 뵙습니다.</p>
+    </div>
+  </div>
+
+  <div class="cta">
+    <div class="cta-txt">
+      <b>파일럿 문의</b>
+      <p>오픈카톡으로 연락 주시면 방문 일정을 맞추겠습니다. 파일럿 조건은 병원 일정에 맞춰 조정합니다.</p>
+    </div>
+    <a class="btn" href="https://open.kakao.com/o/sskYeyxh" target="_blank" rel="noopener noreferrer">오픈카톡으로 문의 <span class="arw" aria-hidden="true">↗</span></a>
+  </div>
+</section>
+
+<!-- ============================ 05 ============================ -->
+<section class="sec" id="s05">
+  <span class="sec-no">05</span>
+  <h2>미리 답해 두는 질문</h2>
+  <p class="sec-sub">방문 전에 궁금하실 만한 것을 먼저 적었습니다. 더 있으시면 연락 주시면 그 자리에서 답하겠습니다.</p>
+
+  <dl class="faq">
+    <div>
+      <dt>시술 중에 제가 할 일이 있나요</dt>
+      <dd>없습니다. 모듈 부착과 분리는 저희가 하고, 시술 전 확인에 5분이 걸립니다. 시술 중에는 평소처럼 하시면 됩니다.</dd>
+    </div>
+    <div>
+      <dt>환자분이 달라진 것을 느끼나요</dt>
+      <dd>기본은 영상 없이 센서 신호만 기록해서 환자분이 보시는 변화가 없습니다. 영상이 필요한 경우에는 시술 부위만 국소 촬영하고 환자분 서면 동의를 받은 뒤 진행합니다.</dd>
+    </div>
+    <div>
+      <dt>병원 노하우가 밖으로 나가나요</dt>
+      <dd>리포트는 원내 교육용입니다. 대외 자료에는 원장님 성함과 병원명을 쓰지 않고, 외부에는 병원을 특정할 수 없는 통계만 씁니다. 원외 반출을 하지 않는 조건으로도 진행할 수 있습니다.</dd>
+    </div>
+    <div>
+      <dt>나중에 돈을 내야 하나요</dt>
+      <dd>파일럿은 무상입니다. 이후 도입 여부와 조건은 결과 자료를 보시고 정하시면 되고, 정식 조건은 별도 협의로 정합니다.</dd>
+    </div>
+    <div>
+      <dt>연구 심의(IRB)가 필요한가요</dt>
+      <dd>모형과 기구 신호를 다루는 단계이고 환자 진료에 개입하지 않습니다. 기관 연구로 확장할 때는 그때 별도 절차를 밟습니다.</dd>
+    </div>
+    <div>
+      <dt>센서가 시술을 방해하지 않나요</dt>
+      <dd>무게 20g 이하 모듈을 기구에 붙이는 방식입니다. 준비 단계에서 원장님이 직접 잡아보시고 불편하시면 그 자리에서 조정하거나 중단합니다.</dd>
+    </div>
+  </dl>
+
+  <div class="body" style="margin-top:30px">
+    <p class="note" style="border-top:1px solid var(--line);margin-top:0">이 페이지는 파일럿을 설명하기 위한 제안 자료이며 계약 문서가 아닙니다. 금액, 기간, 권리는 실제 계약에서 정합니다.</p>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="foot-in">
+    <p>김가연 · 인제대학교 의과대학 의학과 본과 4학년 · 2026-12-05 작성<br>대표원장님께 드리는 제안용 페이지입니다. 검색 비공개(noindex)로 두었고, 링크는 필요한 분께만 전달합니다.</p>
+    <span class="foot-mono">Medical Physical AI / Clinic Pilot</span>
+  </div>
+</footer>
+
+</article>
+</div>
+
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll(".toc a"));
+  var map = {};
+  links.forEach(function (a) {
+    var id = (a.getAttribute("href") || "").replace("#", "");
+    if (id) map[id] = a;
+  });
+  var sections = Object.keys(map).map(function (id) {
+    return document.getElementById(id);
+  }).filter(Boolean);
+
+  if ("IntersectionObserver" in window && sections.length) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        links.forEach(function (a) { a.classList.remove("on"); });
+        var a = map[entry.target.id];
+        if (a) a.classList.add("on");
+      });
+    }, { rootMargin: "-12% 0px -72% 0px", threshold: 0 });
+    sections.forEach(function (s) { io.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
