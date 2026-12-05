@@ -85,7 +85,8 @@ h1 .sub{display:block;color:var(--ink-2);font-size:.44em;letter-spacing:-.016em;
 .lede-2{font-size:14.5px;line-height:1.8;color:var(--ink-3);max-width:60ch;margin-top:16px}
 
 .meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:38px;border-top:1px solid var(--line)}
-.meta div{padding:16px 20px 2px 0;border-right:1px solid var(--line-2);min-width:0}
+.meta div{padding:16px 20px 2px 16px;border-right:1px solid var(--line-2);min-width:0}
+.meta div:first-child{padding-left:0}
 .meta div:last-child{border-right:0}
 .meta dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-4);margin-bottom:7px}
 .meta dd{font-size:12.5px;line-height:1.6;color:var(--ink-2)}
@@ -226,7 +227,8 @@ h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:
 @media (max-width:1040px){
   .main{grid-template-columns:172px minmax(0,1fr);gap:38px}
   .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .meta div{padding:15px 18px 12px 0;border-bottom:1px solid var(--line-2)}
+  .meta div{padding:15px 18px 12px 16px;border-bottom:1px solid var(--line-2)}
+  .meta div:nth-child(odd){padding-left:0}
   .meta div:nth-child(2n){border-right:0}
   .tox-d{grid-template-columns:1fr;gap:18px}
 }
