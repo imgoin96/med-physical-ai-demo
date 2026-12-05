@@ -276,7 +276,7 @@ h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:
   .tbl tbody th{border-bottom:0;padding:0 0 8px;font-size:14.5px}
   .tbl tbody td{border-bottom:0;padding:3px 0 5px;font-size:14px}
   .tbl tbody td::before{content:attr(data-col);display:block;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-4);margin-bottom:2px}
-  .tbl tbody td:empty{display:none}
+  .tbl tbody td:empty,.tbl tbody td.nil{display:none}
   .tbl .num{white-space:normal}
 
   .steps li{grid-template-columns:28px minmax(0,1fr);gap:12px;padding:14px 0}
@@ -799,29 +799,29 @@ h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:
               <tr>
                 <th>창업</th>
                 <td class="num" data-col="대표">100.0%</td>
-                <td class="num" data-col="CTO">—</td>
-                <td class="num" data-col="옵션풀">—</td>
-                <td class="num" data-col="시드">—</td>
-                <td class="num" data-col="프리A">—</td>
-                <td class="num" data-col="시리즈A">—</td>
+                <td class="num nil" data-col="CTO">—</td>
+                <td class="num nil" data-col="옵션풀">—</td>
+                <td class="num nil" data-col="시드">—</td>
+                <td class="num nil" data-col="프리A">—</td>
+                <td class="num nil" data-col="시리즈A">—</td>
               </tr>
               <tr>
                 <th>CTO 20% 부여</th>
                 <td class="num" data-col="대표">80.0%</td>
                 <td class="num" data-col="CTO">20.0%</td>
-                <td class="num" data-col="옵션풀">—</td>
-                <td class="num" data-col="시드">—</td>
-                <td class="num" data-col="프리A">—</td>
-                <td class="num" data-col="시리즈A">—</td>
+                <td class="num nil" data-col="옵션풀">—</td>
+                <td class="num nil" data-col="시드">—</td>
+                <td class="num nil" data-col="프리A">—</td>
+                <td class="num nil" data-col="시리즈A">—</td>
               </tr>
               <tr>
                 <th>옵션풀 10%</th>
                 <td class="num" data-col="대표">72.0%</td>
                 <td class="num" data-col="CTO">18.0%</td>
                 <td class="num" data-col="옵션풀">10.0%</td>
-                <td class="num" data-col="시드">—</td>
-                <td class="num" data-col="프리A">—</td>
-                <td class="num" data-col="시리즈A">—</td>
+                <td class="num nil" data-col="시드">—</td>
+                <td class="num nil" data-col="프리A">—</td>
+                <td class="num nil" data-col="시리즈A">—</td>
               </tr>
               <tr>
                 <th>시드 15%<br><span class="dim">3억, 프리밸류 17억</span></th>
@@ -829,8 +829,8 @@ h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:
                 <td class="num" data-col="CTO">15.3%</td>
                 <td class="num" data-col="옵션풀">8.5%</td>
                 <td class="num" data-col="시드">15.0%</td>
-                <td class="num" data-col="프리A">—</td>
-                <td class="num" data-col="시리즈A">—</td>
+                <td class="num nil" data-col="프리A">—</td>
+                <td class="num nil" data-col="시리즈A">—</td>
               </tr>
               <tr>
                 <th>프리A 20%<br><span class="dim">10억, 프리밸류 40억</span></th>
@@ -839,7 +839,7 @@ h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:
                 <td class="num" data-col="옵션풀">6.8%</td>
                 <td class="num" data-col="시드">12.0%</td>
                 <td class="num" data-col="프리A">20.0%</td>
-                <td class="num" data-col="시리즈A">—</td>
+                <td class="num nil" data-col="시리즈A">—</td>
               </tr>
               <tr>
                 <th>시리즈A 20%<br><span class="dim">30억, 프리밸류 120억</span></th>
