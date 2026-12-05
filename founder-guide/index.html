@@ -165,8 +165,9 @@ h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:
 
 /* ---------- figure ---------- */
 
-.fig{margin:20px 0 0;padding:22px 20px 16px;border:1px solid var(--line);background:#fff}
-.fig svg{width:100%;max-width:620px;height:auto;margin:0 auto}
+.fig{margin:20px 0 0}
+.fig-frame{padding:22px 20px 18px;border:1px solid var(--line);background:#fff}
+.fig svg{width:100%;height:auto}
 .fig text{font-family:var(--sans);fill:#8d949a}
 .fig .t-mm{font-size:12px;font-family:var(--mono);letter-spacing:.04em}
 .fig .t-lb{font-size:13px;fill:#6c737a}
@@ -266,8 +267,7 @@ h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:
   h3{font-size:17px}
   .brief li{grid-template-columns:28px minmax(0,1fr);gap:12px;padding:14px 0}
   .brief p{font-size:14.5px}
-  .fig{padding:14px 12px 12px}
-  .fig svg{max-width:none}
+  .fig-frame{padding:14px 12px 10px}
   .fig .t-mm{font-size:17px}
   .fig .t-lb{font-size:18px}
   .fig .t-em{font-size:17px}
@@ -469,6 +469,7 @@ h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:
           <p>지분을 처음부터 전부 주면, 3개월 만에 나간 사람도 약속한 지분을 그대로 들고 갑니다. 그래서 지분을 시간에 묶습니다. 4년 동안 조금씩 확정되고, 첫 1년은 아예 확정되지 않습니다. 이 첫 1년을 클리프(cliff)라고 부릅니다.</p>
 
           <figure class="fig">
+            <div class="fig-frame">
             <svg viewBox="0 0 640 168" role="img" aria-label="4년 베스팅과 1년 클리프 구조 도식">
               <rect x="42" y="18" width="138" height="82" fill="#f5f4ef"></rect>
               <line x1="42" y1="100" x2="602" y2="100" stroke="#dfe0d9" stroke-width="1"></line>
@@ -489,6 +490,7 @@ h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:
               <text class="t-em" x="196" y="60">25% 확정</text>
               <text class="t-em" x="594" y="40" text-anchor="end">100%</text>
             </svg>
+            </div>
             <figcaption class="fig-cap">20%를 4년 월별 베스팅으로 줄 때. 12개월에 25%가 한 번에 확정되고, 이후 매달 0.4167%씩 늘어난다.</figcaption>
           </figure>
 
