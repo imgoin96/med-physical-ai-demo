@@ -264,6 +264,24 @@ h4:first-child{margin-top:0}
 .legend b{display:block;font-size:13.5px;color:var(--text);font-weight:500;line-height:1.45}
 .legend span{display:block;font-size:12.5px;color:var(--text-3);line-height:1.6;margin-top:2px}
 
+/* device photos — real instrument form */
+
+.devs{border:1px solid var(--line-faint);background:var(--bg-raised);padding:16px;margin-top:10px}
+.devs--single{width:fit-content;max-width:100%}
+.devs-grid{display:grid;gap:14px;align-items:start}
+.devs-grid--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.dev{margin:0;min-width:0}
+.devs--single .dev{width:660px;max-width:100%}
+.dev-frame{border:1px solid var(--line-faint);background:#141716;overflow:hidden;display:grid;place-items:center}
+.dev-frame img{display:block;width:100%;height:100%;object-fit:cover}
+.devs-grid--3 .dev-frame{aspect-ratio:4 / 3}
+.devs--single .dev-frame img{height:auto}
+.devs--single .dev--plate{width:460px}
+.devs--single .dev-frame.is-plate{width:100%}
+.dev-frame.is-plate img{filter:brightness(.9) saturate(.95)}
+.dev figcaption{font-size:11.5px;color:var(--text-3);line-height:1.55;padding-top:8px;margin-top:8px;border-top:1px solid var(--line-faint)}
+.dev figcaption b{font-weight:400;color:var(--text-2)}
+
 /* constraints */
 
 .limits{border-top:1px solid var(--line);margin-top:10px}
@@ -411,6 +429,8 @@ h4:first-child{margin-top:0}
   .legend{grid-template-columns:1fr}
   .legend > div{padding:11px 0}
   .legend > div:nth-child(2n){padding-left:0;border-left:0}
+  .devs{padding:12px}
+  .devs-grid--3{grid-template-columns:repeat(2,minmax(0,1fr))}
   .fig{padding:12px 12px 8px;overflow-x:auto;-webkit-overflow-scrolling:touch}
   .fig svg{min-width:540px}
   .fig-cap::after{content:" 그림은 좌우로 밀어 볼 수 있다.";color:var(--text-3)}
@@ -437,6 +457,10 @@ h4:first-child{margin-top:0}
   .ask{margin-bottom:2px}
 }
 
+@media (max-width:520px){
+  .devs-grid--3{grid-template-columns:1fr}
+}
+
 /* ---------- print ---------- */
 
 @media print{
@@ -446,6 +470,9 @@ h4:first-child{margin-top:0}
     --wrap:100%;--pad:0;
   }
   @page{margin:15mm 14mm}
+  .devs--single{width:auto}
+  .devs--single .dev{width:100%}
+  .devs-grid--3{grid-template-columns:repeat(3,minmax(0,1fr))}
   html{scroll-behavior:auto}
   body{background:#fff;color:#101214;font-size:9.5pt;line-height:1.6}
   .bar,.toc,.skip,.tabs{display:none}
@@ -458,7 +485,7 @@ h4:first-child{margin-top:0}
   .meta{grid-template-columns:repeat(4,1fr);margin-top:6mm}
   .sec{padding:8mm 0 6mm}
   h2{font-size:14pt;max-width:none}
-  .fig,.rows > div,.qs li,.concept,.limits li{break-inside:avoid}
+  .fig,.devs,.rows > div,.qs li,.concept,.limits li{break-inside:avoid}
   .embed{border:1px solid #c8ccd0}
   .signals{grid-template-columns:repeat(4,minmax(0,1fr))}
   .foot{padding:5mm 0 0}
@@ -592,6 +619,16 @@ h4:first-child{margin-top:0}
           <dd>주입 직후 근육이 움직이는지. 결과 판정 라벨이자 다음 주입량을 정하는 근거다. 영상으로만 얻을 수 있다.</dd>
         </div>
       </dl>
+
+      <h4>실제 기구 형태</h4>
+      <figure class="devs devs--single">
+        <figure class="dev">
+          <div class="dev-frame">
+            <img src="./assets/devices/01-syringe.jpg" alt="장갑 낀 손이 바늘을 위로 세워 쥔 소용량 주사기. 바늘, 허브, 배럴 눈금, 엄지 받침이 모두 보인다" width="1400" height="933" loading="lazy" decoding="async">
+          </div>
+          <figcaption>소용량 주사기 실물 형태 · Pexels</figcaption>
+        </figure>
+      </figure>
 
       <h4>센서 부착 후보</h4>
       <figure class="fig">
@@ -728,6 +765,30 @@ h4:first-child{margin-top:0}
         </div>
       </dl>
 
+      <h4>실제 기구 형태</h4>
+      <figure class="devs">
+        <div class="devs-grid devs-grid--3">
+          <figure class="dev">
+            <div class="dev-frame is-plate">
+              <img src="./assets/devices/02-thermage.jpg" alt="흰 장갑이 쥔 써마지 FLX 핸드피스. 보라색 토탈팁과 파란 부착 버튼, 케이블" width="906" height="856" loading="lazy" decoding="async">
+            </div>
+            <figcaption>써마지 FLX 핸드피스 · Solta</figcaption>
+          </figure>
+          <figure class="dev">
+            <div class="dev-frame is-plate">
+              <img src="./assets/devices/03-onda.png" alt="온다 프로 핸드피스. 검은 몸체와 원형 금속 어플리케이터, 케이블" width="489" height="488" loading="lazy" decoding="async">
+            </div>
+            <figcaption>온다 핸드피스 · DEKA</figcaption>
+          </figure>
+          <figure class="dev">
+            <div class="dev-frame is-plate">
+              <img src="./assets/devices/04-hifu-ultherapy.png" alt="울쎄라 HIFU 핸드피스. DS 4-4.5 트랜스듀서, SEE·TREAT 버튼, 케이블" width="997" height="678" loading="lazy" decoding="async">
+            </div>
+            <figcaption>울쎄라 HIFU 핸드피스 · Merz</figcaption>
+          </figure>
+        </div>
+      </figure>
+
       <h4>센서 부착 후보</h4>
       <figure class="fig">
         <svg viewBox="0 0 720 340" role="img" aria-label="핸드피스 시술에서의 센서 부착 위치 도식: 넥 6축 힘센서 A, 팁 접촉 패드 B, 그립 IMU C, 카메라 D">
@@ -845,6 +906,16 @@ h4:first-child{margin-top:0}
           <dd>프로브와 니들 허브 사이 6자유도 상대 위치. 두 손이 따로 움직이므로 절대 좌표보다 상대 관계가 다음 동작을 결정한다.</dd>
         </div>
       </dl>
+
+      <h4>실제 기구 형태</h4>
+      <figure class="devs devs--single">
+        <figure class="dev dev--plate">
+          <div class="dev-frame is-plate">
+            <img src="./assets/devices/05-ultrasound-probe.jpg" alt="필립스 루미파이 L12-4 선형 초음파 프로브. 평평한 직사각 접촉면과 그립, 케이블" width="1000" height="666" loading="lazy" decoding="async">
+          </div>
+          <figcaption>선형 초음파 프로브 · Philips Lumify</figcaption>
+        </figure>
+      </figure>
 
       <h4>센서 부착 후보</h4>
       <figure class="fig">
@@ -964,6 +1035,16 @@ h4:first-child{margin-top:0}
         </div>
       </dl>
 
+      <h4>실제 기구 형태</h4>
+      <figure class="devs devs--single">
+        <figure class="dev">
+          <div class="dev-frame">
+            <img src="./assets/devices/06-butterfly-needle.jpg" alt="청록 날개와 니들 허브, 튜브, 루어 커넥터가 이어진 나비바늘 제품 사진" width="936" height="584" loading="lazy" decoding="async">
+          </div>
+          <figcaption>나비바늘 · Wikimedia PD</figcaption>
+        </figure>
+      </figure>
+
       <h4>센서 부착 후보</h4>
       <figure class="fig">
         <svg viewBox="0 0 720 340" role="img" aria-label="정맥천자에서의 센서 부착 위치 도식: 니들 허브 A, 카테터 허브 B, 손목 C, 카메라 D">
@@ -1080,6 +1161,16 @@ h4:first-child{margin-top:0}
           <dd>성대가 보이는 정도를 Cormack-Lehane 1~4등급으로 남긴다. 카메라나 비디오 후두경 화면에서 읽는 라벨이고, 힘 데이터와 같은 시간축에 놓여야 "어느 각도에서 성대가 열렸는지"가 남는다.</dd>
         </div>
       </dl>
+
+      <h4>실제 기구 형태</h4>
+      <figure class="devs devs--single">
+        <figure class="dev">
+          <div class="dev-frame">
+            <img src="./assets/devices/08-laryngoscope.jpg" alt="금속 손잡이와 곡선 블레이드, 전구가 달린 맥킨토시 후두경을 초록 드레이프 위에 놓은 사진" width="1200" height="1166" loading="lazy" decoding="async">
+          </div>
+          <figcaption>맥킨토시 후두경 · ignis, Wikimedia Commons (CC BY-SA 3.0)</figcaption>
+        </figure>
+      </figure>
 
       <h4>센서 부착 후보</h4>
       <figure class="fig">
@@ -1211,6 +1302,16 @@ h4:first-child{margin-top:0}
         </div>
       </dl>
 
+      <h4>실제 기구 형태</h4>
+      <figure class="devs devs--single">
+        <figure class="dev">
+          <div class="dev-frame">
+            <img src="./assets/devices/07-abga-syringe.jpg" alt="요골동맥을 천자해 자가충전 주사기로 동맥혈을 뽑는 장면. 주사기 몸통과 플런저, 커넥터, 장갑 낀 손" width="1400" height="600" loading="lazy" decoding="async">
+          </div>
+          <figcaption>ABGA 채혈 주사기 · Radiometer</figcaption>
+        </figure>
+      </figure>
+
       <h4>센서 부착 후보</h4>
       <figure class="fig">
         <svg viewBox="0 0 720 340" role="img" aria-label="동맥혈 채혈에서의 센서 부착 위치 도식: 허브 A, 주사기 압력 탭 B, 손목 C, 카메라 D">
@@ -1338,6 +1439,16 @@ h4:first-child{margin-top:0}
           <dd>루어락을 잠그는 회전 토크와 이음매 수, 튜브가 당기는 힘. 수혈은 필터와 Y자, 연장관을 거치므로 잠금 하나가 풀려도 새거나 공기가 들어가고, 튜브가 당기면 카테터가 빠진다.</dd>
         </div>
       </dl>
+
+      <h4>실제 기구 형태</h4>
+      <figure class="devs devs--single">
+        <figure class="dev">
+          <div class="dev-frame">
+            <img src="./assets/devices/06b-iv-cannula.jpg" alt="투명 날개와 회색 주입구, 허브, 금속 니들, 보호캡이 나란히 놓인 안지오카테터" width="1600" height="1200" loading="lazy" decoding="async">
+          </div>
+          <figcaption>안지오카테터 · Wikimedia CC0</figcaption>
+        </figure>
+      </figure>
 
       <h4>센서 부착 후보</h4>
       <figure class="fig">
@@ -1752,8 +1863,8 @@ h4:first-child{margin-top:0}
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <span>대화용 페이지. 검색 비노출(robots: noindex, nofollow)로 두고 외부에서 링크하지 않는다. 영상은 각 원본 채널의 임베드를 그대로 불러온다.</span>
-    <span class="foot-mono">2026-12-07 · v2.1 · DISCUSSION</span>
+    <span>대화용 페이지. 검색 비노출(robots: noindex, nofollow)로 두고 외부에서 링크하지 않는다. 영상은 각 원본 채널의 임베드를 그대로 불러오고, 기구 사진은 각 제조사·촬영자의 공개 자료를 형태 확인용으로 인용했다.</span>
+    <span class="foot-mono">2026-12-07 · v2.2 · DISCUSSION</span>
   </div>
 </footer>
 
