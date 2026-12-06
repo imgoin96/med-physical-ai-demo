@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>술기 센서 아키텍처 — 커피챗 토의 보드</title>
-<meta name="description" content="미용 주사, 핸드피스, 초음파 유도 천자, 정맥천자, 기관삽관 영상으로 센서 부착 위치와 측정 물리량을 토의하는 자리용 보드.">
+<meta name="description" content="미용 주사, 핸드피스, 초음파 유도 천자, 정맥천자, 기관삽관 영상으로 센서 부착 위치와 측정 물리량을 토의하고, 로봇 학습 데이터 조건과 첫 데모 계획을 확인하는 자리용 보드.">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0a0b0d">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230a0b0d'/%3E%3Crect x='4.5' y='4.5' width='7' height='7' fill='none' stroke='%234dbfa6' stroke-width='1.2'/%3E%3C/svg%3E">
@@ -128,13 +128,38 @@ h1 .sub{display:block;color:var(--text-2)}
 /* ---------- contents ---------- */
 
 .toc{padding:34px 0 38px;border-bottom:1px solid var(--line-soft)}
-.toc ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.toc li{border-right:1px solid var(--line-faint);min-width:0}
-.toc li:last-child{border-right:0}
-.toc a{display:block;padding:0 16px 0 0;transition:color .15s}
+.toc ol{display:grid}
+.toc li{min-width:0}
+.toc a{display:block;transition:color .15s}
 .toc a:hover .toc-t{color:var(--accent)}
 .toc-no{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--accent-dim);margin-bottom:8px}
 .toc-t{display:block;font-size:13.5px;line-height:1.5;color:var(--text-2);transition:color .15s}
+
+@media (min-width:1001px){
+  .toc ol{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .toc li{border-right:1px solid var(--line-faint)}
+  .toc li:nth-child(3n){border-right:0}
+  .toc li:nth-child(n+4){border-top:1px solid var(--line-faint)}
+  .toc a{padding:0 18px 24px 0}
+  .toc li:nth-child(n+4) a{padding-top:24px;padding-bottom:0}
+}
+
+@media (min-width:769px) and (max-width:1000px){
+  .toc ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .toc li{border-right:1px solid var(--line-faint)}
+  .toc li:nth-child(2n){border-right:0}
+  .toc li:nth-child(n+3){border-top:1px solid var(--line-faint)}
+  .toc a{padding:22px 18px 22px 0}
+  .toc li:nth-child(-n+2) a{padding-top:0}
+  .toc li:nth-child(n+5) a{padding-bottom:0}
+}
+
+@media (max-width:768px){
+  .toc ol{grid-template-columns:1fr}
+  .toc li{border-bottom:1px solid var(--line-faint)}
+  .toc li:last-child{border-bottom:0}
+  .toc a{padding:11px 0}
+}
 
 /* ---------- sections ---------- */
 
@@ -323,44 +348,6 @@ h4:first-child{margin-top:0}
 }
 .inline-list b{font-family:var(--mono);font-size:10.5px;letter-spacing:.03em;color:var(--text-3);font-weight:400;padding-top:2px}
 
-/* mvp checklist */
-
-.mvp{border-top:1px solid var(--line);margin-top:20px}
-.mvp-item{border-bottom:1px solid var(--line-faint);padding:18px 0 16px}
-.mvp-head{display:flex;align-items:flex-start;gap:14px;cursor:pointer}
-.mvp-head input{
-  appearance:none;-webkit-appearance:none;margin:3px 0 0;width:16px;height:16px;flex:none;
-  border:1px solid var(--line);background:transparent;cursor:pointer;position:relative;
-}
-.mvp-head input:checked{border-color:var(--accent);background:var(--accent)}
-.mvp-head input:checked::after{
-  content:"";position:absolute;left:4px;top:1px;width:6px;height:10px;
-  border-right:1.6px solid #0a0b0d;border-bottom:1.6px solid #0a0b0d;transform:rotate(40deg);
-}
-.mvp-head input:focus-visible{outline:2px solid var(--accent-dim);outline-offset:2px}
-.mvp-no{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--accent-dim);padding-top:5px;flex:none}
-.mvp-title{font-size:15.5px;color:var(--text);line-height:1.55}
-.mvp-head input:checked ~ .mvp-title{color:var(--text-2)}
-.mvp-desc{font-size:13.5px;line-height:1.72;color:var(--text-2);max-width:70ch;margin:8px 0 0 44px}
-.mvp-desc em{font-style:normal;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--text-3)}
-.mvp-note{
-  display:block;width:calc(100% - 44px);margin:10px 0 0 44px;
-  background:transparent;border:0;border-bottom:1px solid var(--line);
-  color:var(--text);font-family:var(--sans);font-size:13.5px;line-height:1.6;
-  padding:6px 0;border-radius:0;
-}
-.mvp-note::placeholder{color:var(--text-3)}
-.mvp-note:focus{outline:0;border-bottom-color:var(--accent-dim)}
-
-.mvp-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:20px}
-.save-state{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--text-3);text-transform:uppercase}
-.reset{
-  font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
-  color:var(--text-3);border:1px solid var(--line);padding:6px 10px;
-  background:transparent;cursor:pointer;border-radius:0;
-}
-.reset:hover{color:var(--text);border-color:var(--text-3)}
-
 /* pull */
 
 .pull{
@@ -383,8 +370,6 @@ h4:first-child{margin-top:0}
 
 @media (max-width:1000px){
   .bar-nav{display:none}
-  .toc ol{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}
-  .toc li:nth-child(2n){border-right:0}
   .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
   .meta div{padding:14px 18px 12px 0;border-bottom:1px solid var(--line-faint)}
   .meta div:nth-child(2n){border-right:0}
@@ -406,10 +391,6 @@ h4:first-child{margin-top:0}
   .meta{grid-template-columns:1fr;margin-top:30px}
   .meta div{border-right:0;padding:13px 0}
   .toc{padding:28px 0 30px}
-  .toc ol{grid-template-columns:1fr;row-gap:0}
-  .toc li{border-right:0;border-bottom:1px solid var(--line-faint)}
-  .toc li:last-child{border-bottom:0}
-  .toc a{padding:11px 0}
   .toc-no{margin-bottom:4px}
   .sec{padding:52px 0 48px}
   .sec-head{gap:12px;flex-wrap:wrap}
@@ -445,8 +426,6 @@ h4:first-child{margin-top:0}
   .qs li span{font-size:12.5px;margin-top:4px}
   .inline-list li{grid-template-columns:1fr;gap:2px}
   .inline-list b{padding-top:0}
-  .mvp-desc,.mvp-note{margin-left:0;width:100%}
-  .mvp-no{padding-top:4px}
   .media-cap{flex-direction:column;gap:4px;align-items:flex-start}
   .ask{margin-bottom:2px}
 }
@@ -462,7 +441,7 @@ h4:first-child{margin-top:0}
   @page{margin:15mm 14mm}
   html{scroll-behavior:auto}
   body{background:#fff;color:#101214;font-size:9.5pt;line-height:1.6}
-  .bar,.toc,.skip,.reset,.tabs{display:none}
+  .bar,.toc,.skip,.tabs{display:none}
   .panel[hidden]{display:block!important}
   .panel{padding-top:0}
   .hero{padding:0 0 10mm;border-bottom:1px solid #c8ccd0}
@@ -472,7 +451,7 @@ h4:first-child{margin-top:0}
   .meta{grid-template-columns:repeat(4,1fr);margin-top:6mm}
   .sec{padding:8mm 0 6mm}
   h2{font-size:14pt;max-width:none}
-  .fig,.rows > div,.qs li,.mvp-item,.concept{break-inside:avoid}
+  .fig,.rows > div,.qs li,.concept,.limits li{break-inside:avoid}
   .embed{border:1px solid #c8ccd0}
   .foot{padding:5mm 0 0}
 }
@@ -489,7 +468,9 @@ h4:first-child{margin-top:0}
       <a href="#proc">01 술기 5종</a>
       <a href="#signals">02 신호 모양</a>
       <a href="#cheat">03 용어</a>
-      <a href="#mvp">04 체크</a>
+      <a href="#robot">04 로봇 질문</a>
+      <a href="#v01">05 v0.1</a>
+      <a href="#close">06 정할 것</a>
     </nav>
     <span class="bar-tag">Discussion · Noindex</span>
   </div>
@@ -499,13 +480,13 @@ h4:first-child{margin-top:0}
 
 <header class="hero">
   <div class="wrap">
-    <p class="kicker">Discussion board · 2026-12-04 · 60 min</p>
-    <h1>술기 손감각을 <span class="nw">어떻게 계측할 것인가</span><span class="sub">센서 부착 · 동기화 · 첫 스펙 토의</span></h1>
-    <p class="lede">실제 시술 영상 다섯 편을 같이 보면서 <strong>어디에 무엇을 붙이고 무엇을 재야 하는지</strong> 정하는 자리다. 술기마다 탭을 열어 측정할 물리량, 부착 후보 A~D, 임상 제약, 맞춰 볼 기준을 같은 순서로 짚는다. 뒤에는 용어 정리와 오늘 정할 다섯 가지가 이어진다.</p>
+    <p class="kicker">Discussion board · 2026-12-07 · 60 min</p>
+    <h1>술기 손감각을 <span class="nw">어떻게 계측할 것인가</span><span class="sub">센서 부착 · 로봇 학습 데이터 · 첫 데모</span></h1>
+    <p class="lede">실제 시술 영상 다섯 편을 같이 보면서 <strong>어디에 무엇을 붙여 무엇을 재야 하는지</strong>부터 짚는다. 술기마다 탭을 열어 측정할 물리량, 부착 후보 A~D, 임상 제약, 맞춰 볼 기준을 같은 순서로 본다. 이어서 로봇에 쓸 데이터로 만들 때 확인하고 싶은 것, 국시 뒤 혼자 만들어 볼 v0.1 계획, 대화 끝에 남기고 싶은 것을 적었다.</p>
     <dl class="meta">
       <div><dt>다루는 술기</dt><dd>미용 주사 · 핸드피스 · 초음파 천자 · 정맥천자 · 기관삽관</dd></div>
-      <div><dt>목표</dt><dd>첫 파일럿 센서 구성과 동기화 조건 합의</dd></div>
-      <div><dt>표기 원칙</dt><dd>영상 속 표준값과 우리가 정할 값을 구분</dd></div>
+      <div><dt>만드는 것</dt><dd>1월 팬텀 모형 데모 (힘 · 자세 · 영상)</dd></div>
+      <div><dt>목표</dt><dd>데이터 조건과 첫 데모 범위 확인</dd></div>
       <div><dt>열람</dt><dd>대화용 · 검색 비노출</dd></div>
     </dl>
   </div>
@@ -517,7 +498,9 @@ h4:first-child{margin-top:0}
       <li><a href="#proc"><span class="toc-no">01</span><span class="toc-t">영상으로 보는 다섯 술기와 센서 위치</span></a></li>
       <li><a href="#signals"><span class="toc-no">02</span><span class="toc-t">힘-시간 파형이 술기마다 다른 이유</span></a></li>
       <li><a href="#cheat"><span class="toc-no">03</span><span class="toc-t">센서·데이터 용어 정리</span></a></li>
-      <li><a href="#mvp"><span class="toc-no">04</span><span class="toc-t">오늘 정할 다섯 가지</span></a></li>
+      <li><a href="#robot"><span class="toc-no">04</span><span class="toc-t">로봇에 쓸 데이터로 만들 때 확인할 것</span></a></li>
+      <li><a href="#v01"><span class="toc-no">05</span><span class="toc-t">국시 뒤 혼자 만들어 볼 v0.1</span></a></li>
+      <li><a href="#close"><span class="toc-no">06</span><span class="toc-t">대화 끝에 남기고 싶은 것</span></a></li>
     </ol>
   </div>
 </nav>
@@ -652,7 +635,7 @@ h4:first-child{margin-top:0}
       <div class="legend">
         <div><span class="k">A</span><div><b>니들 허브 어댑터</b><span>6축 힘·토크. 삽입 깊이와 각도, 조직 저항을 한 자리에서 잡는다. 1 mL 주사기는 워낙 가벼워서 어댑터 무게가 상대적으로 크게 느껴진다.</span></div></div>
         <div><span class="k">B</span><div><b>플런저 압력·변위 센서</b><span>엄지 받침의 로드셀과 엔코더, 또는 몸체 스트레인게이지. 주입 저항과 부피를 동시에 잰다. 점성 필러에서 이 값이 가장 크게 벌어진다.</span></div></div>
-        <div><span class="k">C</span><div><b>손목 pMMG · IMU</b><span>장갑 위가 아니라 손목 밴드로. 손의 미세 흔들림과 자세를 잰다. 촉지하는 반대손도 같은 방식으로 잴 수 있다.</span></div></div>
+        <div><span class="k">C</span><div><b>손목 pMMG · IMU</b><span>손목 밴드에 붙인다. 장갑 위에는 두지 않는다. 손의 미세 흔들림과 자세를 잰다. 촉지하는 반대손도 같은 방식으로 잴 수 있다.</span></div></div>
         <div><span class="k">D</span><div><b>카메라</b><span>표정과 주입 지점. 사람 눈으로만 판정하던 결과를 기록으로 남긴다.</span></div></div>
       </div>
 
@@ -701,7 +684,7 @@ h4:first-child{margin-top:0}
           <span>온다리프팅! (Onda) 이탈리아에서 덜 아프고 효과 빠른 이중턱, 볼살 V라인 리프팅이 물건너왔다? · 벨더마의원(W CLINIC)</span>
           <a href="https://www.youtube.com/watch?v=eR9ndtkaIVU" target="_blank" rel="noopener">YouTube에서 열기 ↗</a>
         </div>
-        <p class="extra-link">기기 설명 뒤에 원형 어플리케이터를 얼굴에 대고 문지르는 시술 장면이 이어진다. 접촉면이 원형이고 표면을 계속 냉각하므로, 써마지의 격자 샷보다 접촉 유지와 이동 속도가 결과를 가른다. 들어간 에너지는 샷이 아니라 줄(J) 단위로 남고, 어플리케이터를 바꿔 깊이를 정한다.</p>
+        <p class="extra-link">기기 설명 뒤에 원형 어플리케이터를 얼굴에 대고 문지르는 시술 장면이 이어진다. 접촉면이 원형이고 표면을 계속 냉각하므로 써마지의 격자 샷보다 접촉 유지와 이동 속도가 결과를 가른다. 들어간 에너지는 기기 로그에 남고, 어플리케이터를 바꿔 깊이를 정한다.</p>
       </div>
 
       <h4>측정할 물리량</h4>
@@ -1061,7 +1044,7 @@ h4:first-child{margin-top:0}
       <dl class="rows">
         <div>
           <dt>블레이드 견인력</dt>
-          <dd>후두개와 설골을 들어 올리는 힘 <em>F_lift</em>. 핸들 축 방향으로 45° 들어 올리는 것이 표준이고, 크기는 <em>대략 10~40 N</em> 범위에서 환자와 난이도에 따라 크게 갈린다. 미는 힘이 아니라 들어 올리는 힘이라는 점이 파형에도 나타난다.</dd>
+          <dd>후두개와 설골을 들어 올리는 힘 <em>F_lift</em>. 핸들 축 방향으로 45° 들어 올리는 것이 표준이고, 크기는 <em>대략 10~40 N</em> 범위에서 환자와 난이도에 따라 크게 갈린다. 들어 올리는 방향의 힘이라 파형 모양이 미는 동작과 다르다.</dd>
         </div>
         <div>
           <dt>지렛대 토크</dt>
@@ -1245,7 +1228,7 @@ h4:first-child{margin-top:0}
           <text x="196" y="96" font-family="ui-monospace,monospace" font-size="8" fill="#6b747e">t</text>
         </svg>
         <h3>05 기관삽관 — 견인과 컷오프</h3>
-        <p>힘은 크고 완만하게 오래 간다. 위험은 크기가 아니라 핸들이 젖는 방향에 있다. 토크가 선을 넘은 구간은 실패로 라벨링한다.</p>
+        <p>힘은 크고 완만하게 오래 간다. 위험은 힘의 크기보다 핸들이 젖는 방향에서 커진다. 토크가 선을 넘은 구간은 실패로 라벨링한다.</p>
       </div>
     </div>
 
@@ -1315,7 +1298,7 @@ h4:first-child{margin-top:0}
 
     <div class="concept">
       <div class="concept-h"><span class="concept-no">03-2</span><h3>리타게팅 — 사람 손에서 로봇 손으로</h3></div>
-      <p>사람이 주사기를 쥔 궤적과 힘을 로봇 팔과 그리퍼의 제어 신호로 옮기는 문제다. 사람 손은 자유도가 많고, 로봇은 끝단(엔드이펙터) 좌표로 움직인다. 그래서 손목 좌표가 아니라 바늘 끝 좌표로 다시 계산하는 경우가 많다. 핸드피스는 접촉을 유지한 채 미끄러지는 동작이라 위치보다 힘 제어가 먼저다.</p>
+      <p>사람이 주사기를 쥔 궤적과 힘을 로봇 팔과 그리퍼의 제어 신호로 옮기는 문제다. 사람 손은 자유도가 많고, 로봇은 끝단(엔드이펙터) 좌표로 움직인다. 그래서 바늘 끝 좌표를 기준으로 다시 계산하는 경우가 많다. 핸드피스는 접촉을 유지한 채 미끄러지는 동작이라 위치보다 힘 제어가 먼저다.</p>
       <ul class="inline-list">
         <li><b>좌표 기준</b><span>손목 프레임으로 기록할지, 툴팁 프레임으로 바꿔 기록할지 먼저 정한다. 학습에는 툴팁이 유리한 경우가 많다.</span></li>
         <li><b>힘 스케일</b><span>사람의 수 N짜리 힘을 로봇에 그대로 넣을지, 위험 구간만 줄일지. 안전 규칙과 연결된다.</span></li>
@@ -1360,78 +1343,128 @@ h4:first-child{margin-top:0}
 </section>
 
 <!-- ============================ 04 ============================ -->
-<section class="sec" id="mvp">
+<section class="sec" id="robot">
   <div class="wrap">
     <div class="sec-head">
       <span class="sec-no">04</span>
-      <span class="sec-label">MVP Scope</span>
+      <span class="sec-label">Robot &amp; Data</span>
     </div>
-    <h2>오늘 정할 다섯 가지</h2>
-    <p class="sec-sub">같이 정한 값은 체크하고, 정하지 못한 것은 남은 쟁점으로 적어 둔다. 입력은 이 브라우저에만 저장된다.</p>
+    <h2>로봇에 쓸 데이터로 만들 때 확인하고 싶은 것</h2>
+    <p class="sec-sub">제가 아는 범위에서 정리했습니다. 현업에서 보시기에 틀렸거나 빠진 조건이 있으면 그 자리에서 짚어 주시면 계획에 반영하겠습니다.</p>
 
-    <div class="mvp" id="mvp-list">
-      <div class="mvp-item">
-        <label class="mvp-head">
-          <input type="checkbox" data-check="rate">
-          <span class="mvp-no">01</span>
-          <span class="mvp-title">초기 샘플링 레이트</span>
-        </label>
-        <p class="mvp-desc">힘·촉각·영상 각각 몇 Hz로 시작할지. 출발점 후보는 힘 500 Hz, 영상 60 fps, 손목 200 Hz. <em>저장량 = 채널 수 × Hz × 건수 × 시간</em>이므로 30건 기준으로 한 번 계산해 본다.</p>
-        <input class="mvp-note" type="text" data-note="rate" placeholder="정한 값 또는 남은 쟁점">
-      </div>
-
-      <div class="mvp-item">
-        <label class="mvp-head">
-          <input type="checkbox" data-check="sync">
-          <span class="mvp-no">02</span>
-          <span class="mvp-title">유선 vs 무선 동기화</span>
-        </label>
-        <p class="mvp-desc">첫 파일럿은 유선과 하드웨어 트리거로 가고 무선은 2차로 미루는 안이 기본. 무선으로 가면 시술 편의는 오르고 동기화 오차와 배터리, 멸균 처리가 새 문제가 된다.</p>
-        <input class="mvp-note" type="text" data-note="sync" placeholder="정한 값 또는 남은 쟁점">
-      </div>
-
-      <div class="mvp-item">
-        <label class="mvp-head">
-          <input type="checkbox" data-check="weight">
-          <span class="mvp-no">03</span>
-          <span class="mvp-title">부착 어댑터 무게 한계</span>
-        </label>
-        <p class="mvp-desc">허브 어댑터와 케이블을 합친 목표 무게. 주사는 15 g 안쪽, 1 mL 주사기는 10 g 안쪽을 기준으로 잡는다. 핸드피스는 넥 부착물 50 g 안쪽이 출발점이다. 이 값을 넘으면 술기 느낌이 바뀌어 시술자가 먼저 거부한다.</p>
-        <input class="mvp-note" type="text" data-note="weight" placeholder="정한 값 또는 남은 쟁점">
-      </div>
-
-      <div class="mvp-item">
-        <label class="mvp-head">
-          <input type="checkbox" data-check="format">
-          <span class="mvp-no">04</span>
-          <span class="mvp-title">첫 30~50건 파일럿 데이터 포맷</span>
-        </label>
-        <p class="mvp-desc">에피소드 단위로 끊을지, 연속 기록으로 둘지. 납품 후보는 LeRobot, 원본은 별도 보관. 라벨 항목(각도·깊이·접촉력·성공 여부)을 지금 정해야 나중에 다시 찍지 않는다.</p>
-        <input class="mvp-note" type="text" data-note="format" placeholder="정한 값 또는 남은 쟁점">
-      </div>
-
-      <div class="mvp-item">
-        <label class="mvp-head">
-          <input type="checkbox" data-check="scope">
-          <span class="mvp-no">05</span>
-          <span class="mvp-title">비영리 기술 검증 범위</span>
-        </label>
-        <p class="mvp-desc">팬텀까지만 볼지, 비접촉 관찰까지 볼지. 팬텀은 사람을 상대로 하지 않아 절차 부담이 가장 작고, 그 다음 단계부터는 별도 심의가 필요하다. 이 선을 오늘 말로 정해 둔다.</p>
-        <input class="mvp-note" type="text" data-note="scope" placeholder="정한 값 또는 남은 쟁점">
-      </div>
+    <h4>04-1 · 휴대용 수집기와 로봇 정책 (GR00T 2, UMI)</h4>
+    <div class="body">
+      <p>NVIDIA가 2026년 11월 CoRL에서 공개한 GR00T 2 백서는 사전학습 데이터를 세 갈래로 나눕니다. 사람 1인칭 작업 영상 402,730시간, 휴대용 UMI 그리퍼 시연 10,184시간(2,897개 작업), 로봇 텔레옵 23,500시간입니다. 컨베이어 분류 작업에서는 그 작업의 로봇 시연이 한 건도 없는 상태에서 UMI 시연만으로 50개 중 86%를 옮겼다고 적혀 있습니다.</p>
+      <p>1월에 팬텀으로 만들 모형도 같은 형태입니다. 손에 쥔 기구로 시연을 모으고 그 데이터가 로봇 정책으로 넘어가는지 봅니다. 로봇 팔 없이 데이터가 되는지부터 확인하는 순서입니다.</p>
     </div>
+    <ul class="qs">
+      <li data-n="Q1"><div>1월 팬텀 데모를 "검증했다"고 부르려면 같은 동작을 최소 몇 회, 몇 시간 모아야 할까요? 30회 안팎이면 실험으로 볼 수 있는지, 과제를 여러 개로 나눠야 하는지 궁금합니다.</div></li>
+      <li data-n="Q2"><div>UMI 방식에는 손목 카메라 시점과 그리퍼 좌표계를 타깃 로봇에 맞춰 다시 계산하는 전처리가 붙는다고 이해했습니다. 주사기나 핸드피스처럼 끝단 형상이 다른 기구에서는 이 변환에서 무엇이 가장 먼저 어긋나나요?</div></li>
+      <li data-n="Q3"><div>팬텀은 마찰과 두께가 일정하고 실제 조직은 그렇지 않습니다. 팬텀에서만 검증한 결과를 어느 정도까지 믿어도 되는지, 처음부터 조직 편차를 넣어야 하는지 여쭙고 싶습니다.</div></li>
+    </ul>
 
-    <div class="mvp-foot">
-      <span class="save-state" id="save-state">자동 저장</span>
-      <button class="reset" type="button" id="reset">기록 지우기</button>
+    <h4>04-2 · 데이터 포맷과 판정 기준 (LeRobot + Verifier)</h4>
+    <div class="body">
+      <p>LeRobot은 에피소드 단위로 영상(MP4)과 수치(Parquet)를 함께 담는 규격입니다. 여기에 시술 성공 판정을 라벨로 얹으려 합니다. 주입 중 압력이 상한 안에서 유지됐는지, 바늘이 한 방향으로 들어갔는지, 핸드피스 출력과 온도가 정상 범위였는지를 항목으로 둡니다. 로봇 연구실이 이 라벨을 보상이나 검증기로 바로 쓸 수 있게 하는 것이 목표입니다.</p>
     </div>
+    <ul class="qs">
+      <li data-n="Q1"><div>LeRobot 형식에 저희 라벨을 얹을 때, 없으면 못 쓰게 되는 메타데이터가 따로 있을까요? 기구 끝단 형상, 센서 장착 위치, 캘리브레이션 값, 시술자 숙련도 가운데 어느 것이 먼저인가요?</div></li>
+      <li data-n="Q2"><div>성공 판정을 압력 유지, 쏠림, 출력과 온도 세 항목으로 나눌 때 한 에피소드에 같이 넣는 편이 학습에 좋은지, 항목별로 따로 두는 편이 좋은지 궁금합니다.</div></li>
+      <li data-n="Q3"><div>판정 기준을 저희가 정해 납품하면 받는 쪽에서 기준을 바꾸고 싶어질 수 있습니다. 그때 라벨을 다시 만들 수 있게 원본을 어느 단위로 남겨야 하나요?</div></li>
+    </ul>
+
+    <h4>04-3 · 환자 얼굴 비식별화와 카메라 시점</h4>
+    <div class="body">
+      <p>얼굴에서 하는 시술이 많아 얼굴이 담긴 영상은 그대로 개인 식별정보가 됩니다. 지금 생각한 구조는 세 가지입니다. 기구 손잡이 위 초소형 카메라로 반경 5~10cm의 접촉면만 담는 방식, 저장 직전 기기 안에서 눈과 눈썹 영역만 가리고 원본은 바로 버리는 방식, 컬러 영상과 별도로 Depth를 함께 남기는 방식입니다.</p>
+    </div>
+    <ul class="qs">
+      <li data-n="Q1"><div>반경 5~10cm만 담은 화면으로 학습해도 되는지, 로봇 정책이 장면 맥락(환자 자세, 얼굴 위치)을 필요로 하는지 궁금합니다. 맥락이 빠지면 전이가 얼마나 떨어지나요?</div></li>
+      <li data-n="Q2"><div>눈과 눈썹만 가린 영상이 학습에 지장을 주나요? 마스킹 경계의 인공적인 패턴이 모델에 잡음으로 들어가지 않는지요.</div></li>
+      <li data-n="Q3"><div>Depth를 컬러와 함께 넣으면 학습에서 실제로 쓰이나요? 전처리 부담만 늘어난다고 들었는데, 어떤 과제에서 값어치가 있는지 궁금합니다.</div></li>
+    </ul>
+
+    <h4>04-4 · 하드웨어, 동기화, 보정</h4>
+    <div class="body">
+      <p>수집기는 손잡이 뒤쪽에 붙이고 유선이나 SD로 저장하려 합니다. 2.45GHz 대역을 쓰는 고주파 장비가 있는 시술에서는 무선을 피하려는 것입니다. 저울 위에 실리콘 팬텀을 올려 10초 동안 영점을 잡는 방법도 생각했습니다. 영상은 30fps, 센서는 100Hz로 맞출 계획입니다.</p>
+    </div>
+    <ul class="qs">
+      <li data-n="Q1"><div>고주파 장비 옆에서 무선을 피하는 판단이 맞는지, 유선으로 갈 때 케이블이 손목 움직임을 방해하는 손실과 비교하면 어느 쪽이 큰가요?</div></li>
+      <li data-n="Q2"><div>저울 위 10초 영점으로 충분한가요? 온도나 자세에 따라 값이 흐르면 시술 중간에 다시 잡아야 하는지, 그 주기를 어떻게 정하나요?</div></li>
+      <li data-n="Q3"><div>30fps 영상과 100Hz 센서를 맞출 때 허용할 수 있는 시간 오차는 어느 정도인가요? 소프트웨어 타임스탬프로 충분한지, 하드웨어 트리거를 넣어야 하는지 궁금합니다.</div></li>
+    </ul>
+
+    <div class="note">
+      <span>표기</span>
+      <p>백서 수치는 2026년 11월 공개본 기준입니다. 이후 바뀐 내용이 있으면 이 자리에서 짚어 주세요. 나머지 숫자는 제가 이해한 범위의 어림값이니 현업 기준으로 고쳐 주시면 좋겠습니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 05 ============================ -->
+<section class="sec" id="v01">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">05</span>
+      <span class="sec-label">Solo v0.1</span>
+    </div>
+    <h2>국시 뒤 1~2주에 혼자 만들어 볼 v0.1</h2>
+    <p class="sec-sub">의대생 혼자, AI 코딩 도구를 옆에 두고 만드는 것을 전제로 했습니다. 목표는 로봇 없이 팬텀에서 힘과 자세, 영상을 한 타임라인에 모아 LeRobot 형식으로 저장하는 데까지입니다.</p>
+
+    <h4>두 가지 시작점</h4>
+    <ul class="inline-list">
+      <li><b>보드로 직접</b><span>ESP32나 아두이노에 FSR(힘), IMU(자세), 스마트폰이나 웹캠(영상)을 붙입니다. 부품값이 작고 원리가 다 보이지만, 배선과 노이즈, 시간 동기화를 처음부터 직접 다뤄야 합니다.</span></li>
+      <li><b>오픈소스부터</b><span>UMI, DexUMI, LeRobot 저장소를 클론해 카메라와 IMU만으로 같은 구조를 흉내 냅니다. 형식이 처음부터 맞지만, 3D 프린트 부품과 캘리브레이션 절차를 따라가는 데 시간이 듭니다.</span></li>
+    </ul>
+
+    <h4>제가 생각한 순서</h4>
+    <dl class="rows">
+      <div><dt>1주</dt><dd>보드에서 FSR과 IMU를 100Hz로 읽어 csv로 저장하고, 스마트폰 영상과 시작 지점을 손으로 맞춘다. 30회 중 몇 번이나 값이 끊기지 않는지 센다.</dd></div>
+      <div><dt>2주</dt><dd>같은 동작 30회를 모아 LeRobot 형식으로 변환하고, 영상을 보며 성공과 실패 라벨을 붙인다. 시행마다 손목 각도와 접촉력이 얼마나 흩어지는지 숫자로 본다.</dd></div>
+      <div><dt>데모</dt><dd>한 화면에 영상, 힘 그래프, 라벨을 같은 시간축에 놓고 보여준다. 숫자가 정확한지보다 이 세 가지가 한 번에 보이는지가 먼저다.</dd></div>
+    </dl>
+
+    <h4>여쭤보고 싶은 것</h4>
+    <ul class="qs">
+      <li data-n="Q1"><div>이 순서가 현실적인가요? 센서 세 종류를 보드에 붙이는 쪽과 UMI·LeRobot 저장소를 따라가는 쪽 가운데 1~2주 안에 손댈 곳으로 어느 쪽을 권하시겠어요?</div></li>
+      <li data-n="Q2"><div>처음부터 LeRobot 형식으로 저장해야 하나요? 첫 주는 원본 csv와 mp4로 모으고 나중에 변환해도 되는지 궁금합니다.</div></li>
+      <li data-n="Q3"><div>성공과 실패 라벨을 제가 팬텀을 보면서 붙이는 방식이 학습에 쓸 만한 수준이 되려면 어떤 기준이 필요할까요? 두 사람이 붙였을 때 같은 답이 나오는지 확인하는 절차도 필요한지요.</div></li>
+      <li data-n="Q4"><div>데모를 만든 뒤에 보내 드려도 된다면, 영상과 저장소와 한 장 요약 가운데 어느 형식이 확인하기 가장 편하신가요?</div></li>
+    </ul>
+
+    <div class="ask">
+      <span>전제</span>
+      <p>국시 필기가 1월 초에 끝나면 그 직후 1~2주를 잡고 있습니다. 완성도보다 한 번 끝까지 돌아가는 것을 목표로 하고, 잘 되면 2월에 같은 동작을 더 모으는 쪽으로 넓히려 합니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 06 ============================ -->
+<section class="sec" id="close">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">06</span>
+      <span class="sec-label">Open Items</span>
+    </div>
+    <h2>대화 끝에 남기고 싶은 것</h2>
+    <p class="sec-sub">정한 것과 못 정한 것을 나눠 적어 두려 합니다. 아래는 오늘 꼭 답을 듣고 싶은 순서입니다.</p>
+
+    <ul class="limits">
+      <li data-n="01">1월 팬텀 데모의 규모와 성공 기준. 같은 동작을 몇 회, 몇 시간 모으면 검증이라고 부를 수 있는지.</li>
+      <li data-n="02">LeRobot 형식에 꼭 넣어야 하는 메타데이터. 끝단 형상, 센서 장착 위치, 캘리브레이션 값, 시술자 숙련도 가운데 무엇이 먼저인지.</li>
+      <li data-n="03">얼굴 비식별화 세 가지 가운데 학습에 무리가 가장 적은 조합. 초근접 시점, 눈과 눈썹 마스킹, Depth 병행을 어떻게 섞을지.</li>
+      <li data-n="04">하드웨어 조건. 유선과 무선의 손익, 영점 보정 주기, 영상과 센서의 허용 오차.</li>
+      <li data-n="05">혼자 v0.1을 만들 때 첫 주에 손댈 것. 보드와 오픈소스 가운데 어디부터인지.</li>
+      <li data-n="06">다음에 다시 여쭤봐도 되는지, 만든 자료를 보내 드려도 되는지.</li>
+    </ul>
+
+    <p class="pull">오늘 들은 답 가운데 확실한 것부터 1월 계획에 반영하겠습니다.</p>
   </div>
 </section>
 
 <footer class="foot">
   <div class="wrap foot-in">
     <span>대화용 페이지. 검색 비노출(robots: noindex, nofollow)로 두고 외부에서 링크하지 않는다. 영상은 각 원본 채널의 임베드를 그대로 불러온다.</span>
-    <span class="foot-mono">2026-12-04 · v1.3 · DISCUSSION</span>
+    <span class="foot-mono">2026-12-07 · v2.0 · DISCUSSION</span>
   </div>
 </footer>
 
@@ -1474,71 +1507,6 @@ h4:first-child{margin-top:0}
     if (idx >= 0 && idx < tabs.length) activate(idx, false);
   }
 
-  /* ---------- MVP checklist ---------- */
-  var KEY = 'coffeechat-procedure-spec-2026-12-04';
-  var state = { checks: {}, notes: {} };
-
-  try {
-    var raw = localStorage.getItem(KEY);
-    if (raw) {
-      var parsed = JSON.parse(raw);
-      if (parsed && typeof parsed === 'object') {
-        state.checks = parsed.checks || {};
-        state.notes = parsed.notes || {};
-      }
-    }
-  } catch (e) {}
-
-  var statusEl = document.getElementById('save-state');
-  var timer = null;
-
-  function save() {
-    try {
-      localStorage.setItem(KEY, JSON.stringify(state));
-      statusEl.textContent = '저장됨 ' + new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' });
-    } catch (e) {
-      statusEl.textContent = '저장 실패';
-    }
-  }
-
-  function saveSoon() {
-    clearTimeout(timer);
-    timer = setTimeout(save, 300);
-  }
-
-  Array.prototype.forEach.call(document.querySelectorAll('[data-check]'), function(el){
-    var k = el.getAttribute('data-check');
-    el.checked = !!state.checks[k];
-    el.addEventListener('change', function(){
-      state.checks[k] = el.checked;
-      save();
-    });
-  });
-
-  Array.prototype.forEach.call(document.querySelectorAll('[data-note]'), function(el){
-    var k = el.getAttribute('data-note');
-    if (state.notes[k]) el.value = state.notes[k];
-    el.addEventListener('input', function(){
-      state.notes[k] = el.value;
-      saveSoon();
-    });
-  });
-
-  var reset = document.getElementById('reset');
-  if (reset) {
-    reset.addEventListener('click', function(){
-      if (!confirm('체크와 메모를 모두 지울까요?')) return;
-      state = { checks: {}, notes: {} };
-      Array.prototype.forEach.call(document.querySelectorAll('[data-check]'), function(el){ el.checked = false; });
-      Array.prototype.forEach.call(document.querySelectorAll('[data-note]'), function(el){ el.value = ''; });
-      try { localStorage.removeItem(KEY); } catch (e) {}
-      statusEl.textContent = '기록 지움';
-    });
-  }
-
-  var hasAny = Object.keys(state.checks).some(function(k){ return state.checks[k]; }) ||
-               Object.keys(state.notes).some(function(k){ return state.notes[k]; });
-  if (hasAny) statusEl.textContent = '이전 기록 불러옴';
 })();
 </script>
 
