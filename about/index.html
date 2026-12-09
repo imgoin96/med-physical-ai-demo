@@ -3,16 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>김가연 · 미용 시술 술기 표준화를 준비하는 의대생</title>
-<meta name="description" content="인제대학교 의과대학 본과 4학년 김가연. 미용 시술의 손을 기록해 술기를 표준화하는 일을 준비하고 있습니다.">
+<title>김가연 · 시술의 손을 기록으로 남기는 일</title>
+<meta name="description" content="인제대학교 의과대학 본과 4학년 김가연. 미용 시술부터 대학병원의 술기까지, 시술의 손을 기록해 기준을 만드는 일을 준비하고 있습니다.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#08090a">
-<meta property="og:title" content="김가연 · 미용 시술 술기 표준화를 준비하는 의대생">
-<meta property="og:description" content="인제대학교 의과대학 본과 4학년 김가연. 미용 시술의 손을 기록해 술기를 표준화하는 일을 준비하고 있습니다.">
+<meta property="og:title" content="김가연 · 시술의 손을 기록으로 남기는 일">
+<meta property="og:description" content="미용 시술부터 대학병원의 술기까지, 시술의 손을 기록해 기준을 만드는 일을 준비하고 있습니다.">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://imgoin96.github.io/med-physical-ai-demo/about/">
-<meta property="og:site_name" content="Medical Physical AI">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:image" content="https://imgoin96.github.io/med-physical-ai-demo/about/founder.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -22,8 +21,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2308090a'/%3E%3Crect x='4.5' y='4.5' width='7' height='7' fill='none' stroke='%234dbfa6' stroke-width='1.2'/%3E%3C/svg%3E">
 <style>
 /* ==========================================================================
-   About page — flat slate, hairlines, mono labels (same system as ../join/).
-   No gradients, no cards, no decorative bars.
+   Clinic-owners version of the join page — flat slate, hairlines, mono labels.
+   No gradients, no decorative bars, no card stacks.
    ========================================================================== */
 
 :root{
@@ -75,6 +74,7 @@ p{margin:0}
 a{color:inherit;text-decoration:none}
 ul,ol,dl,dd,dt,figure{margin:0;padding:0}
 li{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 svg{display:block}
 
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
@@ -119,13 +119,30 @@ svg{display:block}
 }
 .site-nav a:hover{color:var(--text)}
 .site-nav a[aria-current="true"]{color:var(--text);border-bottom-color:var(--accent)}
-@media (max-width:900px){
+@media (max-width:820px){
   .site-nav{display:none}
 }
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  font-size:14.5px;font-weight:600;letter-spacing:-.02em;line-height:1;
+  padding:14px 20px;border-radius:2px;border:1px solid var(--line);
+  color:var(--text);background:transparent;
+  transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease
+}
+.btn:hover{border-color:#333a41;background:rgba(255,255,255,.035)}
+.btn-primary{
+  background:var(--white);border-color:var(--white);color:var(--ink);font-weight:650
+}
+.btn-primary:hover{background:#fff;border-color:#fff;transform:translateY(-1px)}
+.btn-sm{padding:10px 14px;font-size:13px}
+.btn .arw{font-size:13px;opacity:.75;transform:translateY(-.5px)}
 
 /* ---------- hero ---------- */
 .hero{padding:clamp(56px,9vw,104px) 0 0;position:relative;overflow:hidden}
 .hero::after{
+  /* one hairline horizon at the bottom of the hero */
   content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line)
 }
 .eyebrow{
@@ -133,7 +150,8 @@ svg{display:block}
   font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--text-3)
 }
 .eyebrow .sep{color:#2b3137}
-.hero-copy{padding-bottom:clamp(56px,7vw,88px)}
+
+.hero-copy{padding-bottom:clamp(44px,6vw,72px)}
 h1{
   font-size:clamp(2.05rem,4.6vw,3.4rem);
   margin:26px 0 0;line-height:1.16;letter-spacing:-.045em;font-weight:650;
@@ -146,9 +164,28 @@ h1 .dim{color:#7d858e}
 }
 .lead strong{color:var(--text);font-weight:600}
 .kicker-line{
-  margin-top:26px;max-width:38em;font-size:15px;color:var(--text-3);letter-spacing:-.01em
+  margin-top:22px;max-width:38em;font-size:15px;color:var(--text-3);letter-spacing:-.01em
 }
 .kicker-line strong{color:var(--text-2);font-weight:600}
+
+/* stat strip */
+.stats{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  border-top:1px solid var(--line);margin-top:0
+}
+.stat{padding:22px 0 26px;position:relative}
+.stat+.stat{padding-left:clamp(16px,3vw,32px)}
+.stat+.stat::before{
+  content:"";position:absolute;left:0;top:24px;bottom:26px;width:1px;background:var(--line-soft)
+}
+.stat-v{
+  font-family:var(--mono);font-size:clamp(14px,1.5vw,17px);color:var(--text);
+  letter-spacing:-.02em;font-variant-numeric:tabular-nums
+}
+.stat-k{
+  display:block;margin-top:7px;font-size:12px;color:var(--text-3);letter-spacing:-.005em;line-height:1.45
+}
+.stat-k .nw{white-space:nowrap}
 
 /* ---------- section shell ---------- */
 .section{border-top:1px solid var(--line);padding:clamp(60px,8vw,104px) 0}
@@ -162,84 +199,147 @@ h1 .dim{color:#7d858e}
   padding-top:4px
 }
 h2{
-  font-size:clamp(1.5rem,2.9vw,2.35rem);letter-spacing:-.032em;line-height:1.28;
+  font-size:clamp(1.5rem,2.9vw,2.35rem);letter-spacing:-.04em;line-height:1.28;
   max-width:22em;color:var(--text);font-weight:650;text-wrap:balance
 }
 .sec-sub{margin-top:18px;max-width:40em;color:var(--text-2);font-size:16px;line-height:1.72}
-.body-copy{margin-top:clamp(22px,3vw,32px);max-width:40em}
-.body-copy p{font-size:16.5px;color:var(--text-2);line-height:1.78}
-.body-copy p+p{margin-top:16px}
-.body-copy p.quiet{font-size:15px;color:var(--text-3)}
 
+/* ---------- why now ---------- */
+.why-top{margin-bottom:clamp(30px,4.2vw,52px)}
+.why-top h2{max-width:26em}
+.why-grid{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(28px,5vw,64px);align-items:start}
 .pull{
   margin-top:clamp(26px,3.4vw,38px);padding-top:20px;border-top:1px solid var(--line);
   font-size:clamp(1.12rem,1.75vw,1.42rem);line-height:1.5;letter-spacing:-.035em;
-  color:var(--text);font-weight:600;max-width:26em
+  color:var(--text);font-weight:600;max-width:20em
+}
+.why-list{border-top:1px solid var(--line)}
+.why-item{
+  display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:14px;
+  padding:17px 0;border-bottom:1px solid var(--line-soft)
+}
+.why-item .n{font-family:var(--mono);font-size:11px;color:var(--accent);padding-top:3px;letter-spacing:.04em}
+.why-item h3{font-size:15px;font-weight:600;letter-spacing:-.02em;line-height:1.5}
+.why-item p{margin-top:5px;font-size:14px;color:var(--text-2);line-height:1.6}
+
+/* ---------- together ---------- */
+.together{margin-top:clamp(38px,5vw,58px)}
+.demand-head{display:block;margin-bottom:clamp(18px,2.4vw,26px)}
+.demand-kicker{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:11px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--text-3)
+}
+.demand-kicker b{color:var(--accent);font-weight:400}
+.demand-kicker .sep{color:#2b3137}
+.demand-head h3{font-size:clamp(1.04rem,1.5vw,1.2rem);letter-spacing:-.03em;line-height:1.4;max-width:36em}
+
+.track-label{
+  margin-top:clamp(26px,3.4vw,36px);font-family:var(--mono);font-size:10.5px;
+  letter-spacing:.13em;text-transform:uppercase;color:var(--text-3)
+}
+.track-rows{margin-top:14px}
+.track-row{
+  display:grid;grid-template-columns:9em minmax(0,1fr);gap:12px;
+  padding:10px 0;border-top:1px solid var(--line-soft);font-size:13.5px;line-height:1.55
+}
+@media (max-width:560px){
+  .track-row{grid-template-columns:1fr;gap:2px;padding:11px 0}
+}
+.track-row dt{font-size:13px;font-weight:600;color:var(--text);letter-spacing:-.02em;padding-top:1px}
+.track-row dd{color:var(--text-2)}
+
+.vision-point{
+  margin-top:clamp(28px,3.6vw,40px);max-width:24em;
+  font-size:clamp(1.18rem,2.1vw,1.55rem);line-height:1.42;letter-spacing:-.04em;
+  font-weight:650;color:var(--accent);text-wrap:balance
 }
 
 /* ---------- founder ---------- */
-.f-card{
-  display:grid;grid-template-columns:206px minmax(0,1fr);
-  gap:clamp(22px,3.2vw,40px);align-items:start;
-  padding-bottom:clamp(26px,3.4vw,38px);border-bottom:1px solid var(--line)
-}
-.f-photo{
-  width:100%;max-width:286px;margin:0;aspect-ratio:4/5;
-  overflow:hidden;border:1px solid var(--line);border-radius:3px;background:#101315
-}
-.f-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.founder{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(30px,5vw,64px);align-items:start}
 .f-name{font-size:clamp(1.4rem,2.2vw,1.8rem);letter-spacing:-.04em;font-weight:650}
 .f-name .en{
   font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
   color:var(--text-3);font-weight:400;margin-left:10px;vertical-align:2px
 }
 .f-role{margin-top:10px;font-size:14.5px;color:var(--text-2);line-height:1.6}
-.f-note{margin-top:18px;font-size:15.5px;color:var(--text-2);line-height:1.72;max-width:34em}
-.f-track-label{
-  margin-top:26px;font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;
-  text-transform:uppercase;color:var(--text-3)
-}
-.f-track{margin-top:12px;border-top:1px solid var(--line);max-width:34em}
-.f-track li{
-  padding:11px 0;border-bottom:1px solid var(--line-soft);
-  font-size:14.5px;color:var(--text-2);line-height:1.62;letter-spacing:-.01em
-}
-.f-track li:last-child{border-bottom-color:var(--line)}
+.f-role + .f-role{margin-top:2px}
+@media (max-width:760px){.f-role .dot{display:none}.f-role .role-part{display:block}}
+.f-role .dot{color:#2b3137;margin:0 7px}
+.f-note{margin-top:18px;font-size:15px;color:var(--text-2);line-height:1.72;max-width:26em}
+.f-li{margin-top:20px}
+.f-reasons{margin-top:clamp(26px,3vw,34px);border-top:1px solid var(--line)}
+.f-reason{padding:15px 0;border-bottom:1px solid var(--line-soft)}
+.f-reason dt{font-size:14px;font-weight:600;letter-spacing:-.02em}
+.f-reason dt span{font-family:var(--mono);font-size:10px;color:var(--accent);letter-spacing:.08em;margin-right:9px;font-weight:400}
+.f-reason dd{margin-top:4px;font-size:13.5px;color:var(--text-2);line-height:1.6}
 
-/* ---------- closing invitation ---------- */
-.invite{border-top:1px solid var(--line);padding:clamp(72px,10vw,132px) 0 clamp(56px,7vw,84px)}
-.invite .sec-idx{display:block;margin-bottom:clamp(22px,3vw,32px)}
-.invite h2{
-  font-size:clamp(1.7rem,3.6vw,2.85rem);line-height:1.24;max-width:20em;letter-spacing:-.032em
+.track-list{border-top:1px solid var(--line)}
+.track-line{
+  display:grid;grid-template-columns:7.4em minmax(0,1fr);gap:16px;
+  padding:15px 0;border-bottom:1px solid var(--line-soft)
 }
-.invite p{
-  margin-top:clamp(24px,3.2vw,34px);font-size:15.5px;color:var(--text-2);line-height:1.78;max-width:34em
+.track-line .y{
+  font-family:var(--mono);font-size:11px;letter-spacing:.03em;color:var(--text-3);padding-top:4px;font-variant-numeric:tabular-nums
 }
-.invite .invite-note{
-  margin-top:clamp(26px,3.4vw,36px);
-  font-family:var(--mono);font-size:11.5px;letter-spacing:.03em;color:var(--text-3);line-height:1.7
+.track-line .t{font-size:14.5px;font-weight:600;letter-spacing:-.02em;line-height:1.5;color:var(--text)}
+.track-line .d{margin-top:3px;font-size:13px;line-height:1.56;color:var(--text-2)}
+.pat-list{margin-top:10px;padding-left:12px;border-left:1px solid var(--line)}
+.pat-list li{padding:0;margin:0 0 8px;font-size:12.5px;line-height:1.58;color:var(--text);letter-spacing:-.005em}
+.pat-list li:last-child{margin-bottom:0}
+.pat-list .pk{
+  display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;
+  color:var(--accent);border:1px solid rgba(77,191,166,.34);border-radius:2px;
+  padding:1px 5px;margin-right:7px;vertical-align:1.5px;line-height:1.4;white-space:nowrap
+}
+.pat-list .pd{display:block;margin-top:3px;font-family:var(--mono);font-size:10.5px;letter-spacing:.02em;color:var(--text-3)}
+
+/* founder card + photo */
+.f-card{
+  display:grid;grid-template-columns:206px minmax(0,1fr);
+  gap:clamp(22px,3.2vw,40px);align-items:center;
+  padding-bottom:clamp(26px,3.4vw,38px);border-bottom:1px solid var(--line);
+  margin-bottom:clamp(26px,3.4vw,38px)
+}
+.f-photo{
+  width:100%;max-width:286px;margin:0;aspect-ratio:4/5;
+  overflow:hidden;border:1px solid var(--line);border-radius:3px;background:#101315
+}
+.f-photo img{
+  display:block;width:100%;height:100%;
+  object-fit:cover;object-position:50% 12%
 }
 
-/* ---------- along the way ---------- */
-.along-list{border-top:1px solid var(--line);max-width:46em}
-.along-list li{
-  display:grid;grid-template-columns:minmax(0,11.5em) minmax(0,1fr);
-  gap:2px 28px;align-items:baseline;
-  padding:19px 0;border-bottom:1px solid var(--line-soft)
+/* ---------- live preview ---------- */
+.preview{
+  margin-top:clamp(26px,3.4vw,40px);border:1px solid var(--line);border-radius:3px;
+  background:var(--bg-raise);overflow:hidden
 }
-.along-list li:last-child{border-bottom-color:var(--line)}
-.along-name{font-size:16.5px;font-weight:600;letter-spacing:-.025em;color:var(--text)}
-.along-note{font-size:15.5px;color:var(--text-2);line-height:1.65;letter-spacing:-.01em}
-
-/* vision closing line */
-.vision-point{
-  margin-top:14px;max-width:24em;
-  font-size:clamp(1.28rem,2.4vw,1.85rem);line-height:1.34;letter-spacing:-.04em;
-  font-weight:650;color:var(--accent);text-wrap:balance
+.preview-body{padding:clamp(24px,4vw,44px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(22px,4vw,48px);align-items:end}
+.preview h2{font-size:clamp(1.35rem,2.5vw,2rem);max-width:18em}
+.preview p{margin-top:14px;font-size:14.5px;color:var(--text-2);line-height:1.7;max-width:34em}
+.preview-foot{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 16px;border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3)
 }
+.preview-foot .ok{color:var(--accent)}
 
-/* ---------- coffee chat ---------- */
-.coffee{margin-top:clamp(34px,4.6vw,52px)}
+/* ---------- roadmap ---------- */
+.road{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:clamp(26px,3.4vw,40px)}
+.road-step{border-top:1px solid var(--line);padding-top:18px}
+.road-step .w{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.road-step h3{margin-top:10px;font-size:15px;letter-spacing:-.02em;line-height:1.5}
+.road-step p{margin-top:8px;font-size:13.5px;color:var(--text-2);line-height:1.62}
+
+/* ---------- contact ---------- */
+.contact{border-top:1px solid var(--line);padding:clamp(64px,8vw,110px) 0 clamp(48px,6vw,72px)}
+.contact-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,64px);align-items:end}
+.contact h2{font-size:clamp(1.6rem,3.2vw,2.6rem);max-width:20em}
+.contact p{margin-top:20px;font-size:15.5px;color:var(--text-2);line-height:1.75;max-width:32em}
+.contact-actions{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.contact-note{margin-top:14px;font-size:12.5px;color:var(--text-3);line-height:1.6;letter-spacing:-.005em}
+
+/* coffee chat button */
 .cbtn{
   display:inline-flex;align-items:center;justify-content:center;gap:9px;
   font-family:inherit;font-size:15px;font-weight:600;letter-spacing:-.02em;line-height:1;
@@ -252,17 +352,17 @@ h2{
 .cbtn .arw{font-size:13px;opacity:.55;transform:translateY(-.5px)}
 .coffee-body{
   display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px;
-  margin-top:26px
+  margin-top:12px
 }
 .coffee-body[hidden]{display:none}
 .coffee-tel{
   display:inline-block;white-space:nowrap;
   font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:0;
-  font-size:clamp(1.75rem,5.2vw,2.45rem);line-height:1.2;
+  font-size:clamp(1.7rem,5vw,2.35rem);line-height:1.2;
   color:var(--accent);padding-bottom:5px;border-bottom:1px solid rgba(77,191,166,.45)
 }
 .coffee-tel:hover{border-bottom-color:var(--accent)}
-.coffee-note{font-size:14px;color:var(--text-3);line-height:1.6;letter-spacing:-.005em}
+.coffee-note{font-size:13.5px;color:var(--text-3);line-height:1.6;letter-spacing:-.005em}
 
 /* ---------- footer ---------- */
 .site-foot{border-top:1px solid var(--line);padding:26px 0 40px}
@@ -277,19 +377,31 @@ h2{
 
 /* ---------- responsive ---------- */
 @media (max-width:1000px){
-  .f-card{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat:nth-child(3){padding-left:0}
+  .stat:nth-child(3)::before{display:none}
+  .stat:nth-child(3),.stat:nth-child(4){border-top:1px solid var(--line-soft)}
+  .why-grid,.founder,.contact-grid{grid-template-columns:1fr}
+  .road{grid-template-columns:1fr;gap:0}
+  .road-step{padding:16px 0 18px;border-bottom:1px solid var(--line-soft)}
+  .road-step:first-child{padding-top:0}
 }
 @media (max-width:760px){
   :root{--pad:20px}
   body{font-size:16px}
   .head-inner{height:58px}
   .brand-tag{display:none}
+  .preview-body{grid-template-columns:1fr}
+  .track-line{grid-template-columns:5.2em minmax(0,1fr);gap:12px}
+  .contact-actions{margin-top:4px}
   .foot-inner{display:block}
   .foot-inner p+p{margin-top:8px}
   .f-card{grid-template-columns:1fr;gap:20px}
   .f-photo{max-width:230px}
-  .along-list li{grid-template-columns:1fr;gap:5px;padding:16px 0}
-  .coffee-body{gap:4px 14px}
+}
+@media (max-width:420px){
+  .stat{padding:18px 0 20px}
+  .stat-k{font-size:11.5px}
   .cbtn{width:100%}
 }
 </style>
@@ -302,12 +414,13 @@ h2{
     <a class="brand" href="#top" aria-label="페이지 처음으로">
       <span class="brand-mark" aria-hidden="true"></span>
       <span class="brand-name">Medical Physical AI</span>
-      <span class="brand-tag" aria-hidden="true">About</span>
+      <span class="brand-tag" aria-hidden="true">For clinics</span>
     </a>
     <nav class="site-nav" aria-label="섹션 이동">
       <a href="#why">Why</a>
-      <a href="#vision">Vision</a>
-      <a href="#together">Together</a>
+      <a href="#founder">Founder</a>
+      <a href="#preview">Demo</a>
+      <a href="#contact">Contact</a>
     </nav>
   </div>
 </header>
@@ -331,12 +444,31 @@ h2{
         </h1>
 
         <p class="lead">
-          미용 시술부터 대학병원의 술기까지, 시술의 손을 기록해 기준을 만드는 일을 준비하고 있습니다.
+          미용 시술부터 대학병원의 술기까지, 시술의 손을 기록해 <strong>기준</strong>을 만드는 일을 준비하고 있습니다.
         </p>
 
         <p class="kicker-line">
           <strong>피지컬 AI</strong>는 로봇이나 기기가 사람처럼 움직이고 판단하도록 만드는 기술을 말합니다. 그중에서 저는 의료 시술에서 사람의 손이 하는 일을 다룹니다.
         </p>
+      </div>
+
+      <div class="stats reveal" role="list">
+        <div class="stat" role="listitem">
+          <span class="stat-v">특허 등록 1 · 출원 1</span>
+          <span class="stat-k">맞춤형 통계 분석 시스템 <span class="nw">(2023.01 등록)</span><br>블록체인 기반 분석 시스템 <span class="nw">(출원)</span></span>
+        </div>
+        <div class="stat" role="listitem">
+          <span class="stat-v">2,000만+</span>
+          <span class="stat-k">대학생 채널 누적 조회<br>(SNS 직접 운영)</span>
+        </div>
+        <div class="stat" role="listitem">
+          <span class="stat-v">수백 건</span>
+          <span class="stat-k">병·의원 캠페인<br>수주·운영</span>
+        </div>
+        <div class="stat" role="listitem">
+          <span class="stat-v">운영 중</span>
+          <span class="stat-k">국시 술기 연습실 예약 시스템<br>직접 구축·배포</span>
+        </div>
       </div>
     </div>
   </section>
@@ -349,161 +481,249 @@ h2{
         <span class="sec-note">왜 이 일을 하려는지</span>
       </div>
 
-      <div class="reveal">
+      <div class="why-top reveal">
         <h2 id="why-title">1인 원장 병원이라면 술기가 전부 원장님 한 사람의 손에 걸립니다.</h2>
       </div>
 
-      <div class="body-copy reveal">
-        <p>미용 시술의 결과는 손에서 갈립니다. 같은 장비로 같은 세기를 놓아도 손이 다르면 결과가 다릅니다. 그 차이는 어디에도 남지 않습니다.</p>
-        <p>페이닥터를 채용해도 손이 다르면 편차가 생깁니다. 교육은 여전히 보고 배우는 방식에 머뭅니다.</p>
-        <p>재현은 마음먹으면 할 수 있습니다. 다만 지금은 그 재현이 감각에 기대고 있습니다.</p>
-        <p>저는 그 감각을 기록으로 남기고 싶습니다. 잘 된 시술과 아쉬웠던 시술이 구분되는 곳을 만들고 싶습니다.</p>
+      <div class="why-grid">
+        <div class="reveal">
+          <p class="sec-sub">
+            미용 시술의 결과는 손에서 갈립니다. 같은 장비로 같은 세기를 놓아도 손이 다르면 결과가
+            다릅니다. 그 차이는 어디에도 남지 않습니다.
+          </p>
+          <p class="pull">재현은 마음먹으면 할 수 있습니다.<br>다만 지금은 그 재현이 감각에 기대고 있습니다.</p>
+          <p class="sec-sub" style="margin-top:18px">
+            저는 그 감각을 기록으로 남기고 싶습니다. 잘 된 시술과 아쉬웠던 시술이 구분되는 곳을 만들고 싶습니다.
+          </p>
+        </div>
+
+        <div class="reveal">
+          <div class="why-list">
+            <div class="why-item">
+              <span class="n">a.</span>
+              <div>
+                <h3>장비보다 손이 결과를 가릅니다</h3>
+                <p>같은 장비로 같은 세기를 놓아도 손이 다르면 결과가 달라집니다. 지금은 그 차이를 확인할 방법이 없습니다.</p>
+              </div>
+            </div>
+            <div class="why-item">
+              <span class="n">b.</span>
+              <div>
+                <h3>페이닥터 교육이 감각에 머뭅니다</h3>
+                <p>페이닥터를 들여도 손이 다르면 편차가 생깁니다. 교육은 여전히 보고 배우는 방식에 머뭅니다.</p>
+              </div>
+            </div>
+            <div class="why-item">
+              <span class="n">c.</span>
+              <div>
+                <h3>장비 도입과 상담의 판단도 경험에 기댑니다</h3>
+                <p>새 장비를 들일지 정할 때도 환자께 설명할 때도 기준이 될 기록이 없습니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- together / purpose -->
+      <div class="together">
+        <div class="demand-head reveal">
+          <p class="demand-kicker"><b>Purpose</b> <span class="sep">/</span> 이 기록이 향하는 곳</p>
+          <h3>이 기록은 술기 경험의 차이를 줄이고 수련과 환자 안전의 기준을 세우는 데 쓰입니다</h3>
+        </div>
+
+        <p class="sec-sub reveal">
+          지역이나 병원 규모에 따라 달라지는 술기 경험을 같은 조건에서 기록해 비교합니다. 그 기록이
+          숙련도 편차와 지역 간 격차를 줄이는 기준이 되고, 인력이 부족한 과에서는 수련의 시행착오와
+          환자 안전에 대한 부담을 덜어줍니다.
+        </p>
+        <p class="sec-sub reveal" style="margin-top:14px">
+          정리한 기록은 협업하는 교수님과 의료진이 논문과 연구에 바로 쓸 수 있는 형태로 드립니다.
+        </p>
+
+        <p class="track-label reveal">지금 이야기하고 있는 곳</p>
+        <dl class="track-rows reveal">
+          <div class="track-row"><dt>대학병원</dt><dd>비수술 술기를 하는 교수님들과 협력을 이야기하고 있습니다.</dd></div>
+          <div class="track-row"><dt>치바대 의과대학</dt><dd>공동 연구와 세미나를 이야기하고 있습니다.</dd></div>
+          <div class="track-row"><dt>메이요 클리닉</dt><dd>교수님들과 검증 방향을 이야기하고 있습니다.</dd></div>
+          <div class="track-row"><dt>미용의원</dt><dd>시술 현장의 이야기를 듣는 단계입니다.</dd></div>
+        </dl>
+
+        <p class="vision-point reveal">미용은 그 그림의 첫 번째 진입점입니다.</p>
       </div>
     </div>
   </section>
 
-  <!-- ================= 02 WHAT ================= -->
-  <section class="section" id="what" aria-labelledby="what-title">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="sec-idx">02 / What</span>
-        <span class="sec-note">진료를 방해하지 않는 기록</span>
-      </div>
-
-      <div class="reveal">
-        <h2 id="what-title">무엇을 준비하는지</h2>
-      </div>
-
-      <div class="body-copy reveal">
-        <p>시술 중 손이 어디로 움직이고 힘이 얼마나 들어가는지 기록하는 방법을 준비하고 있습니다.</p>
-        <p>기록이 쌓이면 표준이 됩니다. 표준이 되면 교육과 품질관리에 쓰입니다.</p>
-        <p>잘 됐는지 아닌지를 판정할 수 있으면 다음 시술이 달라집니다.</p>
-        <p class="quiet">같은 방식을 대학병원의 비수술 술기에서도 보고 있습니다. 초음파를 보며 하는 주사나 바늘 술기입니다.</p>
-        <p>처음 시작하는 곳은 미용 시술입니다. 시술이 자주 있고 결과가 바로 보이기 때문입니다.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= 03 ALONG THE WAY ================= -->
-  <section class="section" id="alongway" aria-label="지금 이야기하고 있는 곳">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="sec-idx">03 / Along the way</span>
-        <span class="sec-note">지금 이야기하고 있는 곳</span>
-      </div>
-
-      <ul class="along-list reveal">
-        <li>
-          <span class="along-name">대학병원</span>
-          <span class="along-note">비수술 술기를 하는 교수님들과 협력을 이야기하고 있습니다.</span>
-        </li>
-        <li>
-          <span class="along-name">치바대학교 의과대학</span>
-          <span class="along-note">공동 연구와 세미나를 이야기하고 있습니다.</span>
-        </li>
-        <li>
-          <span class="along-name">메이요 클리닉</span>
-          <span class="along-note">교수님들과 검증 방향을 이야기하고 있습니다.</span>
-        </li>
-        <li>
-          <span class="along-name">미용의원</span>
-          <span class="along-note">시술 현장의 이야기를 듣는 단계입니다.</span>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ================= 04 VISION ================= -->
-  <section class="section" id="vision" aria-label="우리가 그리는 것">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="sec-idx">04 / Vision</span>
-        <span class="sec-note">우리가 그리는 것</span>
-      </div>
-
-      <div class="body-copy reveal" style="margin-top:0">
-        <p style="color:var(--text)">병원에서 일어나는 술기는 대부분 손으로 이뤄집니다. 수술도 주사도 시술도 마찬가지입니다.</p>
-        <p>그 손이 기록되고 비교되면 배우는 시간은 줄고 결과의 편차도 줄어듭니다.</p>
-        <p>대학병원에서 검증된 방식이 미용 현장으로 내려오고 미용 현장에서 쌓인 기록이 다시 연구로 올라가는 구조를 그립니다.</p>
-      </div>
-
-      <div class="body-copy reveal">
-        <p>원장님이 하시는 술기가 기록으로 쌓이면 어떤 케이스에서 잘 됐고 어디서 어긋났는지가 남습니다.</p>
-        <p>성공과 실패를 판정할 수 있게 됩니다. 그 판정이 쌓이면 원장님 한 사람의 기준이 그 병원의 기준이 됩니다.</p>
-        <p>기준이 있으면 페이닥터 교육도 상담에서 환자께 설명하는 일도 달라집니다. 새 장비를 들일지 판단하는 일도 마찬가지입니다.</p>
-      </div>
-
-      <p class="pull reveal">기준은 현장에서 쓰는 사람이 만들어야 한다고 생각합니다.</p>
-      <p class="vision-point reveal">미용은 그 그림의 첫 번째 진입점입니다.</p>
-    </div>
-  </section>
-
-  <!-- ================= 05 FOUNDER ================= -->
+  <!-- ================= 02 FOUNDER ================= -->
   <section class="section" id="founder" aria-labelledby="founder-title">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="sec-idx">05 / Founder</span>
-        <span class="sec-note">지금 함께 하는 사람</span>
+        <span class="sec-idx">02 / Founder</span>
+        <span class="sec-note">이 일을 시작한 사람</span>
       </div>
 
       <div class="f-card reveal">
         <figure class="f-photo">
-          <img src="founder.jpg" alt="김가연 · 인제대학교 의과대학 본과 4학년" width="1004" height="2048" decoding="async">
+          <img src="founder.jpg" alt="김가연 · 인제대학교 의과대학 본과 4학년" width="1004" height="2048" loading="lazy" decoding="async">
         </figure>
         <div>
           <h2 id="founder-title" class="f-name">김가연 <span class="en">Gayeon Kim</span></h2>
-          <p class="f-role">인제대학교 의과대학 의학과 · 2027년 2월 졸업 · 의사 면허 발급 예정</p>
+          <p class="f-role"><span class="role-part">인제대학교 의과대학 본과 4학년</span><span class="dot">·</span><span class="role-part">2027년 1월 졸업 예정</span></p>
+          <p class="f-role">2027.02 의사 면허 취득 예정</p>
+          <p class="f-note" style="max-width:36em;color:var(--text)">
+            세상의 많은 지식이 AI로 옮겨갔지만 의료 현장의 정밀한 술기는 아직 기록으로 남아 있지 않습니다.
+            의료 피지컬 AI 시대가 열릴 때 가장 먼저 필요한 것이 이 기록입니다.
+            이 기록이 앞으로 병원의 기본이 된다는 확신이 있습니다.
+            그래서 안정적인 전문의의 길을 포기하고 이 일에 인생을 걸기로 했습니다.
+          </p>
+          <p class="f-note" style="max-width:36em">
+            아이템을 직접 설명할 수 있는 사람이 기록도 직접 모읍니다.
+            임상 현장 접근과 시스템 개발을 한 사람이 쥐고 있는 것이 이 팀의 속도입니다.
+          </p>
+          <a class="btn btn-sm f-li" href="https://www.linkedin.com/in/%EA%B0%80%EC%97%B0-%EA%B9%80-14b138452" target="_blank" rel="noopener noreferrer">LinkedIn 프로필 보기 <span class="arw" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
 
-          <p class="f-track-label">Track record</p>
-          <ul class="f-track">
-            <li>네트워크 피부과 본사 · 네트워크 운영팀장, AI·업무자동화 리드 · 2025.05–2026.09</li>
-            <li>유니브립 · PM, 병원 제휴 플랫폼 · 2024.05–2025.03</li>
-            <li>차라투 · 개발자, 의학통계 분석 · 2021.07–2022.10</li>
-            <li>특허 2건 · 등록 1건(맞춤형 통계 분석 서비스를 제공하는 시스템, 공동발명자) / 출원 1건(블록체인에 기초한 데이터 분석 서비스)</li>
-          </ul>
+      <div class="founder">
+        <div class="reveal">
+          <dl class="f-reasons" style="margin-top:0">
+            <div class="f-reason">
+              <dt><span>01</span><span>현장 접근권</span></dt>
+              <dd>의료진과 의료 현장을 직접 만날 수 있는 창업자입니다. 진료를 방해하지 않는 기록부터 병원 현장까지 직접 열어갑니다.</dd>
+            </div>
+            <div class="f-reason">
+              <dt><span>02</span><span>만들 줄 아는 사람</span></dt>
+              <dd>시스템을 직접 만들어 배포했고 지금도 운영 중입니다. 스펙 회의가 바로 결정으로 끝납니다.</dd>
+            </div>
+            <div class="f-reason">
+              <dt><span>03</span><span>시장을 열어본 사람</span></dt>
+              <dd>2,000만+ 뷰를 만든 SNS 운영과 병·의원 영업을 둘 다 해봤습니다. 기술을 시장에 닿게 하는 일을 아는 창업자입니다.</dd>
+            </div>
+          </dl>
 
-          <p class="f-note">KAIST 출신으로 삼성전자에서 일한 엔지니어와 기술 개발을 논의하고 있습니다.</p>
+          <p class="f-note" style="margin-top:20px;font-size:13.5px;color:var(--text-3)">
+            의료진 네트워크와 의사 창업가·초기 투자 네트워크가 연결되어 있습니다.
+          </p>
+        </div>
+
+        <div class="track-list reveal">
+          <div class="track-line">
+            <span class="y">2025–2026</span>
+            <div>
+              <div class="t">네트워크 피부과 본사 · 네트워크 운영팀장</div>
+              <div class="d">지점 기획과 운영을 맡았고 AX(AI 전환·업무 자동화)를 주도했습니다.</div>
+            </div>
+          </div>
+          <div class="track-line">
+            <span class="y">2026–현재</span>
+            <div>
+              <div class="t">국시 술기 연습실 예약 시스템</div>
+              <div class="d">기획하고 개발해 배포했고 지금도 운영 중입니다. 쓰는 사람이 있는 시스템은 끝까지 붙잡습니다.</div>
+            </div>
+          </div>
+          <div class="track-line">
+            <span class="y">2024–2025</span>
+            <div>
+              <div class="t">유니브립(Univlip) · PM · 병·의원 세일즈</div>
+              <div class="d">대학생 SNS 채널을 직접 운영해 누적 2,000만 뷰를 만들었습니다. 안과를 비롯한 병·의원을 직접 뛰며 수백 건 규모 마케팅 캠페인을 수주하고 운영했습니다.</div>
+            </div>
+          </div>
+          <div class="track-line">
+            <span class="y">2021–2022</span>
+            <div>
+              <div class="t">차라투(Zarathu) · 개발자</div>
+              <div class="d">의학통계 분석 소프트웨어를 직접 개발해 운영했습니다. 그때 만든 시스템으로 특허 2건을 냈습니다.</div>
+              <ul class="pat-list">
+                <li><span class="pk">등록</span>「맞춤형 통계 분석 서비스를 제공하는 시스템 및 시스템의 동작 방법」<span class="pd">2023.01.05 등록 · 공동발명자</span></li>
+                <li><span class="pk">출원</span>「블록체인에 기초하여 데이터의 분석 서비스를 제공하는 시스템 및 시스템의 동작 방법」</li>
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= 06 PROMISE ================= -->
-  <section class="section" id="promise" aria-labelledby="promise-title">
+  <!-- ================= 03 CONCEPT PREVIEW ================= -->
+  <section class="section" id="preview" aria-labelledby="preview-title">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="sec-idx">06 / Promise</span>
-        <span class="sec-note">환자 정보와 시술 방식</span>
+        <span class="sec-idx">03 / Concept preview</span>
+        <span class="sec-note">구상 중인 기록 방식 예시</span>
       </div>
 
-      <div class="reveal">
-        <h2 id="promise-title">약속드리는 것</h2>
-      </div>
-
-      <div class="body-copy reveal">
-        <p>환자 정보는 가져가지 않습니다. 원장님의 시술 방식을 밖으로 옮기지도 않습니다.</p>
+      <div class="preview reveal">
+        <div class="preview-body">
+          <div>
+            <h2 id="preview-title">구상 중인 기록 방식을 시뮬레이션으로 먼저 그려봤습니다.</h2>
+            <p>
+              실제 센서 하드웨어와 기록 방식은 앞으로 함께 설계하고 만들어가야 할 영역입니다.
+              손의 움직임과 힘이 어떤 식으로 남는지 먼저 보여드리려고 시뮬레이션 기반 참고 데모를 만들어 두었습니다.
+            </p>
+          </div>
+          <a class="btn btn-primary" href="../#viewer">참고용 데모 뷰어 보기 <span class="arw" aria-hidden="true">↗</span></a>
+        </div>
+        <div class="preview-foot">
+          <span><span class="ok">●</span> Interactive viewer · 3 scenarios</span>
+          <span>개념 데모 · 실제 환자 정보를 쓰지 않습니다</span>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= 07 TOGETHER ================= -->
-  <section class="invite" id="together" aria-labelledby="together-title">
+  <!-- ================= 04 ROADMAP ================= -->
+  <section class="section" id="roadmap" aria-labelledby="roadmap-title">
     <div class="wrap">
-      <span class="sec-idx reveal">07 / Together</span>
-      <h2 id="together-title" class="reveal">원장님의 손이 기준이 되는 일을<br>함께하면 좋겠습니다.</h2>
-      <p class="reveal">현장을 아는 의대생과 KAIST 출신으로 삼성전자에서 일한 엔지니어가 함께 만들고 있습니다. 진료를 방해하지 않는 방식부터 시작합니다.</p>
-      <p class="reveal">아직 초기 단계입니다. 지금 함께해 주시는 병원이 이 기준을 같이 만드는 자리가 됩니다.</p>
-      <p class="invite-note reveal">이야기를 들려주실 수 있다면, 이 페이지를 보내드린 곳으로 답장 주시면 됩니다.</p>
+      <div class="sec-head reveal">
+        <span class="sec-idx">04 / Roadmap</span>
+        <span class="sec-note">앞으로의 계획</span>
+      </div>
+      <div class="reveal"><h2 id="roadmap-title">첫 기록에서 시작해 올해 안에 병원에서 쓰는 형태까지 갑니다.</h2></div>
 
-      <div class="coffee reveal">
+      <div class="road">
+        <div class="road-step reveal">
+          <span class="w">2027.01</span>
+          <h3>커피챗과 첫 기록</h3>
+          <p>대화로 현장의 불편을 먼저 듣습니다. 진료를 방해하지 않는 방식으로 첫 기록을 함께 남깁니다.</p>
+        </div>
+        <div class="road-step reveal">
+          <span class="w">2027 Q1</span>
+          <h3>기록 방식 v0.1과 비교 데모</h3>
+          <p>술기 중 손의 움직임과 힘을 남기는 방식을 v0.1로 정리합니다. 원장님과 페이닥터의 기록을 나란히 놓고 비교하는 데모까지 만듭니다.</p>
+        </div>
+        <div class="road-step reveal">
+          <span class="w">2027 Q1–Q2</span>
+          <h3>미용의원 파일럿 · 대학병원 연구</h3>
+          <p>미용의원에서 파일럿을 시작하고 대학병원 교수님들과 같은 기준을 검증합니다. 이어서 TIPS 같은 후속 R&amp;D·글로벌 프로그램에 도전합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap contact-grid">
+      <div class="reveal">
+        <h2 id="contact-title">커피 한 잔<br>30분이면 충분합니다.</h2>
+        <p>
+          이야기 나눠보고 싶으시면 아래 버튼을 눌러 주세요.
+        </p>
+      </div>
+
+      <div class="contact-actions reveal">
         <button type="button" class="cbtn" id="coffee-btn" aria-expanded="false" aria-controls="coffee-body">
           커피챗 신청 <span class="arw" aria-hidden="true">→</span>
         </button>
-        <p class="coffee-body" id="coffee-body" hidden>
+        <div class="coffee-body" id="coffee-body" hidden>
           <a class="coffee-tel" id="coffee-tel"></a>
           <span class="coffee-note">전화 주시면 시간 맞춰 찾아뵙겠습니다.</span>
-        </p>
+        </div>
       </div>
+    </div>
+
+    <div class="wrap">
+      <p class="contact-note reveal" style="margin-top:clamp(36px,5vw,52px)">
+        이 페이지는 링크를 받은 분에게만 공유됩니다. 검색에는 노출되지 않습니다.
+      </p>
     </div>
   </section>
 </main>
@@ -521,7 +741,7 @@ h2{
 
   document.documentElement.classList.add("js");
 
-  /* header state */
+  /* ---------- header state ---------- */
   var head = document.getElementById("site-head");
   var onScroll = function () {
     if (!head) return;
@@ -531,7 +751,7 @@ h2{
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  /* reveal on scroll */
+  /* ---------- reveal on scroll ---------- */
   var revealEls = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -549,7 +769,8 @@ h2{
     revealEls.forEach(function (el) { io.observe(el); });
   }
 
-  /* coffee chat — the number is assembled from parts, never in one string */
+  /* ---------- coffee chat ---------- */
+  /* the number is assembled from parts so it never sits in the source as one string */
   var coffeeBtn = document.getElementById("coffee-btn");
   var coffeeBody = document.getElementById("coffee-body");
   var coffeeTel = document.getElementById("coffee-tel");
@@ -566,7 +787,7 @@ h2{
     });
   }
 
-  /* scrollspy */
+  /* ---------- scrollspy ---------- */
   var navLinks = Array.prototype.slice.call(document.querySelectorAll(".site-nav a"));
   var targets = navLinks
     .map(function (a) {
