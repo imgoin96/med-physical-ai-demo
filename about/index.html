@@ -123,19 +123,6 @@ svg{display:block}
   .site-nav{display:none}
 }
 
-/* ---------- buttons ---------- */
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:9px;
-  font-size:14.5px;font-weight:600;letter-spacing:-.02em;line-height:1;
-  padding:14px 20px;border-radius:2px;border:1px solid var(--line);
-  color:var(--text);background:transparent;
-  transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease
-}
-.btn:hover{border-color:#333a41;background:rgba(255,255,255,.035)}
-.btn-primary{background:var(--white);border-color:var(--white);color:var(--ink);font-weight:650}
-.btn-primary:hover{background:#fff;border-color:#fff;transform:translateY(-1px)}
-.btn .arw{font-size:13px;opacity:.75;transform:translateY(-.5px)}
-
 /* ---------- hero ---------- */
 .hero{padding:clamp(56px,9vw,104px) 0 0;position:relative;overflow:hidden}
 .hero::after{
@@ -146,7 +133,7 @@ svg{display:block}
   font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--text-3)
 }
 .eyebrow .sep{color:#2b3137}
-.hero-copy{padding-bottom:clamp(44px,6vw,72px)}
+.hero-copy{padding-bottom:clamp(56px,7vw,88px)}
 h1{
   font-size:clamp(2.05rem,4.6vw,3.4rem);
   margin:26px 0 0;line-height:1.16;letter-spacing:-.045em;font-weight:650;
@@ -159,10 +146,9 @@ h1 .dim{color:#7d858e}
 }
 .lead strong{color:var(--text);font-weight:600}
 .kicker-line{
-  margin-top:18px;max-width:38em;font-size:15px;color:var(--text-3);letter-spacing:-.01em
+  margin-top:26px;max-width:38em;font-size:15px;color:var(--text-3);letter-spacing:-.01em
 }
 .kicker-line strong{color:var(--text-2);font-weight:600}
-.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
 
 /* ---------- section shell ---------- */
 .section{border-top:1px solid var(--line);padding:clamp(60px,8vw,104px) 0}
@@ -249,9 +235,6 @@ h2{
   .f-card{grid-template-columns:1fr;gap:20px}
   .f-photo{max-width:230px}
 }
-@media (max-width:420px){
-  .hero-actions .btn{width:100%}
-}
 </style>
 </head>
 <body>
@@ -297,10 +280,6 @@ h2{
         <p class="kicker-line">
           <strong>피지컬 AI</strong>는 로봇이나 기기가 사람처럼 움직이고 판단하도록 만드는 기술을 말합니다. 그중에서 저는 의료 시술에서 사람의 손이 하는 일을 다룹니다.
         </p>
-
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#together">함께 하면 좋겠습니다 <span class="arw" aria-hidden="true">→</span></a>
-        </div>
       </div>
     </div>
   </section>
