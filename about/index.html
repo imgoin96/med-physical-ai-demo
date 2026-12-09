@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>김가연 · 시술의 손을 기록으로 남기는 일</title>
-<meta name="description" content="인제대학교 의과대학 본과 4학년 김가연. 미용 시술부터 대학병원의 술기까지, 시술의 손을 기록해 기준을 만드는 일을 준비하고 있습니다.">
+<title>김가연 · 시술의 손을 데이터로 남기는 일</title>
+<meta name="description" content="인제대학교 의과대학 본과 4학년 김가연. 미용 시술부터 대학병원의 술기까지, 시술의 손을 데이터로 남겨 기준을 만드는 일을 준비하고 있습니다.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#08090a">
-<meta property="og:title" content="김가연 · 시술의 손을 기록으로 남기는 일">
-<meta property="og:description" content="미용 시술부터 대학병원의 술기까지, 시술의 손을 기록해 기준을 만드는 일을 준비하고 있습니다.">
+<meta property="og:title" content="김가연 · 시술의 손을 데이터로 남기는 일">
+<meta property="og:description" content="미용 시술부터 대학병원의 술기까지, 시술의 손을 데이터로 남겨 기준을 만드는 일을 준비하고 있습니다.">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://imgoin96.github.io/med-physical-ai-demo/about/">
 <meta property="og:locale" content="ko_KR">
@@ -254,6 +254,31 @@ h2{
   font-weight:650;color:var(--accent);text-wrap:balance
 }
 
+/* ---------- now (robot ultrasound) ---------- */
+.now-kicker{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;color:var(--accent);
+  margin-bottom:12px
+}
+.now-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(28px,5vw,64px);align-items:center}
+.now-media{margin:0;min-width:0}
+.now-frame{
+  position:relative;width:100%;max-width:400px;border:1px solid var(--line);border-radius:3px;
+  overflow:hidden;background:#fff
+}
+.now-frame iframe{display:block;width:100%;height:708px;border:0}
+.now-cap{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;
+  max-width:400px;margin-top:12px
+}
+.now-cap .mono{font-size:10.5px;letter-spacing:.03em;color:var(--text-3)}
+.now-cap a{
+  font-size:12.5px;color:var(--text-3);letter-spacing:-.005em;
+  border-bottom:1px solid var(--line);padding-bottom:1px;transition:color .18s ease,border-color .18s ease
+}
+.now-cap a:hover{color:var(--text);border-bottom-color:var(--accent)}
+.now-title{font-size:clamp(1.26rem,2.1vw,1.62rem);letter-spacing:-.035em;line-height:1.4;max-width:22em}
+.now-copy .sec-sub{margin-top:16px;max-width:30em}
+
 /* ---------- founder ---------- */
 .founder{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(30px,5vw,64px);align-items:start}
 .f-name{font-size:clamp(1.4rem,2.2vw,1.8rem);letter-spacing:-.04em;font-weight:650}
@@ -382,6 +407,7 @@ h2{
   .stat:nth-child(3)::before{display:none}
   .stat:nth-child(3),.stat:nth-child(4){border-top:1px solid var(--line-soft)}
   .why-grid,.founder,.contact-grid{grid-template-columns:1fr}
+  .now-grid{grid-template-columns:1fr;gap:26px}
   .road{grid-template-columns:1fr;gap:0}
   .road-step{padding:16px 0 18px;border-bottom:1px solid var(--line-soft)}
   .road-step:first-child{padding-top:0}
@@ -403,6 +429,9 @@ h2{
   .stat{padding:18px 0 20px}
   .stat-k{font-size:11.5px}
   .cbtn{width:100%}
+  .now-frame{max-width:none}
+  .now-frame iframe{height:calc(126vw + 155px)}
+  .now-cap{max-width:none}
 }
 </style>
 </head>
@@ -444,7 +473,7 @@ h2{
         </h1>
 
         <p class="lead">
-          미용 시술부터 대학병원의 술기까지, 시술의 손을 기록해 <strong>기준</strong>을 만드는 일을 준비하고 있습니다.
+          미용 시술부터 대학병원의 술기까지, 시술의 손을 데이터로 남겨 <strong>기준</strong>을 만드는 일을 준비하고 있습니다.
         </p>
 
         <p class="kicker-line">
@@ -493,7 +522,7 @@ h2{
           </p>
           <p class="pull">지금은 눈으로 보고 따라하는 것이 전부입니다.</p>
           <p class="sec-sub" style="margin-top:18px">
-            저는 그 손의 감각을 기록으로 남기고 싶습니다. 잘 된 시술과 아쉬웠던 시술이 구분되는 곳을 만들고 싶습니다.
+            저는 그 손의 감각을 데이터로 남기고 싶습니다. 잘 된 시술과 아쉬웠던 시술이 구분되는 곳을 만들고 싶습니다.
           </p>
         </div>
 
@@ -513,13 +542,6 @@ h2{
                 <p>페이닥터를 들여도 손이 다르면 편차가 생깁니다. 교육은 여전히 보고 배우는 방식에 머뭅니다.</p>
               </div>
             </div>
-            <div class="why-item">
-              <span class="n">c.</span>
-              <div>
-                <h3>장비 도입과 상담의 판단도 경험에 기댑니다</h3>
-                <p>새 장비를 들일지 정할 때도 환자께 설명할 때도 기준이 될 기록이 없습니다.</p>
-              </div>
-            </div>
           </div>
         </div>
       </div>
@@ -527,12 +549,12 @@ h2{
       <!-- together / purpose -->
       <div class="together">
         <div class="demand-head reveal">
-          <p class="demand-kicker"><b>Purpose</b> <span class="sep">/</span> 이 기록이 향하는 곳</p>
-          <h3>이 기록은 술기 경험의 차이를 줄이고 수련과 환자 안전의 기준을 세우는 데 쓰입니다</h3>
+          <p class="demand-kicker"><b>Purpose</b> <span class="sep">/</span> 이 데이터가 향하는 곳</p>
+          <h3>이 데이터는 술기 경험의 차이를 줄이고 수련과 환자 안전의 기준을 세우는 데 쓰입니다</h3>
         </div>
 
         <p class="sec-sub reveal">
-          지역이나 병원 규모에 따라 달라지는 술기 경험을 같은 조건에서 기록해 비교합니다. 그 기록이
+          지역이나 병원 규모에 따라 달라지는 술기 경험을 같은 조건에서 모아 비교합니다. 그 데이터가
           숙련도 편차와 지역 간 격차를 줄이는 기준이 되고, 인력이 부족한 과에서는 수련의 시행착오와
           환자 안전에 대한 부담을 덜어줍니다.
         </p>
@@ -549,6 +571,32 @@ h2{
         </dl>
 
         <p class="vision-point reveal">미용은 그 그림의 첫 번째 진입점입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 01b NOW ================= -->
+  <section class="section" id="now" aria-labelledby="now-title">
+    <div class="wrap">
+      <div class="now-grid">
+        <figure class="now-media reveal">
+          <div class="now-frame">
+            <iframe src="https://www.instagram.com/reel/DgrzEsySG3G/embed/" width="400" height="708" loading="lazy" frameborder="0" scrolling="no" allowfullscreen title="로봇 초음파 시연 영상"></iframe>
+          </div>
+          <figcaption class="now-cap">
+            <a href="https://www.instagram.com/reel/DgrzEsySG3G/" target="_blank" rel="noopener noreferrer">영상이 보이지 않으면 Instagram에서 열기 ↗</a>
+            <span class="mono">영상 @zedunow · Instagram</span>
+          </figcaption>
+        </figure>
+
+        <div class="now-copy reveal">
+          <p class="now-kicker">지금 벌어지는 일</p>
+          <h2 id="now-title" class="now-title">로봇이 직접 초음파를 잡습니다.</h2>
+          <p class="sec-sub">
+            광둥성 인민병원에서 열린 시연입니다. 손으로 잡던 프로브를 로봇이 잡고,
+            사람이 하던 판단을 기계가 배우는 단계까지 와 있습니다.
+          </p>
+        </div>
       </div>
     </div>
   </section>
@@ -570,13 +618,13 @@ h2{
           <p class="f-role"><span class="role-part">인제대학교 의과대학 본과 4학년</span><span class="dot">·</span><span class="role-part">2027년 1월 졸업 예정</span></p>
           <p class="f-role">2027.02 의사 면허 취득 예정</p>
           <p class="f-note" style="max-width:36em;color:var(--text)">
-            세상의 많은 지식이 AI로 옮겨갔지만 의료 현장의 정밀한 술기는 아직 기록으로 남아 있지 않습니다.
-            의료 피지컬 AI 시대가 열릴 때 가장 먼저 필요한 것이 이 기록입니다.
-            이 기록이 앞으로 병원의 기본이 된다는 확신이 있습니다.
+            세상의 많은 지식이 AI로 옮겨갔지만 의료 현장의 정밀한 술기는 아직 데이터로 남아 있지 않습니다.
+            의료 피지컬 AI 시대가 열릴 때 가장 먼저 필요한 것이 이 데이터입니다.
+            이 데이터가 앞으로 병원의 기본이 된다는 확신이 있습니다.
             그래서 안정적인 전문의의 길을 포기하고 이 일에 인생을 걸기로 했습니다.
           </p>
           <p class="f-note" style="max-width:36em">
-            아이템을 직접 설명할 수 있는 사람이 기록도 직접 모읍니다.
+            아이템을 직접 설명할 수 있는 사람이 데이터도 직접 모읍니다.
             임상 현장 접근과 시스템 개발을 한 사람이 쥐고 있는 것이 이 팀의 속도입니다.
           </p>
           <a class="btn btn-sm f-li" href="https://www.linkedin.com/in/%EA%B0%80%EC%97%B0-%EA%B9%80-14b138452" target="_blank" rel="noopener noreferrer">LinkedIn 프로필 보기 <span class="arw" aria-hidden="true">↗</span></a>
@@ -588,7 +636,7 @@ h2{
           <dl class="f-reasons" style="margin-top:0">
             <div class="f-reason">
               <dt><span>01</span><span>현장 접근권</span></dt>
-              <dd>의료진과 의료 현장을 직접 만날 수 있는 창업자입니다. 진료를 방해하지 않는 기록부터 병원 현장까지 직접 열어갑니다.</dd>
+              <dd>의료진과 의료 현장을 직접 만날 수 있는 창업자입니다. 진료를 방해하지 않는 데이터 수집부터 병원 현장까지 직접 열어갑니다.</dd>
             </div>
             <div class="f-reason">
               <dt><span>02</span><span>만들 줄 아는 사람</span></dt>
@@ -648,15 +696,15 @@ h2{
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="sec-idx">03 / Concept preview</span>
-        <span class="sec-note">구상 중인 기록 방식 예시</span>
+        <span class="sec-note">구상 중인 데이터 수집 방식 예시</span>
       </div>
 
       <div class="preview reveal">
         <div class="preview-body">
           <div>
-            <h2 id="preview-title">구상 중인 기록 방식을 시뮬레이션으로 먼저 그려봤습니다.</h2>
+            <h2 id="preview-title">구상 중인 데이터 수집 방식을 시뮬레이션으로 먼저 그려봤습니다.</h2>
             <p>
-              실제 센서 하드웨어와 기록 방식은 앞으로 함께 설계하고 만들어가야 할 영역입니다.
+              실제 센서 하드웨어와 데이터 수집 방식은 앞으로 함께 설계하고 만들어가야 할 영역입니다.
               손의 움직임과 힘이 어떤 식으로 남는지 먼저 보여드리려고 시뮬레이션 기반 참고 데모를 만들어 두었습니다.
             </p>
           </div>
@@ -677,18 +725,18 @@ h2{
         <span class="sec-idx">04 / Roadmap</span>
         <span class="sec-note">앞으로의 계획</span>
       </div>
-      <div class="reveal"><h2 id="roadmap-title">첫 기록에서 시작해 올해 안에 병원에서 쓰는 형태까지 갑니다.</h2></div>
+      <div class="reveal"><h2 id="roadmap-title">첫 데이터에서 시작해 올해 안에 병원에서 쓰는 형태까지 갑니다.</h2></div>
 
       <div class="road">
         <div class="road-step reveal">
           <span class="w">2027.01</span>
-          <h3>커피챗과 첫 기록</h3>
+          <h3>커피챗과 첫 데이터</h3>
           <p>대화로 현장의 불편을 먼저 듣습니다. 진료를 방해하지 않는 방식으로 첫 데이터를 함께 남깁니다.</p>
         </div>
         <div class="road-step reveal">
           <span class="w">2027 Q1</span>
-          <h3>기록 방식 v0.1과 비교 데모</h3>
-          <p>술기 중 손의 움직임과 힘을 남기는 방식을 v0.1로 정리합니다. 원장님과 페이닥터의 기록을 나란히 놓고 비교하는 데모까지 만듭니다.</p>
+          <h3>데이터 수집 방식 v0.1과 비교 데모</h3>
+          <p>술기 중 손의 움직임과 힘을 남기는 방식을 v0.1로 정리합니다. 원장님과 페이닥터의 데이터를 나란히 놓고 비교하는 데모까지 만듭니다.</p>
         </div>
         <div class="road-step reveal">
           <span class="w">2027 Q1–Q2</span>
