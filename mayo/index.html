@@ -87,7 +87,7 @@ strong{font-weight:600;color:var(--ink)}
 
 /* ---------- hero ---------- */
 
-.hero{padding:54px 0 34px;border-bottom:1px solid var(--line)}
+.hero{padding:54px 0 6px}
 .kicker{
   font-family:var(--mono);
   font-size:10px;
@@ -273,12 +273,13 @@ blockquote cite{
 
 .asks{margin-top:16px;border-top:1px solid var(--line-3)}
 .asks > div{display:grid;grid-template-columns:26px minmax(0,1fr);gap:16px;padding:14px 0 15px;border-bottom:1px solid var(--line-3)}
-.asks .n{font-family:var(--mono);font-size:11px;color:var(--ink-4);padding-top:5px}
+.asks .n{font-family:var(--mono);font-size:11px;color:var(--ink-3);padding-top:5px}
 .asks b{display:block;font-size:15.5px;color:var(--ink);font-weight:600;margin-bottom:3px;line-height:1.5}
 .asks p{font-size:15px;line-height:1.75;color:var(--ink-2)}
 
 .q{margin-top:18px;border-top:1px solid var(--line)}
 .q > div{padding:16px 0 17px;border-bottom:1px solid var(--line-2)}
+.q > div:last-child{border-bottom:0}
 .q .n{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-4);display:block;margin-bottom:6px}
 .q p{font-size:16px;line-height:1.72;color:var(--ink);max-width:62ch;letter-spacing:-.012em}
 
@@ -298,6 +299,12 @@ blockquote cite{
 
 .refs{margin-top:18px;border-top:1px solid var(--line-3)}
 .refs li{padding:12px 0 13px;border-bottom:1px solid var(--line-3);font-size:13.5px;line-height:1.7;color:var(--ink-3)}
+.refs li:last-child{border-bottom:0}
+
+/* the last element of a section carries no rule of its own: the next section draws it */
+.sec > .step:last-child,
+.sec > .deflist:last-child > div:last-child,
+.sec > .asks:last-child > div:last-child{border-bottom:0}
 .refs li a{color:var(--ink-2);border-bottom-color:var(--line)}
 .refs li a:hover{color:var(--accent);border-bottom-color:var(--accent)}
 .refs li span{display:block;margin-top:3px;font-size:12.5px;color:var(--ink-4)}
@@ -339,6 +346,7 @@ blockquote cite{
   .tbl tbody tr{padding:12px 0 13px;border-bottom:1px solid var(--line-2)}
   .tbl tbody th{border-bottom:0;padding:0 0 4px;font-size:14.5px}
   .tbl tbody td{border-bottom:0;padding:1px 0 3px;font-size:14px}
+  .tbl tbody td.st::before{content:attr(data-col);display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-4);margin:7px 0 1px}
   blockquote{padding-left:0}
 }
 
@@ -471,32 +479,32 @@ blockquote cite{
       <tr>
         <th scope="row">Contact force</th>
         <td>3 to 5 sensing points at the probe face, 100 Hz</td>
-        <td class="st">In progress. Collector runs; physical mounting being checked</td>
+        <td class="st" data-col="Status">In progress. Collector runs; physical mounting being checked</td>
       </tr>
       <tr>
         <th scope="row">Probe tilt</th>
         <td>6-axis inertial unit, 100 Hz, angle and angular rate</td>
-        <td class="st">In progress. Collector runs; mounting being checked</td>
+        <td class="st" data-col="Status">In progress. Collector runs; mounting being checked</td>
       </tr>
       <tr>
         <th scope="row">Camera</th>
         <td>30 fps, probe-mounted</td>
-        <td class="st">Built. Webcam capture confirmed at 30 fps</td>
+        <td class="st" data-col="Status">Built. Webcam capture confirmed at 30 fps</td>
       </tr>
       <tr>
         <th scope="row">Time alignment</th>
         <td>Single clock across all channels, 10 ms target</td>
-        <td class="st">In progress. Verified on synthetic data; hardware measurement in January</td>
+        <td class="st" data-col="Status">In progress. Verified on synthetic data; hardware measurement in January</td>
       </tr>
       <tr>
         <th scope="row">Format</th>
         <td>LeRobot-compatible record plus rubric fields</td>
-        <td class="st">Built. Schema designed; conversion script in January 2027</td>
+        <td class="st" data-col="Status">Built. Schema designed; conversion script in January 2027</td>
       </tr>
       <tr>
         <th scope="row">Bill of materials</th>
         <td>Under 50 U.S. dollars at current part prices</td>
-        <td class="st">Built. Priced from suppliers in Korea</td>
+        <td class="st" data-col="Status">Built. Priced from suppliers in Korea</td>
       </tr>
     </tbody>
   </table>
